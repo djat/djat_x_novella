@@ -1,0 +1,26 @@
+# Term.Synergy@v1
+
+term:
+  id: Term.Synergy@v1
+  version: 1.0.0
+  title: Synergy
+  definition: >
+    The productive combination of building techniques that extend an integrated
+    passive-house and Bau-Biologie system without compromising its coherence.
+    Used as the domain label for building-science evaluation pathways in the
+    Zero E Design collaboration bundle.
+
+  supersedes: null
+  scope: name_only
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+
+  used_by:
+    - Synergy.Technique.RankMatrix@v1
+    - Synergy.Evaluation.CompositeScore@v1
+    - Synergy.Philosophy.ThermosPrinciple@v1
+
+  catalyzed_by: "Joaquin Karcher / Zero E Design building science integration"

@@ -1,0 +1,28 @@
+# Editorial.Technique.Frankenbits.Documentary@v1
+
+pathway_template:
+  identity:
+    template_id: Editorial.Technique.Frankenbits.Documentary@v1
+    artifact_type: pathway-template
+    triple: { domain: Editorial, subdomain: Technique, action: FrankenbitsDocumentary }
+    version: 1.0.0
+
+  description: |
+    Frankenbits with documentary guardrails.
+    Level M stub — Novella collaboration bundle djat-novella-20260603.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: stub
+      agent_id: prompt
+      skill: placeholder
+      config:
+        note: "Implement in Novella Studio + Pathways engine"
+
+  output:
+    artifact: stub_result

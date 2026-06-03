@@ -1,0 +1,73 @@
+# Collaboration.Bundle.CryptographicContextAnchor@v1
+# NEW in djat-poc-20260602 — encodes the bundle format as a PoC-grade context anchor.
+
+pathway_template:
+  identity:
+    template_id: Collaboration.Bundle.CryptographicContextAnchor@v1
+    artifact_type: pathway-template
+    triple: { domain: Collaboration, subdomain: Bundle, action: CryptographicContextAnchor }
+    version: 1.0.0
+
+  description: |
+    Declares a sealed collaboration bundle as a cryptographic context anchor suitable
+    for fully provenanced dynamic model state and behavior updates.
+
+    The anchor comprises: CONTENT_MANIFEST.yaml (per-file SHA-256),
+    bundle_root_hash, Ed25519 BUNDLE_SIGNATURE.json, ORIGIN_MANIFEST.yaml (analysis
+    lineage), pathway-runs/ ledger, and AquaTree sidecars. Together these bind
+    the collaborative context that authorized and shaped a model update — without
+    exposing live runtime systems.
+
+    Thesis: Context is a Pathway. This bundle *is* the context artifact for
+    Model.Update.Apply@v1 and the PoC Provenance domain.
+
+  inputs:
+    - name: bundle_dir
+      type: path
+      required: true
+    - name: bundle_id
+      type: string
+      default: djat-poc-20260602
+    - name: origin_manifest
+      type: path
+      default: assets/origin/ORIGIN_MANIFEST.yaml
+    - name: validation_policy
+      type: path
+      default: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+  steps:
+    - id: verify_integrity
+      agent_id: verification
+      skill: Collaboration.Bundle.VerifyBundle
+      invokes: [Collaboration.Bundle.VerifyBundle@v1]
+      config:
+        command: "python3 tools/collaboration-bundle/sign_bundle.py verify"
+
+    - id: bind_origin_lineage
+      agent_id: attestation
+      skill: bind_origin_manifest
+      config:
+        role: primary_source
+        manifest: assets/origin/ORIGIN_MANIFEST.yaml
+
+    - id: emit_context_anchor_descriptor
+      agent_id: composer
+      skill: write_context_anchor_json
+      output:
+        artifact: assets/validation-proof/context-anchor-descriptor.json
+        fields:
+          - bundle_id
+          - bundle_root_hash
+          - origin_goal_id
+          - pathway_run_index
+          - sole_signatory_policy_ref
+
+  output:
+    artifact: cryptographic_context_anchor
+    usable_by:
+      - Model.Update.Apply@v1
+      - Collaboration.Validation.DynamicUpdateProofLoop@v1
+
+  gate_profile:
+    default_autonomy: A1
+    non_delegable_acts: [declare_context_anchor_for_model_update]

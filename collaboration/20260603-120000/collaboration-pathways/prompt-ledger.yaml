@@ -1,0 +1,13 @@
+ledger_version: "1.0"
+channel: djat-novella-20260603
+entries:
+  - seq: 1
+    timestamp: "2026-06-03T12:00:00Z"
+    author: "Originator"
+    intent: plan
+    prompt_summary: "Implement Novella × Pathways third-way report and OTIO-Aqua collaboration bundle per approved plan"
+    artifacts_affected:
+      - executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md
+      - collaboration/20260603-120000/
+    pathway_steps_triggered:
+      - Experience.Novella.OpenSourceStrategyReview@v1

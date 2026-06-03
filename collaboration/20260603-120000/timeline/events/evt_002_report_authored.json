@@ -1,0 +1,17 @@
+{
+  "event_id": "evt_002_report_authored",
+  "event_kind": "report_authored",
+  "timestamp": "2026-06-03T12:30:00Z",
+  "author": "Originator",
+  "summary": "NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md completed",
+  "artifact": {
+    "path": "executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md"
+  },
+  "otio_marker": {
+    "track": "Pathways.Attestations",
+    "marker_name": "evt_002_report_authored",
+    "start_time": { "rate": 24, "value": 24 }
+  },
+  "predecessor_event": "evt_001_genesis",
+  "successor_events": ["evt_003_otio_anchor"]
+}

@@ -1,0 +1,345 @@
+# AquaTree attestation index - Aqua Protocol v3.2 (aqua-js-sdk)
+# genesis + did:key signature + TSA witness (RFC 3161) per artifact.
+aqua_protocol_version: "3.2"
+sdk: "aqua-js-sdk@3.2.1-45"
+sign_type: did_key
+witness_type: tsa
+signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+count: 56
+trees:
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Attestation.BindContentHashes.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Attestation.BindContentHashes.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xf4ab80bd9e2425233f18a63fb5ca131f62690fc02ec9876b5255d8ca125a5954
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Attestation.RecordPathwayRun.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Attestation.RecordPathwayRun.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xfa1a8f6add06865e2dea275741499eebf35042dc4668c6bd4cada73f959ce13c
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.CryptographicContextAnchor.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.CryptographicContextAnchor.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x9ac6ca7eddd0615ff70a0c19fc31c2471f5b0d74706773bf7f6936ea32345e5e
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.RewriteLinks.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.RewriteLinks.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x26b486dd86652aaeccb16f8a41753c267b4332300d9081478fbdf61f21d7302e
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.SealBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.SealBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xc717c2652242b1ef357d88b9991f9646325c0ca59166c466424c12519b495138
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.VerifyBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Bundle.VerifyBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xf9f52fe779853f0d862fed2d50cc9c2fa9fab16ad266fb9784897972b9637a3c
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Canon.UpdateSpec.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Canon.UpdateSpec.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x685fc314583634135ce35e1f5df69f7baa40cf9337fcfc96c77bc58b8ef7b789
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526422"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Convergence.AssembleBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Convergence.AssembleBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x283788517c5a8de0edaf7a3075eb44312494e2ddf966d449d10faa180e8412ca
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.AssertRelationship.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.AssertRelationship.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x1d374580dffb86b55f70e722a23fd8241628f9140f754fb2a244182f4af7df0a
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.IssuePersonhoodCredential.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.IssuePersonhoodCredential.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x7ce8dacd9676b4939b0be2337856f728634e416c9ddb4a37539fa3f138aeb7a2
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.RevealLockbox.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.RevealLockbox.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x11d43b6298b498db0d45215f3522f3c981f9c786f7204d2007cbdf42ae7834fa
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.SealNameLockbox.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.SealNameLockbox.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xb16b893e66699041257a3c7061d393b2c1048a6f96860517db519f0b24c90f15
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.SovereignAttributionProxy.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Identity.SovereignAttributionProxy.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x378e1706a4b740a398f5e21714fe27932ff1c285d857e9c199b131a8618f98a3
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.DeclarePending.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.DeclarePending.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x0cf378b9048482442dfc8b5bcf9cfff0a83f37ad7242c28daa2187b62b928e48
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.PreRegisterHypotheses.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.PreRegisterHypotheses.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x19c7596dd1212b62b4129ed86184c61ccdd36129d9c7af17c473d4b971442016
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.SealOrInvalidateBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Investigation.SealOrInvalidateBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x00bd6b8a00ea9ade21d38701a79414affb86a8bf6fb9dd081704da84eb55816f
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.AuthorExecutiveOverview.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.AuthorExecutiveOverview.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x4c849ff5a1baf14c7cdb3050b8b69a2782ec453ae12ab312a9429b5497218d45
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EmbedTechniqueProvenance.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EmbedTechniqueProvenance.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x4765449f471d9d754da33f0661bb4a990ffa04354822b8f68fd85cb356e78d47
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EncodeBundleStatus.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EncodeBundleStatus.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xcdb9d10f21ad574ab0145a464cb3568d22bc73a863e972239372e51e06bc3296
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EncodePromptLedger.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Meta.EncodePromptLedger.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xcd0521f0344c6b37db2acc83ced395b60ad2f8f5eea9af96f580c8131ec4b0ff
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Naming.RegisterTerm.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Naming.RegisterTerm.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x3e526a68fe5bae17d79cdc458f686cd3f0541d120b04ce129f96b14c88eb2853
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Privacy.DeIdentify.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Privacy.DeIdentify.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x3735e0f0944491cf04fbd31ac225bea959fe014931258ac22407b1ff0204ce2a
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526423"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Proof.AwaitCounterpartyBuild.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Proof.AwaitCounterpartyBuild.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x92ecd9bfa14731c2a6feb4cbeefe2cfc7dbe5e3910d665c0a9f3f9c144460e24
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Proof.RunUnilateralExperiment.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Proof.RunUnilateralExperiment.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xcb32ffada6fd84c34372d6703be499d15b864ee349f16d4d256238761c57a6fe
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Reciprocation.AssembleReturnBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Reciprocation.AssembleReturnBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xb92acf0703816e6bf6f8978621a19c477d12ffa8fb27310a2b09e295f7f44442
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.Finalize.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.Finalize.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xd6662baa0f9ea2a617ead1f70e9f8498fdc2804414ff9ae763cde830016c5781
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.HardenGateProfile.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.HardenGateProfile.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x903ceb9afe6d5f8163dd59d9e4791ea479765ae2dee51f92c0dabf8aa6a18082
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.RenameTerm.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Refactor.RenameTerm.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x1fa28524dd0c458b5f3b2af65428145e763b7c435766b54d74dd5c2ec5958534
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.UX.RenderRevealViewer.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.UX.RenderRevealViewer.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xf7b8516d3655848f75a278c93d4d4eda66f03ee89659edc0dfcf989993ee74de
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Validation.DynamicUpdateProofLoop.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Validation.DynamicUpdateProofLoop.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x3c1f87044c43e632e3b91f1d1f7992a66eb0f2131b3c4423251bd6bd96512a25
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Validation.SoleSignatoryConfirm.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Collaboration.Validation.SoleSignatoryConfirm.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x2fc5cfa3dd0314a87d9051590ab784af512daf9ccd4648013e550851bff6fa27
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/pathways/Experience.Collaboration.OpenInvitation.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/pathways/Experience.Collaboration.OpenInvitation.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x961540c956f1da8382bb945fa0c993aeee85f104e52326baa895b8813a6163c9
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.CryptographicContextAnchor.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.CryptographicContextAnchor.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x603507dbfc4110231f8890d42d6f3c4d619afe7be3cf58cb946c91620f083124
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.SelfDescribing.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.SelfDescribing.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x7b52e1e71bb4b21b90227d489f0e3eae02ac0a9b7012be1c036b6a8d5ed49c3c
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.StatusVocabulary.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.CollaborationBundle.StatusVocabulary.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x0111cf0473bbaac5ab52c6ec2aecf4ff35e2917beaec94d76a95ad8d134c1d27
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.Naming.ProvenancedTermBinding.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.Naming.ProvenancedTermBinding.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x7f531e0301496f6e4487c33b7d1e4ce287a20935d81c641ad36fed113d44746b
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.ProjectCollaboration.ConvergenceRepository.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/patterns/Pattern.ProjectCollaboration.ConvergenceRepository.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xd5a6fe510129403a7f044ffe175755039fda56412b2e07bda6d98593caafe00e
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/terms/Term.AntiVenom.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/terms/Term.AntiVenom.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x06fea4befa86d79fb8fe73bbbd4c103956babedf154e029850208572e7e93102
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526424"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/terms/Term.Assay.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/terms/Term.Assay.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x86eca2baee527e39734c836c2ec36ad764790e3e4ff1d23feb0cbd7f3a658c96
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/terms/Term.CollaborationBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/terms/Term.CollaborationBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x8843aaf2cb32990e13bd03c18d30164482d926de1c54f983b3b78a8cca81efca
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/terms/Term.Synergy.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/terms/Term.Synergy.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x5998e06c6c7a5327beb47e4967de61de2f809b809740cccee0bbb878d1ca5e33
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/collaboration-pathways/terms/Term.TransmissionBundle.v1.yaml
+    tree: collaboration/20260603-120000/collaboration-pathways/terms/Term.TransmissionBundle.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x5dccc9b1c074f901f82d56c2feee6ef0798021392d6e8659327f96b14cb00398
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Audience.Analytics.FingerprintTechnique.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Audience.Analytics.FingerprintTechnique.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x5d594d55fed07187cb6a6932d7a6e1bd70b9c8a0896c8d8f1ad8d5eb816cb2fa
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Audience.Behavior.Record.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Audience.Behavior.Record.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xfa6d0ef3163fce33ea9a91a63ed666c5bbcfdc366b3651310ee64ef2c4aec432
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Attestation.RecordEdit.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Attestation.RecordEdit.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xe923c92785d9d0279385f3e80636572d525252d828092f3d43738ce7444d8648
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Commons.PromoteToCanon.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Commons.PromoteToCanon.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xfe81191fefa0abaab1159f134f8f15b38eb361252d7b3c480584407d7bb81b36
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Dataset.ConsentAggregate.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Dataset.ConsentAggregate.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x16c2f2cf62315c5c2774de874d02b9081725903f32ffba75fd91cda00ddac17b
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.MetaTechnique.Compose.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.MetaTechnique.Compose.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x536aa51826920383aef90588fbaee89eb357de9547b011485d591bfd244bc9c1
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.Documentary.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.Documentary.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x2a4d36366d59f7337231b84fafcbac2f217902243f6cf79ea459ef7e166fe369
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.Dramedy.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.Dramedy.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x278a9bfdc649447c6f2647caa20bfcb2c968cb0bc07dfa3ed1c27e3119b0d2cc
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Frankenbits.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x2adefe40a2c627e920a68d2600b951eb6cd25f69c0d5d73555d38f8761dcad11
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Register.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Technique.Register.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xc508ccbde27174e3eda83ef9ff00c2ae7a2d57e9f36885879c4a1e8e5e428c23
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Timeline.AnchorPathwayRun.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Timeline.AnchorPathwayRun.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x85809d42b39d4ba32e80b16e1555349af645ec626cc6e837bf1f85a0c1d897ad
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Timeline.ExportOtio.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Editorial.Timeline.ExportOtio.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x53fceeee3131cec1d22633f8312e520c73f56df0dfe106eddc0672d9f567c50e
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526425"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Experience.Novella.OpenSourceStrategyReview.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Experience.Novella.OpenSourceStrategyReview.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x2163331cc2bd97fe4a61d73bfe4ba555271fbe4842aed622f83c894c882feec5
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526426"
+  - artifact: collaboration/20260603-120000/novella-pathways/pathways/Experience.Novella.SealEditingSession.v1.yaml
+    tree: collaboration/20260603-120000/novella-pathways/pathways/Experience.Novella.SealEditingSession.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xd28d4c6b0dda19261bd0ba0adced5e557303e38b90e8241cb323cd6eb9d3384c
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1780526426"

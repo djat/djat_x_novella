@@ -1,0 +1,28 @@
+# Editorial.Commons.PromoteToCanon@v1
+
+pathway_template:
+  identity:
+    template_id: Editorial.Commons.PromoteToCanon@v1
+    artifact_type: pathway-template
+    triple: { domain: Editorial, subdomain: Commons, action: PromoteToCanon }
+    version: 1.0.0
+
+  description: |
+    Retire technique to immutable commons reference.
+    Level M stub — Novella collaboration bundle djat-novella-20260603.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: stub
+      agent_id: prompt
+      skill: placeholder
+      config:
+        note: "Implement in Novella Studio + Pathways engine"
+
+  output:
+    artifact: stub_result

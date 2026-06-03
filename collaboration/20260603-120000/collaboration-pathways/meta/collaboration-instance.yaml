@@ -1,0 +1,16 @@
+bundle_id: djat-poc-20260602
+instance:
+  channel: djat-poc-20260602
+  prepared_for: Tricia Wang / AAIS Society PoC project committee
+  status: ASSEMBLED
+  investigation_status: pending
+  hypothesis_registry_status: pre-registered
+  reciprocation_required: false
+  technique: collaboration-bundle
+  cryptographic_context_anchor: true
+  singular_hypothesis: H-POC-VALIDATE
+  validation_policy: meta/bundle-validation-policy.v1.yaml
+  sole_signatory: Tricia Wang
+  status_ref: meta/bundle-status.v1.yaml
+  status_encoding_pathway: Collaboration.Meta.EncodeBundleStatus@v1
+  status_encoding_run: pr_poc_status_vocabulary_clarity

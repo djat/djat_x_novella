@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Novella.PathwayRunAnchor",
+  "description": "OTIO metadata schema for PathwayRun cryptographic anchors on editorial timeline objects",
+  "type": "object",
+  "properties": {
+    "novella.pathway_run_id": { "type": "string", "pattern": "^pr_[a-f0-9]{12}$" },
+    "novella.pathway_template": { "type": "string" },
+    "aqua.revision_hash": { "type": "string" },
+    "aqua.bundle_event_id": { "type": "string" },
+    "content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "consent_scope": {
+      "type": "string",
+      "enum": ["aggregate_only", "export_allowed", "training_denied", "training_allowed"]
+    },
+    "license_terms_ref": { "type": "string", "description": "Pointer to pathway template license_terms revision" }
+  },
+  "required": ["novella.pathway_template", "aqua.bundle_event_id"]
+}

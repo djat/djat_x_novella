@@ -1,0 +1,12 @@
+{
+  "manifest_version": "1.0",
+  "manifest_kind": "bundle_signature",
+  "bundle_id": "djat-novella-20260603",
+  "issued_at": "2026-06-03T22:40:35Z",
+  "issuer_label": "Originator (Pathways framework author)",
+  "signing_method": "Ed25519 OpenSSL rawin over bundle_root_hash hex",
+  "bundle_root_hash": "f451d8bcf9b60b24679249025e26175b5cb0089a80c6088b77021936523941fc",
+  "signature_base64": "p+gs1OA4ADoz9NSPGAr+PkigCchdKUJcYqauR/o+Sg6brVJLivA0kDWC1lFVmC6ZZTZUj2SQxtS1K2nOAeJAAA==",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADpFgQiwEcrDCiI8cM9r8qeETxU6MilB+oIt7ctc9Mh8=\n-----END PUBLIC KEY-----\n",
+  "verify_command": "python3 tools/collaboration-bundle/sign_bundle.py verify collaboration/20260603-120000"
+}

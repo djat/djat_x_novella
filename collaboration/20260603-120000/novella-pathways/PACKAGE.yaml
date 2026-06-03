@@ -1,0 +1,6 @@
+package:
+  name: novella-pathways
+  version: 1.0.0
+  channel: djat-novella-20260603
+  description: Editorial, audience, and experience pathways for Novella × Pathways collaboration
+  conformance: M

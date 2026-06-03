@@ -1,0 +1,18 @@
+timeline_version: "1.0"
+channel: djat-novella-20260603
+participants:
+  - role: bundle_author
+    note: Originator — see BUNDLE_SIGNATURE.json after seal
+otio_parallel:
+  bundle_timeline: timeline/otio/bundle_timeline.otio
+  mapping: timeline/otio/mappings/aqua-otio-map.yaml
+events:
+  - id: evt_001_genesis
+    path: timeline/events/evt_001_genesis.json
+    summary: Novella collaboration bundle assembly initiated
+  - id: evt_002_report_authored
+    path: timeline/events/evt_002_report_authored.json
+    summary: NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md authored
+  - id: evt_003_otio_anchor
+    path: timeline/events/evt_003_otio_anchor.json
+    summary: Dual timeline OTIO bridge established for bundle PathwayRuns

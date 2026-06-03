@@ -1,0 +1,8 @@
+{
+  "name": "aqua-novella",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "aqua-js-sdk": "^3.2.1-45"
+  }
+}

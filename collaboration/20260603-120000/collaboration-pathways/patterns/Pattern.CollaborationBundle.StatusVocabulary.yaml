@@ -1,0 +1,28 @@
+pattern:
+  id: Pattern.CollaborationBundle.StatusVocabulary
+  version: 1.0.0
+  introduced_in: djat-poc-20260602
+  description: |
+    A collaboration bundle MUST expose layered status vocabulary so verify (binary
+    cryptographic), investigate (graded per hypothesis), validate (policy / sole
+    signatory), and collaboration fate (ASSEMBLED → SEALED | INVALIDATED | INCONCLUSIVE)
+    are never conflated under a single bare "Status" label.
+  invariants:
+    - status_guide_present_at_bundle_root
+    - machine_readable_status_meta_yaml
+    - proof_results_index_for_hypothesis_investigations
+    - authority_boundaries_documented
+    - hypothesis_pre_registered_before_proof
+  status_layers:
+    - integrity_verify
+    - collaboration_status
+    - investigation_status
+    - hypothesis_registry_status
+    - reciprocation_required
+    - validation_policy_status
+  invokes:
+    - Collaboration.Meta.EncodeBundleStatus@v1
+    - Collaboration.Investigation.PreRegisterHypotheses@v1
+    - Collaboration.Proof.RunUnilateralExperiment@v1
+    - Collaboration.Investigation.SealOrInvalidateBundle@v1
+    - Collaboration.Validation.SoleSignatoryConfirm@v1

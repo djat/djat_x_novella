@@ -1,0 +1,37 @@
+# Canonical bundle status — djat-novella-20260603
+
+encoding_pathway: Collaboration.Meta.EncodeBundleStatus@v1
+pattern: Pattern.CollaborationBundle.StatusVocabulary
+
+bundle_id: djat-novella-20260603
+channel: djat-novella-20260603
+effective_at: 2026-06-03
+
+collaboration_status: ASSEMBLED
+investigation_status: pending
+hypothesis_registry_status: pre-registered
+reciprocation_required: true
+
+integrity:
+  verify_command: "python3 tools/collaboration-bundle/sign_bundle.py verify collaboration/20260603-120000"
+  last_verified: null
+
+primary_investigation:
+  id: H-NOV-SEAL
+  status: design_pending
+  blocking_on: Gasper Chiaramonte / Novella
+
+hypothesis_investigations:
+  index: proof-results/index.yaml
+
+reciprocation:
+  spec: assets/validation-proof/GASPER_LOCKBOX_SPEC.md
+  expected_artifact: collaboration/YYYYMMDD-HHMMSS-reciprocal/
+
+lifecycle_allowed_states:
+  - ASSEMBLED
+  - SEALED
+  - INVALIDATED
+  - INCONCLUSIVE
+
+guide: BUNDLE_STATUS_GUIDE.md

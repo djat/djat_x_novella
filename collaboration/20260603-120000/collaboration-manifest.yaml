@@ -1,0 +1,88 @@
+# =============================================================================
+# NOVELLA × PATHWAYS — machine-readable bundle manifest
+# =============================================================================
+
+manifest_version: "1.0"
+
+bundle:
+  name: "Novella × Pathways Third-Way Collaboration"
+  prepared_by: "Originator (Pathways framework author)"
+  prepared_for: "Gasper Chiaramonte / Novella"
+  date: 2026-06-03
+  channel: djat-novella-20260603
+  purpose: |
+    Strategic report on Pathways as a cryptographic third way for Novella's
+    open-source plan; OTIO+Aqua dual timeline; editorial technique commons;
+    H-NOV-SEAL reciprocation experiment (Gasper edit-session lockbox).
+  disclosure_boundary: architecture-and-method
+  contains_code: false
+  collaboration_kind: strategy-and-proof-design
+  reciprocation_required: true
+  status: ASSEMBLED
+  status_note: "Outbound bundle sealed; H-NOV-SEAL pending Gasper lockbox"
+
+status_ref: collaboration-pathways/meta/bundle-status.v1.yaml
+status_guide: BUNDLE_STATUS_GUIDE.md
+
+read_order:
+  - executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md
+  - BUNDLE_STATUS_GUIDE.md
+  - assets/novella-studio-open-source.pdf
+  - sidecars/notes-emergence-to-editorial.md
+  - technique-commons/README.md
+  - collaboration-pathways/test/HYPOTHESES.md
+  - assets/validation-proof/GASPER_LOCKBOX_SPEC.md
+  - timeline/VERIFIER.md
+
+files:
+  - path: executive-summaries/
+    role: executive-summaries
+  - path: assets/
+    role: source-plans-and-validation-slot
+  - path: novella-pathways/
+    role: novella-domain-pathways
+  - path: collaboration-pathways/
+    role: canonical-technique-encoding
+  - path: technique-commons/
+    role: editorial-commons-examples
+  - path: timeline/
+    role: aqua-and-otio-timeline
+  - path: pathway-runs/
+    role: provenance-ledger
+  - path: sidecars/
+    role: depth
+
+technique_provenance:
+  technique: collaboration-bundle
+  technique_version: "1.0 (Pathways v1.1.0 encoding)"
+  canon: collaboration-pathways/canon/COLLABORATION_BUNDLE_TECHNIQUE.md
+  instance: 8
+  lineage_note: "Follows djat_x_poc (7th); adds OTIO bridge and H-NOV-SEAL"
+
+investigation:
+  investigation_id: h-nov-seal
+  status: pending
+  hypothesis_ref: collaboration-pathways/test/HYPOTHESES.md#h-nov-seal
+  blocking_on:
+    party: Gasper Chiaramonte / Novella
+    artifact: collaboration/YYYYMMDD-HHMMSS-reciprocal/
+  proof_pathway: Experience.Novella.SealEditingSession@v1
+
+otio_integration:
+  bundle_timeline: timeline/otio/bundle_timeline.otio
+  mapping: timeline/otio/mappings/aqua-otio-map.yaml
+  schema_sidecar: timeline/otio/schemas/Novella.PathwayRunAnchor.schema.json
+
+aqua_provenance:
+  protocol_version: "3.2"
+  sdk: "aqua-js-sdk@3.2.1-45"
+  tree_count: 56
+  sign_type: did_key
+  witness_type: tsa
+  signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+  index: aqua-trees-index.yaml
+  tooling: tools/aqua/
+
+verify:
+  bundle: "python3 tools/collaboration-bundle/sign_bundle.py verify collaboration/20260603-120000"
+  aqua_trees: "node tools/aqua/make_aqua_trees.js (after npm install in tools/aqua)"

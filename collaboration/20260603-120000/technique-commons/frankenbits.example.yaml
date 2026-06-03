@@ -1,0 +1,30 @@
+# Example technique definition (not a sealed pathway template — reference for authors)
+technique_id: frankenbits
+display_name: Frankenbits
+summary: Assemble micro-fragments from disparate takes into a coherent beat
+
+pathway_templates:
+  base: Editorial.Technique.Frankenbits@v1
+  forks:
+    - Editorial.Technique.Frankenbits.Documentary@v1
+    - Editorial.Technique.Frankenbits.Dramedy@v1
+
+commons_state: discoverable
+license_terms:
+  attribution_required: true
+  fork_allowed: true
+  revenue_share_pct: null
+
+genre_guardrails:
+  documentary:
+    context_lens: documentary
+    non_delegable_acts:
+      - synthetic_broll_without_disclosure
+    gate_profile_min_autonomy: A1
+  dramedy:
+    context_lens: dramedy
+    gate_profile_min_autonomy: A2
+
+otio_conventions:
+  marker_color: ORANGE
+  metadata_key: novella.technique.frankenbits

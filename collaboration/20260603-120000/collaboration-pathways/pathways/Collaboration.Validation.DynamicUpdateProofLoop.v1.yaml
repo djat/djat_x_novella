@@ -1,0 +1,90 @@
+# Collaboration.Validation.DynamicUpdateProofLoop@v1
+# Singular bundle-validation hypothesis H-POC-VALIDATE.
+
+pathway_template:
+  identity:
+    template_id: Collaboration.Validation.DynamicUpdateProofLoop@v1
+    artifact_type: pathway-template
+    triple: { domain: Collaboration, subdomain: Validation, action: DynamicUpdateProofLoop }
+    version: 1.0.0
+
+  description: |
+    Singular validation loop for a collaboration bundle:
+
+    1. ANCHOR — Treat the sealed bundle as cryptographic context (Collaboration.Bundle.CryptographicContextAnchor@v1).
+    2. UPDATE — Execute a full dynamic model update with provenance (Model.Update.Apply@v1), binding upstream_context_anchor to this bundle's bundle_root_hash and origin manifest.
+    3. PROVE — Record PathwayRun + model_update_provenance_json + Aqua revisions for the update.
+    4. RETURN — Write proof artifacts into assets/validation-proof/ inside this bundle.
+    5. CONFIRM — Sole signatory (Collaboration.Validation.SoleSignatoryConfirm@v1) attests the loop closed.
+    6. RE-SEAL — Collaboration.Bundle.SealBundle@v1; verify: OK validates the bundle *including* the returned proof.
+
+    Success of H-POC-VALIDATE alone demonstrates that the collaboration-bundle format
+    is exactly the kind of cryptographic context anchor PoC Provenance requires for
+    dynamic model state and behavior updates.
+
+  inputs:
+    - name: bundle_dir
+      type: path
+      required: true
+    - name: context_anchor
+      type: ref
+      default: Collaboration.Bundle.CryptographicContextAnchor@v1
+    - name: model_update_pathway
+      type: ref
+      default: Model.Update.Apply@v1
+    - name: proof_output_dir
+      type: path
+      default: assets/validation-proof/
+    - name: sole_signatory_policy
+      type: path
+      default: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+  steps:
+    - id: anchor
+      agent_id: pathway
+      skill: Collaboration.Bundle.CryptographicContextAnchor
+      invokes: [Collaboration.Bundle.CryptographicContextAnchor@v1]
+
+    - id: apply_model_update
+      agent_id: pathway
+      skill: Model.Update.Apply
+      invokes: [Model.Update.Apply@v1]
+      inputs: [step_anchor.context_anchor_descriptor]
+      gate_profile:
+        non_delegable_acts: [publish_model_update]
+
+    - id: record_update_run
+      agent_id: attestation
+      skill: Collaboration.Attestation.RecordPathwayRun
+      invokes: [Collaboration.Attestation.RecordPathwayRun@v1]
+
+    - id: bind_aqua_proof
+      agent_id: attestation
+      skill: Collaboration.Attestation.BindAquaTrees
+      invokes: [Collaboration.Attestation.BindAquaTrees@v1]
+
+    - id: write_proof_into_bundle
+      agent_id: composer
+      skill: write_validation_proof_manifest
+      output:
+        artifacts:
+          - assets/validation-proof/dynamic-update-proof.json
+          - assets/validation-proof/model-update-pathway-run.json
+          - assets/validation-proof/sole-signatory-confirmation.json
+
+    - id: sole_signatory_confirm
+      agent_id: gate
+      skill: Collaboration.Validation.SoleSignatoryConfirm
+      invokes: [Collaboration.Validation.SoleSignatoryConfirm@v1]
+      config:
+        required_signatory: "Tricia Wang"
+
+    - id: reseal_bundle
+      agent_id: pathway
+      skill: Collaboration.Bundle.SealBundle
+      invokes: [Collaboration.Bundle.SealBundle@v1]
+
+  output:
+    artifact: validated_collaboration_bundle
+    hypothesis: H-POC-VALIDATE
+    success_criterion: "verify: OK after proof artifacts embedded; sole signatory confirmation on record"

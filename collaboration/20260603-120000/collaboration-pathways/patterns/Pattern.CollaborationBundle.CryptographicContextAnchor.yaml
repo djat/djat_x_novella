@@ -1,0 +1,17 @@
+pattern:
+  id: Pattern.CollaborationBundle.CryptographicContextAnchor
+  version: 1.0.0
+  introduced_in: djat-poc-20260602
+  description: |
+    A sealed collaboration bundle may serve as a cryptographic context anchor for
+    fully provenanced dynamic model updates — not merely as a document package.
+  invariants:
+    - bundle_root_hash binds all collaborative context bytes
+    - ORIGIN_MANIFEST binds analysis lineage to deliverables
+    - pathway-runs/ binds every asset to a producing pathway + run
+    - proof returned into the bundle re-seals validate the anchor thesis
+  invokes:
+    - Collaboration.Bundle.CryptographicContextAnchor@v1
+    - Model.Update.Apply@v1
+    - Collaboration.Validation.DynamicUpdateProofLoop@v1
+    - Collaboration.Validation.SoleSignatoryConfirm@v1

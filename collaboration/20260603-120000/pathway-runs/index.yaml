@@ -1,0 +1,9 @@
+pathway_runs_version: "1.0"
+channel: djat-novella-20260603
+runs:
+  - run_id: pr_novella_otio_bridge
+    pathway: Editorial.Timeline.AnchorPathwayRun@v1
+    status: recorded
+    is_historical: false
+    artifact: pathway-runs/pr_novella_otio_bridge.json
+    note: Outbound bundle OTIO bridge establishment (evt_003)

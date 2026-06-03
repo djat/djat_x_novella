@@ -1,0 +1,18 @@
+{
+  "event_id": "evt_001_genesis",
+  "event_kind": "bundle_genesis",
+  "timestamp": "2026-06-03T12:00:00Z",
+  "author": "Originator",
+  "summary": "djat_x_novella collaboration bundle instance 8 assembled for Gasper Chiaramonte / Novella",
+  "artifact": {
+    "path": ".",
+    "note": "bundle_root_hash recorded in repo-root README after sign_bundle"
+  },
+  "otio_marker": {
+    "track": "Pathways.Attestations",
+    "marker_name": "evt_001_genesis",
+    "start_time": { "rate": 24, "value": 0 }
+  },
+  "predecessor_event": null,
+  "successor_events": ["evt_002_report_authored"]
+}

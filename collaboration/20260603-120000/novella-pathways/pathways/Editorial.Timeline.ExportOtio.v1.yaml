@@ -1,0 +1,28 @@
+# Editorial.Timeline.ExportOtio@v1
+
+pathway_template:
+  identity:
+    template_id: Editorial.Timeline.ExportOtio@v1
+    artifact_type: pathway-template
+    triple: { domain: Editorial, subdomain: Timeline, action: ExportOtio }
+    version: 1.0.0
+
+  description: |
+    Export project OTIO for interchange.
+    Level M stub — Novella collaboration bundle djat-novella-20260603.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: stub
+      agent_id: prompt
+      skill: placeholder
+      config:
+        note: "Implement in Novella Studio + Pathways engine"
+
+  output:
+    artifact: stub_result

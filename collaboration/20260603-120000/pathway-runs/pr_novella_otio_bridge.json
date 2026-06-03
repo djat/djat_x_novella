@@ -1,0 +1,16 @@
+{
+  "run_id": "pr_novella_otio_bridge",
+  "pathway": "Editorial.Timeline.AnchorPathwayRun@v1",
+  "status": "completed",
+  "started_at": "2026-06-03T12:45:00Z",
+  "finished_at": "2026-06-03T12:45:00Z",
+  "is_historical": false,
+  "summary": "Established parallel OTIO bundle_timeline.otio for Aqua event anchoring",
+  "produced_assets": [
+    "timeline/otio/bundle_timeline.otio",
+    "timeline/otio/mappings/aqua-otio-map.yaml",
+    "timeline/events/evt_003_otio_anchor.json"
+  ],
+  "aqua_event_id": "evt_003_otio_anchor",
+  "authenticated_by_identity": "Originator"
+}

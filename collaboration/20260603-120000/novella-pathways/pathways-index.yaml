@@ -1,0 +1,18 @@
+package: novella-pathways
+version: "1.0.0"
+channel: djat-novella-20260603
+pathways:
+  - Editorial.Timeline.ExportOtio@v1
+  - Editorial.Timeline.AnchorPathwayRun@v1
+  - Editorial.Attestation.RecordEdit@v1
+  - Editorial.Technique.Frankenbits@v1
+  - Editorial.Technique.Frankenbits.Documentary@v1
+  - Editorial.Technique.Frankenbits.Dramedy@v1
+  - Editorial.Technique.Register@v1
+  - Editorial.Commons.PromoteToCanon@v1
+  - Editorial.Dataset.ConsentAggregate@v1
+  - Editorial.MetaTechnique.Compose@v1
+  - Audience.Behavior.Record@v1
+  - Audience.Analytics.FingerprintTechnique@v1
+  - Experience.Novella.OpenSourceStrategyReview@v1
+  - Experience.Novella.SealEditingSession@v1

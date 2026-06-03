@@ -1,0 +1,105 @@
+{
+  "OTIO_SCHEMA": "Timeline.1",
+  "metadata": {
+    "novella.bundle_channel": "djat-novella-20260603",
+    "novella.bundle_kind": "collaboration_attestations",
+    "opentimelineio.docs": "https://opentimelineio.readthedocs.io/"
+  },
+  "name": "Novella Collaboration Attestations",
+  "global_start_time": null,
+  "tracks": {
+    "OTIO_SCHEMA": "Stack.1",
+    "metadata": {},
+    "name": "attestation_stack",
+    "source_range": null,
+    "effects": [],
+    "markers": [],
+    "enabled": true,
+    "children": [
+      {
+        "OTIO_SCHEMA": "Track.1",
+        "metadata": {
+          "novella.track_role": "pathways_attestations"
+        },
+        "name": "Pathways.Attestations",
+        "source_range": null,
+        "effects": [],
+        "markers": [
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_001_genesis",
+              "novella.event_kind": "bundle_genesis"
+            },
+            "name": "evt_001_genesis",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_002_report_authored",
+              "novella.event_kind": "report_authored",
+              "novella.artifact_path": "executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md"
+            },
+            "name": "evt_002_report_authored",
+            "color": "BLUE",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_003_otio_anchor",
+              "novella.event_kind": "otio_bridge_established",
+              "novella.pathway_run_id": "pr_novella_otio_bridge",
+              "novella.pathway_template": "Editorial.Timeline.AnchorPathwayRun@v1",
+              "consent_scope": "export_allowed"
+            },
+            "name": "evt_003_otio_anchor",
+            "color": "PURPLE",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 48.0
+              }
+            }
+          }
+        ],
+        "enabled": true,
+        "children": [],
+        "kind": "Marker"
+      }
+    ]
+  }
+}

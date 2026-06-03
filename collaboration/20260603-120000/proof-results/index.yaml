@@ -1,0 +1,18 @@
+proof_results_version: "1.0"
+channel: djat-novella-20260603
+registry_status: pre-registered
+investigations:
+  - id: H-NOV-SEAL
+    status: design_pending
+    blocking_on: Gasper Chiaramonte / Novella
+    spec: assets/validation-proof/GASPER_LOCKBOX_SPEC.md
+    result_path: null
+  - id: H-NOV-1
+    status: not_run
+    result_path: null
+  - id: H-NOV-2
+    status: not_run
+    result_path: null
+  - id: H-NOV-3
+    status: not_run
+    result_path: null

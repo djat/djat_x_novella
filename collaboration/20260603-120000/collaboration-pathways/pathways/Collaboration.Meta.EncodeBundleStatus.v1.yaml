@@ -1,0 +1,121 @@
+# Collaboration.Meta.EncodeBundleStatus@v1
+# NEW in djat-poc-20260602 — unified status vocabulary for collaboration bundles.
+
+pathway_template:
+  identity:
+    template_id: Collaboration.Meta.EncodeBundleStatus@v1
+    artifact_type: pathway-template
+    triple: { domain: Collaboration, subdomain: Meta, action: EncodeBundleStatus }
+    version: 1.0.0
+    introduced_in: djat-poc-20260602
+
+  description: |
+    Encodes the layered status vocabulary for a collaboration bundle so readers do not
+    conflate hypothesis registry, bundle lifecycle, cryptographic verify, and sole-
+    signatory policy validation.
+
+    Layers documented:
+    - integrity (verify: OK | fail) — anyone
+    - collaboration_status (ASSEMBLED → SEALED | INVALIDATED | INCONCLUSIVE)
+    - investigation_status (pending | resolved)
+    - hypothesis_registry_status (pre-registered → per-hypothesis outcomes)
+    - reciprocation_required (contract)
+    - validation_policy / h_poc_validate_status (sole signatory authority)
+
+    Emits BUNDLE_STATUS_GUIDE.md, meta/bundle-status.v1.yaml, proof-results/ scaffold,
+    and APPLICATION_PLAYBOOK_POC_INSTANCE.md. Cross-links authority boundaries to
+    gate_profile non_delegable_acts (RIS §4.8).
+
+  inputs:
+    - name: bundle_dir
+      type: path
+      required: true
+    - name: bundle_id
+      type: string
+      default: djat-poc-20260602
+    - name: status_guide
+      type: path
+      default: BUNDLE_STATUS_GUIDE.md
+    - name: status_meta
+      type: path
+      default: collaboration-pathways/meta/bundle-status.v1.yaml
+    - name: proof_results_index
+      type: path
+      default: proof-results/index.yaml
+    - name: validation_policy
+      type: path
+      default: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+  steps:
+    - id: write_status_guide
+      agent_id: composer
+      skill: author_bundle_status_guide
+      output:
+        artifact: BUNDLE_STATUS_GUIDE.md
+        sections:
+          - status_at_a_glance
+          - verify_vs_validate_vs_investigate
+          - authority_boundary_matrix
+          - proof_slots
+
+    - id: write_status_meta
+      agent_id: persist
+      skill: write_yaml
+      config:
+        target: collaboration-pathways/meta/bundle-status.v1.yaml
+      output:
+        fields:
+          - collaboration_status
+          - investigation_status
+          - hypothesis_registry_status
+          - reciprocation_required
+          - authority_boundaries
+          - validation_policy
+
+    - id: scaffold_proof_results
+      agent_id: composer
+      skill: scaffold_proof_results_index
+      invokes:
+        - Collaboration.Investigation.PreRegisterHypotheses
+      output:
+        artifacts:
+          - proof-results/README.md
+          - proof-results/index.yaml
+
+    - id: write_instance_playbook
+      agent_id: composer
+      skill: author_application_playbook_instance
+      output:
+        artifact: collaboration-pathways/APPLICATION_PLAYBOOK_POC_INSTANCE.md
+
+    - id: align_manifest_and_instance
+      agent_id: meta
+      skill: merge_yaml
+      config:
+        targets:
+          - collaboration-manifest.yaml
+          - collaboration-pathways/meta/collaboration-instance.yaml
+        keys: [status_ref, status_guide, read_order]
+
+    - id: retitle_hypotheses_header
+      agent_id: composer
+      skill: retitle_hypothesis_registry_header
+      config:
+        target: collaboration-pathways/test/HYPOTHESES.md
+
+    - id: bind_aqua_trees
+      agent_id: attestation
+      skill: Collaboration.Attestation.BindAquaTrees
+      invokes:
+        - Collaboration.Attestation.BindAquaTrees@v1
+      config:
+        targets:
+          - collaboration-pathways/pathways/Collaboration.Meta.EncodeBundleStatus.v1.yaml
+          - collaboration-pathways/patterns/Pattern.CollaborationBundle.StatusVocabulary.yaml
+
+  output:
+    artifact: encoded_bundle_status_vocabulary
+    pattern: Pattern.CollaborationBundle.StatusVocabulary
+
+  gate_profile:
+    default_autonomy: A1

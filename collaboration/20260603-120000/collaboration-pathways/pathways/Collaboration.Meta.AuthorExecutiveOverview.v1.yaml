@@ -1,0 +1,115 @@
+# Collaboration.Meta.AuthorExecutiveOverview@v1
+# Overarching executive report tying PoC, feedback, Pathways, and the Aquafied bundle.
+
+pathway_template:
+  identity:
+    template_id: Collaboration.Meta.AuthorExecutiveOverview@v1
+    artifact_type: pathway-template
+    triple: { domain: Collaboration, subdomain: Meta, action: AuthorExecutiveOverview }
+    version: 1.0.0
+    introduced_in: djat-poc-20260602
+
+  description: |
+    Authors the single high-level executive report that ties together:
+    - Proof-of-Control initiative summary
+    - Structured feedback to the AAIS committee
+    - Pathways Architecture and its application to PoC
+    - The Aquafied collaboration bundle as cryptographic context anchor
+    - Meta context (PathwayRuns, Aqua, hypotheses, status vocabulary)
+    - What bundle validation could prove and how (verify / investigate / policy validate)
+
+    Output: executive-summaries/Executive_Overview.md — the recommended first read
+    for committee leadership before depth documents and PDFs.
+
+  inputs:
+    - name: bundle_dir
+      type: path
+      required: true
+    - name: audience
+      type: string
+      default: "Tricia Wang, Ken Huang, AAIS Society PoC project committee"
+    - name: channel
+      type: string
+      default: djat-poc-20260602
+
+  steps:
+    - id: synthesize_poc_summary
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: proof_of_control_initiative
+        sources:
+          - executive-summaries/PoC_Initiative.md
+          - executive-summaries/PoC_Standard.v0.1.md
+
+    - id: synthesize_feedback_summary
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: structured_feedback
+        sources:
+          - assets/comprehensive-analysis-v0.1.0.pdf
+          - assets/strategic-report.pdf
+          - sidecars/provenance-domain-thesis.md
+
+    - id: synthesize_pathways_summary
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: pathways_architecture
+        sources:
+          - canon/PATHWAYS_ARCHITECTURE_v1.1.0.md
+          - poc-pathways/pathways-index.yaml
+
+    - id: synthesize_application
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: pathways_application_to_poc
+        sources:
+          - sidecars/pathways-framework-extensions.md
+          - poc-pathways/data/poc-gap-matrix.v1.json
+
+    - id: synthesize_bundle_premise
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: aquafied_collaboration_bundle
+        sources:
+          - sidecars/cryptographic-context-anchor-thesis.md
+          - collaboration-pathways/canon/COLLABORATION_BUNDLE_TECHNIQUE.md
+          - aqua-trees-index.yaml
+          - pathway-runs/index.yaml
+
+    - id: synthesize_validation_frame
+      agent_id: composer
+      skill: author_executive_section
+      config:
+        section: what_validation_could_prove
+        sources:
+          - BUNDLE_STATUS_GUIDE.md
+          - collaboration-pathways/test/HYPOTHESES.md
+          - collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+    - id: write_overview
+      agent_id: composer
+      skill: merge_executive_overview
+      output:
+        artifact: executive-summaries/Executive_Overview.md
+
+    - id: wire_read_order
+      agent_id: meta
+      skill: merge_yaml
+      config:
+        targets:
+          - collaboration-manifest.yaml
+          - companion-bundle-index.md
+          - collaboration-spine.md
+        prepend_read_order: executive-summaries/Executive_Overview.md
+
+  output:
+    artifact: executive_overview
+    recommended_first_read: true
+
+  gate_profile:
+    default_autonomy: A1

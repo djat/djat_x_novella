@@ -1,0 +1,541 @@
+# Collaboration bundle content manifest — SHA-256 bound
+manifest_version: "1.0"
+manifest_kind: content_manifest
+bundle_id: djat-novella-20260603
+issued_at: 2026-06-03T22:40:35Z
+issuer_label: "Originator (Pathways framework author)"
+
+state:
+  hash_status: real
+  signature_status: signed
+
+bundle_root_hash:
+  algorithm: sha256
+  method: "sha256(sort-join(rel_path \t content_sha256 \n))"
+  hash: f451d8bcf9b60b24679249025e26175b5cb0089a80c6088b77021936523941fc
+
+file_count: 174
+
+files:
+  - rel_path: BUNDLE_STATUS_GUIDE.md
+    content_sha256: 45f555777eb5bb1cdeba40d48b0a51fc109370fb4256447a0856d1a70a88204d
+    file_size: 1884
+  - rel_path: COLLABORATION_READINESS.md
+    content_sha256: f48a47654b965d76b9b06396f43cf3d81d81eb43677a5eafbf37d81c1ff12587
+    file_size: 769
+  - rel_path: REPOSITORY_README.md
+    content_sha256: a07ac6fd299770a61c0eb24934bf9dea225901761586b962f51327b1919a0ce7
+    file_size: 357
+  - rel_path: aqua-trees-index.yaml
+    content_sha256: ffd139892275aaf28818523512221dd40264cd548ed47df4d8acf551a3a448c0
+    file_size: 26001
+  - rel_path: assets/notes-emergence-report.pdf
+    content_sha256: a1309570a5474c94fe3412fb3df7ca9485ba041400fa63cac3a312bcc09bc749
+    file_size: 183163
+  - rel_path: assets/novella-studio-open-source.pdf
+    content_sha256: 622a750829d8169f36675491ff01da580dd40c5bd5f729e9f2058798b9cead69
+    file_size: 1085832
+  - rel_path: assets/validation-proof/GASPER_LOCKBOX_SPEC.md
+    content_sha256: 09bdb3901199018b9a6980476ba689078d113c6c933c1d9712a0d48dd187282d
+    file_size: 3971
+  - rel_path: assets/validation-proof/README.md
+    content_sha256: 1751c424846222d1628410fe5d97f5a2bcd209dda3f2ca388388c9636bb5e7ef
+    file_size: 405
+  - rel_path: collaboration-manifest.yaml
+    content_sha256: 15033493d84aff8632732b89cb5bae3be9b11a8d2f99f1e4e64ec7b6b06fb2c5
+    file_size: 3089
+  - rel_path: collaboration-pathways/APPLICATION_PLAYBOOK.md
+    content_sha256: f5379955a991841d4dc394f26a5e435a71b0b5e90608ff05000b6e73ce14bbfb
+    file_size: 5802
+  - rel_path: collaboration-pathways/APPLICATION_PLAYBOOK_POC_INSTANCE.md
+    content_sha256: b7b353e95559d369e7d1d061b5e6d62a550e372ab862c32885391be6596f3271
+    file_size: 4497
+  - rel_path: collaboration-pathways/PACKAGE.yaml
+    content_sha256: 7155acf51b663025261ffe877cca8d1564b56d0013731cc0f01eea6d99c22bc5
+    file_size: 4055
+  - rel_path: collaboration-pathways/canon/COLLABORATION_BUNDLE_TECHNIQUE.md
+    content_sha256: 919ff7f69ec4eda9d56df47325b4b1037a818b41ef742a2bdc00826f39064060
+    file_size: 8688
+  - rel_path: collaboration-pathways/meta/bundle-status.v1.yaml
+    content_sha256: 44fe93f6e0f1ac0e689a73cc49191fd40ea3e90d7d7431b8b27956f6ed643286
+    file_size: 954
+  - rel_path: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+    content_sha256: 946d2ddb7db545f3effe04cf5cfcc0d400c8a2231e2bfff435fb72a110f76ced
+    file_size: 1589
+  - rel_path: collaboration-pathways/meta/co-originator-attribution.yaml
+    content_sha256: a54e7c6b16bdcdf2dd1a11dc58fe060148ee8e6cd2c664d1d9f389b0af4aa0fe
+    file_size: 212
+  - rel_path: collaboration-pathways/meta/collaboration-instance.yaml
+    content_sha256: 4d4f815ba67f0dd5eea85979270eacdecf69ec9fda7bee2022cf105d48e14be3
+    file_size: 625
+  - rel_path: collaboration-pathways/meta/djat-novella-20260603.yaml
+    content_sha256: e25bcff6277891f77a4340791ea8229ddbd14144e54464bf6596c145f713516b
+    file_size: 1281
+  - rel_path: collaboration-pathways/pathways/Collaboration.Attestation.BindContentHashes.v1.yaml
+    content_sha256: c29ad46aaf37c5691fef00e4d6e88cfc5d2631528b46fc95d00d3a9655c241f3
+    file_size: 1089
+  - rel_path: collaboration-pathways/pathways/Collaboration.Attestation.BindContentHashes.v1.yaml.aqua.json
+    content_sha256: cb5b2cff319f5b91f0ef1ae1dd92228869856f22608f859bc5e7bafcabd0cfbe
+    file_size: 12934
+  - rel_path: collaboration-pathways/pathways/Collaboration.Attestation.RecordPathwayRun.v1.yaml
+    content_sha256: 6c9b19ef4d6814c12399f0de016d3d44e26a2540c9efdf1b555ba4698decba97
+    file_size: 1982
+  - rel_path: collaboration-pathways/pathways/Collaboration.Attestation.RecordPathwayRun.v1.yaml.aqua.json
+    content_sha256: caf15ba6683ef0bf794fc76313980ed61df5f3e974d9d5d9eacba0307e58e37f
+    file_size: 12937
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.CryptographicContextAnchor.v1.yaml
+    content_sha256: 157d6b0aff98bee21fc9deddee2ba6df7b5145e8b6a70df6f6bcd8ad31b61648
+    file_size: 2476
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.CryptographicContextAnchor.v1.yaml.aqua.json
+    content_sha256: c305e0f6c9ee5b07ef0e3e25fe0b8545c6ae3a31463a72a260066689f4e6c0d2
+    file_size: 12942
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.RewriteLinks.v1.yaml
+    content_sha256: 20945d8487a62ba724951d3cd49010c2c33187a7f3e04cc043653f8724c3cf0d
+    file_size: 758
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.RewriteLinks.v1.yaml.aqua.json
+    content_sha256: 4f0fb79f64ef25d708ac871402bc7bee12de41f127ecdcb2f255355a2607a3ec
+    file_size: 12924
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.SealBundle.v1.yaml
+    content_sha256: 758383143d2a6e9d1bc4fcdbb0d7e1598021641fc9ea6ad3029a118d8c5cbd97
+    file_size: 1960
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.SealBundle.v1.yaml.aqua.json
+    content_sha256: 01dbdccb047f18d06924333d55fa62ec5952c96be5a80c1b0c69f19dba95d0ac
+    file_size: 12926
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.VerifyBundle.v1.yaml
+    content_sha256: f674f1f5226df2cb6340e11ded8606bb971481e185d53d44fd2400db6518c2f4
+    file_size: 1280
+  - rel_path: collaboration-pathways/pathways/Collaboration.Bundle.VerifyBundle.v1.yaml.aqua.json
+    content_sha256: 1a4656c0ab04c1cf33889de479b662f0bab6a7251d8de022573b6421e09ea288
+    file_size: 12928
+  - rel_path: collaboration-pathways/pathways/Collaboration.Canon.UpdateSpec.v1.yaml
+    content_sha256: 5ee31b9e5fcc537ce2df0a50416b00386f0f493c5734f76df114166a2a39907c
+    file_size: 882
+  - rel_path: collaboration-pathways/pathways/Collaboration.Canon.UpdateSpec.v1.yaml.aqua.json
+    content_sha256: 7b9e0bed1585894d762167b1820268965de9ac0c5af8b6a0561af99c5b8b71b7
+    file_size: 12921
+  - rel_path: collaboration-pathways/pathways/Collaboration.Convergence.AssembleBundle.v1.yaml
+    content_sha256: 262bd9aee622015a72e68a38c2ce0ae09ab076c02705293ac03c1b595c3426a7
+    file_size: 1898
+  - rel_path: collaboration-pathways/pathways/Collaboration.Convergence.AssembleBundle.v1.yaml.aqua.json
+    content_sha256: 75574bf837e6b9a8fd173283598e7cac3a29f247b0dffe398dd357727f7b7c75
+    file_size: 12931
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.AssertRelationship.v1.yaml
+    content_sha256: cb2744fd80b37409ebec2be2f8c79b4e3a9d93e1c2f161b733749b4316b9142e
+    file_size: 691
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.AssertRelationship.v1.yaml.aqua.json
+    content_sha256: cb7a152cae2484acffce00d77af88b9d5297b10b74f301e48e3fb4ae7e1177cb
+    file_size: 12932
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.IssuePersonhoodCredential.v1.yaml
+    content_sha256: 8ebedb6f1bf4bdbb60788aff34dd75a648b2946f135466ecd086f9a3988b4895
+    file_size: 843
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.IssuePersonhoodCredential.v1.yaml.aqua.json
+    content_sha256: 8560c4224283f387c3b4bfd85ca69fe73be6adb04cd7f35fd6e742d9854e545d
+    file_size: 12943
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.RevealLockbox.v1.yaml
+    content_sha256: a00467aa99abb25cfbfc7d75677a7d6a66701db227255114a1aad5b735f3dec0
+    file_size: 770
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.RevealLockbox.v1.yaml.aqua.json
+    content_sha256: bfaa9da71f424e540e57509c0a9d17506c932990030ac12de230009fb93b46c7
+    file_size: 12931
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.SealNameLockbox.v1.yaml
+    content_sha256: a3efcfe11396391779afab11f0d6dd4d52e12d0ecebe375da43da252d20fc747
+    file_size: 767
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.SealNameLockbox.v1.yaml.aqua.json
+    content_sha256: 5d9da41806226908e25038fa721cfb24de130d32be9297f4da499e0b20035162
+    file_size: 12933
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.SovereignAttributionProxy.v1.yaml
+    content_sha256: fd0776749afa32e9320eedce9dfee11ff962eacaac3dd56c55cc269d291d628d
+    file_size: 6064
+  - rel_path: collaboration-pathways/pathways/Collaboration.Identity.SovereignAttributionProxy.v1.yaml.aqua.json
+    content_sha256: 5152e86106c31d79b716624c7c0a43523a61e596842274345cc797ff0fb3ee59
+    file_size: 12939
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.DeclarePending.v1.yaml
+    content_sha256: 339bc51d72ffba23e32c70ce6ca36e2eea124f00adf2d99a89a7ca1ff1f8260f
+    file_size: 1181
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.DeclarePending.v1.yaml.aqua.json
+    content_sha256: a8aecffb92a6d07a1dbbc11a7669679e00632729d853a3d9fefd98df3a5e9f86
+    file_size: 12937
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.PreRegisterHypotheses.v1.yaml
+    content_sha256: 488ac11bbabbc225d2d5372f7cb091db8f962873f6eac691228b8e4e1a309397
+    file_size: 953
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.PreRegisterHypotheses.v1.yaml.aqua.json
+    content_sha256: ff08c8dd6103b751471fcc3df8097afac6bb289a0b73f33502e5736d79e095b6
+    file_size: 12944
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.SealOrInvalidateBundle.v1.yaml
+    content_sha256: 3acce3fe5a9e8fbc47b41bf6ce8d691b392f87e3bada4eb3f5f247d6376fe7fa
+    file_size: 1306
+  - rel_path: collaboration-pathways/pathways/Collaboration.Investigation.SealOrInvalidateBundle.v1.yaml.aqua.json
+    content_sha256: e8f4a5cfb05101c1f41c10b0c5e5f8bdf13fb7aae0d4608c052ebbc685b9ba69
+    file_size: 12941
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.AuthorExecutiveOverview.v1.yaml
+    content_sha256: 3df37a4f1de04c1ffe7035cae4f96d9c048e632233674d105063973ff6af9722
+    file_size: 3718
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.AuthorExecutiveOverview.v1.yaml.aqua.json
+    content_sha256: 75e6968393f67e598dab872211276e245f904546c34e60bcdfefd779999a5d9f
+    file_size: 12937
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EmbedTechniqueProvenance.v1.yaml
+    content_sha256: 8dfc10eb7260b4fb161e910f7f9b9623908d86f01226a51f9a41ed101ff3a0ff
+    file_size: 2495
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EmbedTechniqueProvenance.v1.yaml.aqua.json
+    content_sha256: a49c52b9d47cb9b66ec95126da441d77affa391680f38ba6f1f6ff27e52b7203
+    file_size: 12938
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EncodeBundleStatus.v1.yaml
+    content_sha256: 199758edb50f41cfd62371261c108ca87bf0b94fa5b3f42cb42d92da61eac5ac
+    file_size: 3964
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EncodeBundleStatus.v1.yaml.aqua.json
+    content_sha256: a60df1f23dfee0e217daddc85303e5bd6733607039bb0b578e4fdba398aefb53
+    file_size: 12932
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EncodePromptLedger.v1.yaml
+    content_sha256: c0d5fd56daea9262078f79788d83b2d5632d48c472d2104ef71fb22314bcd8e8
+    file_size: 973
+  - rel_path: collaboration-pathways/pathways/Collaboration.Meta.EncodePromptLedger.v1.yaml.aqua.json
+    content_sha256: 800d0ac33c2b3ddfbc284e77a9ce2fee7f54e55d67c6e2b1f1222daaeb73facf
+    file_size: 12932
+  - rel_path: collaboration-pathways/pathways/Collaboration.Naming.RegisterTerm.v1.yaml
+    content_sha256: 3e6d23712e32940d4953ca1ac210896d30107779595688216d1f0047428808fb
+    file_size: 1395
+  - rel_path: collaboration-pathways/pathways/Collaboration.Naming.RegisterTerm.v1.yaml.aqua.json
+    content_sha256: 097c64699cd3c9ce6a9851a9bab03741aa3c34fa4ae05fb5b0861d22c81c4a54
+    file_size: 12924
+  - rel_path: collaboration-pathways/pathways/Collaboration.Privacy.DeIdentify.v1.yaml
+    content_sha256: f1bbf519f1f2b6f05be13b12d0d8cb61a246fdbd628c174d08fe854ddb80fdc0
+    file_size: 1444
+  - rel_path: collaboration-pathways/pathways/Collaboration.Privacy.DeIdentify.v1.yaml.aqua.json
+    content_sha256: 7ccf1ef5e3c91ffc39e0d8785cc95b794c607571f2c05b980a5ae60b9f2f0ffd
+    file_size: 12923
+  - rel_path: collaboration-pathways/pathways/Collaboration.Proof.AwaitCounterpartyBuild.v1.yaml
+    content_sha256: cf9207240013c2113ebd95cccf079d16086cbcdcb6bbef03e8a0b32c857eb58b
+    file_size: 1483
+  - rel_path: collaboration-pathways/pathways/Collaboration.Proof.AwaitCounterpartyBuild.v1.yaml.aqua.json
+    content_sha256: 726e4ab1158f4c61d480031762b8d8a0fc3f95afacd0aea877ef609cbf2a6103
+    file_size: 12937
+  - rel_path: collaboration-pathways/pathways/Collaboration.Proof.RunUnilateralExperiment.v1.yaml
+    content_sha256: 756da36cabe46d9e4ae2faad7bab56776bd108c931e286df2129f84482e6af21
+    file_size: 1594
+  - rel_path: collaboration-pathways/pathways/Collaboration.Proof.RunUnilateralExperiment.v1.yaml.aqua.json
+    content_sha256: a69df4922bdd3b09fde88e71fcfa28d6da8791cb46a568501ecff21bd679a1b4
+    file_size: 12938
+  - rel_path: collaboration-pathways/pathways/Collaboration.Reciprocation.AssembleReturnBundle.v1.yaml
+    content_sha256: 7c29a17cfde2bf7aceda82f628448794bf34178caf4301cdc747eb613e82bdf4
+    file_size: 1610
+  - rel_path: collaboration-pathways/pathways/Collaboration.Reciprocation.AssembleReturnBundle.v1.yaml.aqua.json
+    content_sha256: a30a8631e88bc10f938f5505ad082ec9d2d1e4ea8c34f3388282ac0405922860
+    file_size: 12939
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.Finalize.v1.yaml
+    content_sha256: fa0c4e0714a546dc67c299c0b3346a9ac7b345e62107f981f17f118b649531d5
+    file_size: 740
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.Finalize.v1.yaml.aqua.json
+    content_sha256: 53c258c8eee0bc753b29661ff5d7a5099b8e9e86e17146c41297d80afffdd5e2
+    file_size: 12926
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.HardenGateProfile.v1.yaml
+    content_sha256: c08faee3ee00e28ebd25cc57c2f975e12ba28dae92f8eaf111ee483e55ab9f08
+    file_size: 1909
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.HardenGateProfile.v1.yaml.aqua.json
+    content_sha256: 68717134a1e9da1024787dfe226db0a9800f2604975f2074f9abe2e9107d50b4
+    file_size: 12935
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.RenameTerm.v1.yaml
+    content_sha256: 72b66d147c5d268fa128d0541ccd75887458fa23e3109e203fc56f99d825585a
+    file_size: 1541
+  - rel_path: collaboration-pathways/pathways/Collaboration.Refactor.RenameTerm.v1.yaml.aqua.json
+    content_sha256: 03d8f4f5507d3e2515d2dff20e0d70318fb3358f40f3c927de68de529570877a
+    file_size: 12928
+  - rel_path: collaboration-pathways/pathways/Collaboration.UX.RenderRevealViewer.v1.yaml
+    content_sha256: 065d85d9253ace19d3d2f5542553b0edc67f73e789f5ae229896677bbf6593a8
+    file_size: 857
+  - rel_path: collaboration-pathways/pathways/Collaboration.UX.RenderRevealViewer.v1.yaml.aqua.json
+    content_sha256: a3eccb8b1a095434c4d8bf19f39e19a35bb2225b664dbeed727e280f09262647
+    file_size: 12926
+  - rel_path: collaboration-pathways/pathways/Collaboration.Validation.DynamicUpdateProofLoop.v1.yaml
+    content_sha256: 27c85cef3147b03e7c05beb7562f66a860de68f71af43544085e433d81f4551c
+    file_size: 3534
+  - rel_path: collaboration-pathways/pathways/Collaboration.Validation.DynamicUpdateProofLoop.v1.yaml.aqua.json
+    content_sha256: f0954b9ba2a2fdef23f27fc9333a0bee61a135f32da2b47df0b3ede06bfecb3f
+    file_size: 12942
+  - rel_path: collaboration-pathways/pathways/Collaboration.Validation.SoleSignatoryConfirm.v1.yaml
+    content_sha256: 50e000100ac27b700f40a43c758fd0fcaa2083ef977f0d361ba74c9f89676f5d
+    file_size: 1913
+  - rel_path: collaboration-pathways/pathways/Collaboration.Validation.SoleSignatoryConfirm.v1.yaml.aqua.json
+    content_sha256: 9845d4d354381fa938f0b58aa1c16fdc1c413b12d52a23f2be396ba985790315
+    file_size: 12940
+  - rel_path: collaboration-pathways/pathways/Experience.Collaboration.OpenInvitation.v1.yaml
+    content_sha256: 89edbcc2039b068321ca1c75c9fac6bf76fd20a166e701a0c98b03b857e6aa18
+    file_size: 3738
+  - rel_path: collaboration-pathways/pathways/Experience.Collaboration.OpenInvitation.v1.yaml.aqua.json
+    content_sha256: 63547235da77ee588c8ceaf75df4436471056c34fb2857b744afaec14dca37ba
+    file_size: 12930
+  - rel_path: collaboration-pathways/pathways-index.yaml
+    content_sha256: 398267570e2b74f8b2a55ca8679f9395150d54633f44d651f2d296268f229710
+    file_size: 7381
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.CryptographicContextAnchor.yaml
+    content_sha256: 7ce4dbd47efb365a9ebd2b58357a73544f6dd19c0471ad276155900d3fe40573
+    file_size: 787
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.CryptographicContextAnchor.yaml.aqua.json
+    content_sha256: f86d63f401a3ff8c55a55b6223fadefce8bb186560ed5a672b495c9f99120ef2
+    file_size: 12942
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.SelfDescribing.yaml
+    content_sha256: 396151fa8e163c7393a0aaf393475baa2f476fca1be582da078f467b6abffb11
+    file_size: 2074
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.SelfDescribing.yaml.aqua.json
+    content_sha256: 2d1a3b4ef84fc4978e95d749e69c384527137a4adcd774c3226dd09346d8a9b7
+    file_size: 12930
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.StatusVocabulary.yaml
+    content_sha256: 605afccdb4c604ca9fc7e41ad5e8fbc3c6f3145ac2ee15fef6ebf6500db8b8bb
+    file_size: 1151
+  - rel_path: collaboration-pathways/patterns/Pattern.CollaborationBundle.StatusVocabulary.yaml.aqua.json
+    content_sha256: 0bea1414961a38c0af0567af6ef7230b204418c21e488e372cb4ffb3888c6871
+    file_size: 12936
+  - rel_path: collaboration-pathways/patterns/Pattern.Naming.ProvenancedTermBinding.yaml
+    content_sha256: 370898ae5f06219cefa4615d1515f58360d388e057fc36ca3851255f92975665
+    file_size: 842
+  - rel_path: collaboration-pathways/patterns/Pattern.Naming.ProvenancedTermBinding.yaml.aqua.json
+    content_sha256: 922fb0509553f125abdc7b7b050c758a40a1f846295ed4e688a23af184138aa7
+    file_size: 12925
+  - rel_path: collaboration-pathways/patterns/Pattern.ProjectCollaboration.ConvergenceRepository.yaml
+    content_sha256: 33098858e8967e9a9719081b82d2a9832b89405ab14a11087564937457e15ad1
+    file_size: 2106
+  - rel_path: collaboration-pathways/patterns/Pattern.ProjectCollaboration.ConvergenceRepository.yaml.aqua.json
+    content_sha256: f8a854d879a20d9d834a37800d3998fbc93d1e699d1d75c141c7915688684928
+    file_size: 12942
+  - rel_path: collaboration-pathways/prompt-ledger.yaml
+    content_sha256: 9a16c8bf647c696ca623b1fe41d04b67ff60717580ada23f0a300e8992ffd8f4
+    file_size: 487
+  - rel_path: collaboration-pathways/scripts/00_genesis.py
+    content_sha256: b8ed66d4b2e2a044a5b5f7d8b892c48568c3c0f193b76ca1fdf2be13fd0d6bd3
+    file_size: 1773
+  - rel_path: collaboration-pathways/scripts/01_rename.py
+    content_sha256: 047d3fecfbcc436dc4b8228d7229308013effb067eba4d8577be9eef01b9834f
+    file_size: 5732
+  - rel_path: collaboration-pathways/scripts/01b_rename_fixups.py
+    content_sha256: 610865c42227db8975b3717e69f3e7a7086711ace519288268dbf4f4849b6459
+    file_size: 2208
+  - rel_path: collaboration-pathways/scripts/02_terms.py
+    content_sha256: f5254b1a85f904d7c7c62e8a5af6932fb23c20db96d732da0223b94c6744a2cf
+    file_size: 5254
+  - rel_path: collaboration-pathways/scripts/03_deidentify.py
+    content_sha256: 1baed78cf38e9c898fd9a57d1852660d772f9eae56bea9d2424addfe6d2fd4bf
+    file_size: 3658
+  - rel_path: collaboration-pathways/scripts/04_issue_identities.py
+    content_sha256: acfc2b411a6820041adfeef139147d40adff88c1ba2c3f9350999353d39ad2f1
+    file_size: 11869
+  - rel_path: collaboration-pathways/scripts/05_build_viewer.py
+    content_sha256: 08d829c7d9535b5fd35e473d3b19bbe0c5842bc4c0beaf17c3d7f302005f3b3d
+    file_size: 13342
+  - rel_path: collaboration-pathways/scripts/06_finalize.py
+    content_sha256: beff79807f990e07e1ad12d008468fdff0b4eeb43a9aaeaff8d82478eda83d0c
+    file_size: 5795
+  - rel_path: collaboration-pathways/scripts/07_canon_update.py
+    content_sha256: 668079c476ab419c6ac0cf3ec9061cabe29e557e265a4051ecc65966601f5abf
+    file_size: 5581
+  - rel_path: collaboration-pathways/scripts/08_strip_token.py
+    content_sha256: eeda39973e3836c1b298a51ff12d72331eeb339d6fafefba912f641e8a8fdf91
+    file_size: 3027
+  - rel_path: collaboration-pathways/scripts/09_rename_assay.py
+    content_sha256: 84c2e4a7ef719c61a75f7e03d3ccec624bdc58cfe6b93a28a84b062118eedcb1
+    file_size: 5556
+  - rel_path: collaboration-pathways/scripts/09b_gloss_fix.py
+    content_sha256: 764a4c2754bc13b926ac58c5f4d07d0de37342120f4aee5eac8f0c1c91c68c7b
+    file_size: 1774
+  - rel_path: collaboration-pathways/scripts/10_assay_terms.py
+    content_sha256: 80bd0973be8667f712c8883731ab8ef06f405016ce58ab79479f18d300003c65
+    file_size: 3600
+  - rel_path: collaboration-pathways/scripts/11_scrub_did.py
+    content_sha256: 9857f603f1d36cba5e88b5e763e76b30dc8899a76df8c40179894df9af9dcf0e
+    file_size: 1766
+  - rel_path: collaboration-pathways/scripts/12_redact_name_fragments.py
+    content_sha256: f53ac1d8d63a491acaa9c2cc7fe2f17d923c3f1edeb67a0255f1e75d4b7b77af
+    file_size: 1736
+  - rel_path: collaboration-pathways/scripts/13_harden_v11.py
+    content_sha256: 66d0b4d2cda46dc8705ec4454111c63fc34beef22203355d3431a7b0becb370f
+    file_size: 20701
+  - rel_path: collaboration-pathways/scripts/14_strip_token_followup.py
+    content_sha256: 6e2bda2103ddad5ac09026ae12cc331bc56d837021c6141dfdfd4be4a2de1558
+    file_size: 2171
+  - rel_path: collaboration-pathways/scripts/15_encode_sovereign_attribution.py
+    content_sha256: 13d2d22c03bd1cc608d88ae18f2474b8ab13cca8dac3e54a1178a7eeb56454c8
+    file_size: 8798
+  - rel_path: collaboration-pathways/scripts/16_strip_emdash.py
+    content_sha256: 61cfb8680ba2efad9e5a1d4278d5a652b6cbd68c6b37c4bdbbeb5f4b020211b6
+    file_size: 1741
+  - rel_path: collaboration-pathways/scripts/run_with_provenance.py
+    content_sha256: 03b8231bd2d0b61144aebef6f48d2338dfb3169453ff073b8ee732192d93cb5f
+    file_size: 6811
+  - rel_path: collaboration-pathways/terms/Term.AntiVenom.v1.yaml
+    content_sha256: 19de8ce98ceb45d5752d87ee04361c6956cb21f8cdfadeabe702510d76a7c5de
+    file_size: 586
+  - rel_path: collaboration-pathways/terms/Term.AntiVenom.v1.yaml.aqua.json
+    content_sha256: b2e0327d731e189add2c9882698895c2adfdc9f94935eae13f7e9b40cd82e77b
+    file_size: 12905
+  - rel_path: collaboration-pathways/terms/Term.Assay.v1.yaml
+    content_sha256: de24c5057f21e58e5afabc159f3726be58fedeae4caba0a5cd5cac45a33f8acd
+    file_size: 656
+  - rel_path: collaboration-pathways/terms/Term.Assay.v1.yaml.aqua.json
+    content_sha256: dffc93c6c91fba4965d25577ac87e32ee3d185ef50a817c69a3c66ff2df621f9
+    file_size: 12901
+  - rel_path: collaboration-pathways/terms/Term.CollaborationBundle.v1.yaml
+    content_sha256: 12adfbec9b676c7cd69dbb256806fd41071aa57ee547b11d77c971d405c72cc0
+    file_size: 706
+  - rel_path: collaboration-pathways/terms/Term.CollaborationBundle.v1.yaml.aqua.json
+    content_sha256: 4eb838ddffa59f2fdc0cbdd1932278611eeddb79e4f0eb64fb3574b02ffcc6fb
+    file_size: 12919
+  - rel_path: collaboration-pathways/terms/Term.Synergy.v1.yaml
+    content_sha256: 941dabda7e65f6340e68289fe46f8abd29dbeaae38d05baa9534fe46a81698c8
+    file_size: 729
+  - rel_path: collaboration-pathways/terms/Term.Synergy.v1.yaml.aqua.json
+    content_sha256: 8fab983c1208c5c1e9c8e7ce1090964426a0dfc78de6fac4607d62dbadc6e8ab
+    file_size: 12907
+  - rel_path: collaboration-pathways/terms/Term.TransmissionBundle.v1.yaml
+    content_sha256: 4e470c99454ec2943020cd2b0cb238e4675302e803e0648689d7918bc1968027
+    file_size: 810
+  - rel_path: collaboration-pathways/terms/Term.TransmissionBundle.v1.yaml.aqua.json
+    content_sha256: 660bd5faa7c2a480a54b78d3f2b4b796cbbb8a7a0872273cbadb287941d0f356
+    file_size: 12918
+  - rel_path: collaboration-pathways/test/HYPOTHESES.md
+    content_sha256: a4055c8af23a7f0b6786f8feb6c57b7cbd6f4e6e196c4969ab68aea7a27dfb44
+    file_size: 2928
+  - rel_path: collaboration-spine.md
+    content_sha256: 2e761762bc188acaf7c36c254ebc16b352250fceb6ba9fb65f2b00db443d46fb
+    file_size: 2599
+  - rel_path: companion-bundle-index.md
+    content_sha256: abbb26728bfb350e9cca62edd093ee0f3d6db78b2c8c8be8ce14721d15ffdeaf
+    file_size: 2469
+  - rel_path: executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md
+    content_sha256: 6653ccdfa48abf7c932ac0fc8bcb19caf4cba2c28ff49da050f196ae112f01ed
+    file_size: 10617
+  - rel_path: novella-pathways/APPLICATION_PLAYBOOK.md
+    content_sha256: 978e797f8a8fa98f83e18976f3b99bf5023406ac998914157c09eb4ec11ae221
+    file_size: 950
+  - rel_path: novella-pathways/PACKAGE.yaml
+    content_sha256: e4964d2f266a8013253df6d57da9411659ab4af122170ed9513cfae7d41d0dea
+    file_size: 199
+  - rel_path: novella-pathways/data/editorial-techniques-index.v1.yaml
+    content_sha256: c5e2dbb6a7c9be17cdae63d8c7ef7874b06f726aa4c08f6210259d4dddf0d5d9
+    file_size: 768
+  - rel_path: novella-pathways/pathways/Audience.Analytics.FingerprintTechnique.v1.yaml
+    content_sha256: f23b27a43c799a68ba2a759e5af6713dad8474055b2fb2f9e7818d466c76b4a6
+    file_size: 708
+  - rel_path: novella-pathways/pathways/Audience.Analytics.FingerprintTechnique.v1.yaml.aqua.json
+    content_sha256: e4ee42fd3435dd81aa858770a23a216c6a94e603cda98499ea246ef083d375a9
+    file_size: 12934
+  - rel_path: novella-pathways/pathways/Audience.Behavior.Record.v1.yaml
+    content_sha256: 1bee838dc4a9974af728eb849042a1284e7372cac0f31357270fad9b0fc5038c
+    file_size: 662
+  - rel_path: novella-pathways/pathways/Audience.Behavior.Record.v1.yaml.aqua.json
+    content_sha256: 093965f5c95078ed0354492ff8ca9c1426e0ac3c9e233a8d77cdc1d9436ace5d
+    file_size: 12919
+  - rel_path: novella-pathways/pathways/Editorial.Attestation.RecordEdit.v1.yaml
+    content_sha256: e18d9f51725af374efb3f6bcb0d02d08f044290782b62728ea8056a4d8c1c5e0
+    file_size: 684
+  - rel_path: novella-pathways/pathways/Editorial.Attestation.RecordEdit.v1.yaml.aqua.json
+    content_sha256: 8cf56fdba2c2f40c876640da85efb91aa81a98eb86504c087f69ba2174c5b52d
+    file_size: 12927
+  - rel_path: novella-pathways/pathways/Editorial.Commons.PromoteToCanon.v1.yaml
+    content_sha256: cd3eff89355b95c09e8687d7a4f03cda504d7687ee097fa0c13b25e44d65206a
+    file_size: 675
+  - rel_path: novella-pathways/pathways/Editorial.Commons.PromoteToCanon.v1.yaml.aqua.json
+    content_sha256: d10159fc066808f912b39d821d0e7bf2d53da3220583a87dbcab4a5e207f52dc
+    file_size: 12923
+  - rel_path: novella-pathways/pathways/Editorial.Dataset.ConsentAggregate.v1.yaml
+    content_sha256: 417bbaced4c2ead9aa60a55689a15982eb4a3a176afced47fe55c707a4377ea5
+    file_size: 681
+  - rel_path: novella-pathways/pathways/Editorial.Dataset.ConsentAggregate.v1.yaml.aqua.json
+    content_sha256: 9edabdf13f2527159e7334193e4333e97d4d8dfb9dbe71a690f73aace920c4b4
+    file_size: 12925
+  - rel_path: novella-pathways/pathways/Editorial.MetaTechnique.Compose.v1.yaml
+    content_sha256: ac9c9f0955247a692043d445c0a381d8abc4dbe762dacc9366fdfce738ba38f9
+    file_size: 668
+  - rel_path: novella-pathways/pathways/Editorial.MetaTechnique.Compose.v1.yaml.aqua.json
+    content_sha256: 070fe401cb2649d635ee922c9aa69e00d5b3f8ebe436580778671f05b652d32c
+    file_size: 12922
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.Documentary.v1.yaml
+    content_sha256: 0bd91d07b560cf65dddb4493766ef8a254e05e7d854b5009470b2b8bf753ed36
+    file_size: 699
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.Documentary.v1.yaml.aqua.json
+    content_sha256: d045800aeecb25a75e8732a5af1f9a1f445b492287e11fae1d878c48553929f6
+    file_size: 12934
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.Dramedy.v1.yaml
+    content_sha256: 87d9f42907908fdca5d55b1c4cd33857788c326f1c0e2a648f60732b5af3612f
+    file_size: 683
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.Dramedy.v1.yaml.aqua.json
+    content_sha256: 0023949b27554602c71a157fbda49458574ec9240ad7971af1076132bb9ab4fa
+    file_size: 12930
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.v1.yaml
+    content_sha256: a9b24d460c097ee34c72c120e5a9e6f7bf7c1b090c770dc4aa1740c1acbb7c55
+    file_size: 678
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Frankenbits.v1.yaml.aqua.json
+    content_sha256: ea04e93a1be75f7d5a26cb1bd0f99f49d86f4bf70f5ef34dea780f8b94a19282
+    file_size: 12926
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Register.v1.yaml
+    content_sha256: ffae0f77d2768385fb63d0946cae8e937fbf8755713c4f55337e887d12b889e0
+    file_size: 663
+  - rel_path: novella-pathways/pathways/Editorial.Technique.Register.v1.yaml.aqua.json
+    content_sha256: bb300c99708c7adfc18d6a6251b68d9ba074449560d0fe1b533b9a1c8322efc1
+    file_size: 12923
+  - rel_path: novella-pathways/pathways/Editorial.Timeline.AnchorPathwayRun.v1.yaml
+    content_sha256: 7d120f6283c7fc96ff9d9d79ebbe3b34e5d63b3da611e362a6023369ca45b77f
+    file_size: 688
+  - rel_path: novella-pathways/pathways/Editorial.Timeline.AnchorPathwayRun.v1.yaml.aqua.json
+    content_sha256: 82c3bbcc3af704aac2de046049f96b4a04c91b3a8e1380fd65dceefa1df0ca93
+    file_size: 12926
+  - rel_path: novella-pathways/pathways/Editorial.Timeline.ExportOtio.v1.yaml
+    content_sha256: bda51386a51640bab5a203cd1829e7cbea7162e422453ad16f2115656279d3b5
+    file_size: 654
+  - rel_path: novella-pathways/pathways/Editorial.Timeline.ExportOtio.v1.yaml.aqua.json
+    content_sha256: 0e79d6840646ab8e61a843d85993cca93bfa9b5abf0a5d1c43a721309fb6d72f
+    file_size: 12920
+  - rel_path: novella-pathways/pathways/Experience.Novella.OpenSourceStrategyReview.v1.yaml
+    content_sha256: 0227a26f01265133a257c77fb76c0dbc6a94fb968f02cc4bf3b7fa9952a05355
+    file_size: 715
+  - rel_path: novella-pathways/pathways/Experience.Novella.OpenSourceStrategyReview.v1.yaml.aqua.json
+    content_sha256: d49057f36a4211203ed3e9c0ecc2f27f70133a201d1b4279585ddd6230792412
+    file_size: 12938
+  - rel_path: novella-pathways/pathways/Experience.Novella.SealEditingSession.v1.yaml
+    content_sha256: 2844c16b2d286fa732ccf737b5b10895186e90b8d364090b0d422865418bb1cf
+    file_size: 697
+  - rel_path: novella-pathways/pathways/Experience.Novella.SealEditingSession.v1.yaml.aqua.json
+    content_sha256: 4b72178b86f7bdaf63e6c6697e54f2c3349a64111fac91b4584ed29c0c5502e1
+    file_size: 12932
+  - rel_path: novella-pathways/pathways-index.yaml
+    content_sha256: 214312a5f39d10dfb7d38dc0d5885257158269371a6a3a2ecf3e95b0aa9714ab
+    file_size: 673
+  - rel_path: pathway-runs/index.yaml
+    content_sha256: bac95290ec75c52f44f2bb407df24ef73f8a1a4cdfda21c4780e26a6ecf7a7c0
+    file_size: 315
+  - rel_path: pathway-runs/pr_novella_otio_bridge.json
+    content_sha256: dbf70a6967b1ae7ee4c1321c84956368b66113b8b35d55c846ebc6806213187e
+    file_size: 569
+  - rel_path: proof-results/index.yaml
+    content_sha256: d1b1a168f5fe0038f8aa26f5a2ea71a5d466935b4b669cff018debc079d3f11f
+    file_size: 453
+  - rel_path: sidecars/notes-emergence-to-editorial.md
+    content_sha256: 320dabc03ee09ebe3d98835182e9974e7e03306e35a34519b15fb56263b3afef
+    file_size: 3424
+  - rel_path: technique-commons/README.md
+    content_sha256: 050533d9cf2a5f050cd3b5ca103bd51cf78857c1c1ea17a9178244f918d5456a
+    file_size: 1268
+  - rel_path: technique-commons/frankenbits.example.yaml
+    content_sha256: a25bc27a54baf1004d64f14f964e5857d29139692b7e509c26678611bfa9620c
+    file_size: 835
+  - rel_path: timeline/VERIFIER.md
+    content_sha256: 9be0ebc9b12bc45700a259762430149884aead1c24173a1566b5325e089cb4ec
+    file_size: 1073
+  - rel_path: timeline/events/evt_001_genesis.json
+    content_sha256: ed97dc5df05de7951b1dcd2f5a1e9fabf6745f917b0dfd9342abcee025817bdb
+    file_size: 582
+  - rel_path: timeline/events/evt_002_report_authored.json
+    content_sha256: b447b9f345c2a7f4453788e45e60232ed4caec3c51be525d512ec34b3128bc14
+    file_size: 542
+  - rel_path: timeline/events/evt_003_otio_anchor.json
+    content_sha256: 62434cd831ed6b62807fada0342e1fe70c48358d7d9965aa6ae3b267638b0fa7
+    file_size: 665
+  - rel_path: timeline/otio/bundle_timeline.otio
+    content_sha256: a30c97886a012c7c0fabbc1a9eef915846655330e6e11bb8eabeba4d6f93bd47
+    file_size: 3232
+  - rel_path: timeline/otio/mappings/aqua-otio-map.yaml
+    content_sha256: a332af4b01516764ae3f91b3ad931209e78f6ad57fe9dd7a64b5a7b3edcd4169
+    file_size: 589
+  - rel_path: timeline/otio/schemas/Novella.PathwayRunAnchor.schema.json
+    content_sha256: ea3199f8bea6990bbf5276675a13a1338cb38ee4ab179f24ce54d6519364c74c
+    file_size: 885
+  - rel_path: timeline/timeline-manifest.yaml
+    content_sha256: 5251c32981061413c4b7af1a4232127be16c5f622fe5219a385db19d3c8aa88b
+    file_size: 716

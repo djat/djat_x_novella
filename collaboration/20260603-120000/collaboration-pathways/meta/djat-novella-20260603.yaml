@@ -1,0 +1,36 @@
+# Collaboration instance meta — Novella × Pathways
+
+instance_id: djat-novella-20260603
+channel: djat-novella-20260603
+prepared_by: Originator (Pathways framework author)
+prepared_for: Gasper Chiaramonte / Novella
+date: 2026-06-03
+convergence_path: collaboration/20260603-120000/
+
+collaboration_status: ASSEMBLED
+transmission_status: ASSEMBLED
+
+investigation:
+  investigation_id: h-nov-seal
+  hypothesis: |
+    A Novella editing session can be exported as a self-verifying bundle where
+    OTIO geometry, PathwayRuns, and dynamic license_terms share one bundle_root_hash.
+  success_criteria:
+    - sign_bundle.py verify returns OK on reciprocal bundle
+    - bundle_timeline.otio or project.otio parses as valid OTIO
+    - Every listed edit asset has pathway-runs/pr_*.json
+    - At least one Editorial.Technique.* pathway with genre guardrails
+  blocking_on:
+    party: Gasper Chiaramonte / Novella
+    capability: Novella Studio PathwayRun + OTIO export
+  proof_pathway: Experience.Novella.SealEditingSession@v1
+  status: pending
+
+reciprocation:
+  required: true
+  artifact_pattern: collaboration/YYYYMMDD-HHMMSS-reciprocal/
+  spec: assets/validation-proof/GASPER_LOCKBOX_SPEC.md
+
+timeline:
+  manifest: timeline/timeline-manifest.yaml
+  otio: timeline/otio/bundle_timeline.otio

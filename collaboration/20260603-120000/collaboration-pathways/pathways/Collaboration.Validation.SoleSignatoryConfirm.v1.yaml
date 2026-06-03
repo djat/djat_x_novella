@@ -1,0 +1,57 @@
+# Collaboration.Validation.SoleSignatoryConfirm@v1
+
+pathway_template:
+  identity:
+    template_id: Collaboration.Validation.SoleSignatoryConfirm@v1
+    artifact_type: pathway-template
+    triple: { domain: Collaboration, subdomain: Validation, action: SoleSignatoryConfirm }
+    version: 1.0.0
+
+  description: |
+    Records who may confirm that a collaboration bundle — and any proof returned
+    into it via the dynamic-update loop — is considered validated.
+
+    For djat-poc-20260602 the sole signatory is Tricia Wang (AAIS Society). The
+    policy is mutable: the signatory roster and validation criteria may be updated
+    only through a recorded PathwayRun of this template (not an untracked edit).
+
+  inputs:
+    - name: bundle_id
+      type: string
+      required: true
+    - name: sole_signatory_name
+      type: string
+      default: "Tricia Wang"
+    - name: sole_signatory_affiliation
+      type: string
+      default: "Advanced AI Society (AAIS Society)"
+    - name: validation_scope
+      type: string
+      default: "bundle integrity + H-POC-VALIDATE dynamic-update proof loop"
+
+  steps:
+    - id: draft_policy
+      agent_id: composer
+      skill: write_validation_policy_yaml
+      config:
+        target: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+    - id: record_signatory_attestation
+      agent_id: attestation
+      skill: record_sole_signatory
+      config:
+        non_delegable: true
+        binds: "sole_signatory -> bundle validation authority"
+
+    - id: index_in_manifest
+      agent_id: meta
+      skill: Collaboration.Meta.EmbedTechniqueProvenance
+      invokes: [Collaboration.Meta.EmbedTechniqueProvenance@v1]
+
+  output:
+    artifact: bundle_validation_policy
+    policy_file: collaboration-pathways/meta/bundle-validation-policy.v1.yaml
+
+  gate_profile:
+    default_autonomy: A0
+    non_delegable_acts: [change_sole_signatory, change_validation_criteria]

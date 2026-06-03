@@ -1,0 +1,21 @@
+index_version: "1.0"
+channel: djat-novella-20260603
+techniques:
+  - id: frankenbits
+    display_name: Frankenbits
+    summary: Micro-fragment assembly into a coherent editorial beat
+    pathway_base: Editorial.Technique.Frankenbits@v1
+    forks:
+      - Editorial.Technique.Frankenbits.Documentary@v1
+      - Editorial.Technique.Frankenbits.Dramedy@v1
+    commons_state: discoverable
+    genre_anchors:
+      - documentary
+      - dramedy
+    example_ref: technique-commons/frankenbits.example.yaml
+    originator_placeholder: did:placeholder:gasper-novella-20260603
+  - id: gasper_custom
+    display_name: "(Gasper — add in reciprocal lockbox)"
+    summary: Slot for first technique encoded during H-NOV-SEAL
+    pathway_base: null
+    commons_state: private_draft

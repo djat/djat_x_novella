@@ -1,0 +1,6 @@
+keys/bundle-signing.private.pem
+keys/bundle-signing.key
+keys/aqua-signing.did.json
+tools/aqua/node_modules/
+.DS_Store
+.obsidian/
