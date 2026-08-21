@@ -1,7 +1,7 @@
 ---
 title: "Ella Licensing Choices: Ecosystem Growth & Support Analysis"
 subtitle: "Cross-reference of Novella's draft licensing model against alternatives and the Pathways collaboration bundle"
-author: "Open Media Developer Ecosystem Portal (instance 9)"
+author: "Open Media Developer Ecosystem Portal"
 date: "2026-08-20"
 channel: "djat-novella-ecosystem-20260803"
 source_documents:
@@ -95,7 +95,7 @@ The **Ella Potential Licensing** PDF (nine sections) defines permission tables, 
 
 ## 1.2 Cross-reference corpus
 
-Bundle artifacts referenced in this analysis (paths relative to instance 9 root):
+Bundle artifacts referenced in this analysis (paths relative to the ecosystem portal bundle root):
 
 - **License layering** — `legal/license-layering.md`  
   Four-layer model: OSI, cloud SKU, Pathways, Terms.
@@ -106,7 +106,7 @@ Bundle artifacts referenced in this analysis (paths relative to instance 9 root)
 - **Open Media ecosystem strategy** — `executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md`  
   Hybrid OSS, ports, training substrate, partners.
 
-- **Third-way report** — `executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md` (instance 8)  
+- **Third-way report** — `../20260603-120000/executive-summaries/NOVELLA_PATHWAYS_THIRD_WAY_REPORT.md` (parent Novella collaboration bundle)  
   Third way; dataset moat; malus/clean-room limits.
 
 - **Ella Application Playbook** — `novella-applications/APPLICATION_PLAYBOOK_ELLA.md`  
@@ -115,7 +115,7 @@ Bundle artifacts referenced in this analysis (paths relative to instance 9 root)
 - **Partner boundaries** — `partners/mediabunny/`, `partners/artcraft/`  
   Sovereign partnership specs and invitations.
 
-- **Technique commons** — `technique-commons/README.md` (instance 8)  
+- **Technique commons** — `../20260603-120000/technique-commons/README.md` (parent Novella collaboration bundle)  
   Commons lifecycle vs code license.
 
 ## 1.3 Evaluation dimensions
@@ -484,7 +484,7 @@ Remotion is **not Novella's to license**. It structurally eliminates several "si
 
 ### Bundle gap
 
-Instance 9 encodes **ArtCraft `Render` routing** and **Mediabunny `MediaResolver`** but not **Remotion license class** in Ella playbook. **Recommendation:** extend `Ecosystem.Generation.ModelRoutingContract@v1` metadata with `render_engine_license_tier`.
+The ecosystem portal bundle encodes **ArtCraft `Render` routing** and **Mediabunny `MediaResolver`** but not **Remotion license class** in Ella playbook. **Recommendation:** extend `Ecosystem.Generation.ModelRoutingContract@v1` metadata with `render_engine_license_tier`.
 
 ---
 
@@ -668,7 +668,7 @@ No single company owns the methodology catalog: **creators retain provenance**; 
 
 ### Attestation instead of trust-me PDFs
 
-**Aqua seals**, bundle verification (`sign_bundle.py verify`), and **PathwayRun provenance** (`Pathways.Provenance.BindCommitToPathwayRun@v1`) let third parties check **integrity and lineage offline**. Disputes reference **signed artifacts**, not marketing language. That supports **the same cooperative guarantees across bundles** (instance 8 Novella collaboration, instance 9 ecosystem portal, peer bundles via Pathways Trusted Peering).
+**Aqua seals**, bundle verification (`sign_bundle.py verify`), and **PathwayRun provenance** (`Pathways.Provenance.BindCommitToPathwayRun@v1`) let third parties check **integrity and lineage offline**. Disputes reference **signed artifacts**, not marketing language. That supports **the same cooperative guarantees across bundles** (Novella collaboration bundle, ecosystem portal bundle, and peer bundles via Pathways Trusted Peering).
 
 ## 7.4 Ella + Studio: same rights story for two surfaces
 
@@ -797,7 +797,7 @@ Code license (FSL) and commons state **operate independently** — support docs 
 
 ## 10.2 Add (bundle integration)
 
-- **Add FSL row to license-layering.md** (Legal/docs) — align instance 9 with Ella draft.
+- **Add FSL row to license-layering.md** (Legal/docs) — align legal docs with Ella draft.
 - **Remotion + license tier in Ella playbook** (Product/pathways) — close support gap.
 - **Extend ModelRoutingContract metadata** (Pathways) — render engine license class.
 - **Publish commercial license template** (Legal/sales) — reduce unsettled-terms support drag.
