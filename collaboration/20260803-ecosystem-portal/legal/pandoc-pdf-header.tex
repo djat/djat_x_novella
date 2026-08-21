@@ -1,0 +1,20 @@
+% Pandoc PDF header — table wrapping and readable paths
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{etoolbox}
+
+\hypersetup{colorlinks=true, linkcolor=linkcolor, urlcolor=linkcolor, citecolor=linkcolor}
+
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.25}}
+\AtBeginEnvironment{table}{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.25}}
+
+\makeatletter
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\makeatother
