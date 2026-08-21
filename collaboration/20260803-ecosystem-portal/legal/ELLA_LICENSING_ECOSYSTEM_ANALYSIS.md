@@ -15,8 +15,10 @@ source_documents:
 Novella's draft **Ella Potential Licensing** document proposes a deliberate **three-repo, three-license** architecture:
 
 1. **MIT packages** — reusable UI and helpers (fully open, no strings)
-2. **FSL core** — orchestration, backend, and application assembly (source-available today; **Apache 2.0 after two years** per release; one competition restriction until conversion)
+2. **FSL core** — **F**air **S**ource **L**icense on orchestration, backend, and app assembly (source-available today; **Apache 2.0 after two years** per release; one competition restriction until conversion)
 3. **Closed hosted service** — accounts, rendering, storage, collaboration, billing (funds development)
+
+**FSL (Fair Source License)** is explained in the Reader's guide (below). In one line: it is **not** OSI open source today, but it is **readable, self-hostable, and commercially usable** code with a narrow anti-clone rule that expires on a fixed schedule.
 
 It adds two honesty mechanisms the generative-video category often hides: **explicit Remotion peer licensing** (commercial obligation at 4+ people) and **refusal to call FSL "open source."**
 
@@ -25,9 +27,63 @@ This report evaluates that model against **ten plausible alternatives**, through
 - **Ecosystem growth** — contributors, integrators, enterprises, partners, and competitive dynamics
 - **Support burden** — legal clarity, education, sales engineering, CLA/process overhead, and long-term trust
 
-**Central finding:** The Ella draft is **well aligned** with the Novella × Pathways collaboration bundle's hybrid strategy (open edges, monetized orchestration, guarded editorial moat). Its main gap is **orthogonal to FSL vs MIT**: **Pathways license_terms and consent-scoped export** govern workflow data, training, and inference policy in ways **no code license** (FSL, PolyForm, or OSI) can replace.
+**Central finding:** The Ella draft is **well aligned** with the Novella × Pathways collaboration bundle's hybrid strategy (open edges, monetized orchestration, guarded editorial moat). Its main gap is **orthogonal to FSL vs MIT**: **Pathways license_terms and consent-scoped export** govern workflow data, training, and inference policy in ways **no code license** (FSL, PolyForm, or OSI) can replace — and that is where **creator output rights** and **anti-capture** actually live.
 
-**Recommendation:** Keep the three-tier code model; **formalize FSL in bundle legal docs** (alongside PolyForm for generic cloud SKUs); **encode Remotion and Render-port boundaries in Ella Application Playbook pathways**; treat Pathways as the **fourth licensing layer** in all external-facing licensing narrative.
+**Recommendation:** Keep the three-tier code model; **formalize FSL in bundle legal docs** (alongside PolyForm for generic cloud SKUs); **encode Remotion and Render-port boundaries in Ella Application Playbook pathways**; treat Pathways as the **fourth licensing layer** in all external-facing licensing narrative, especially for users asking "who owns my edits, recipes, and training contributions?"
+
+---
+
+# Reader's guide: FSL and the license landscape
+
+This section defines terms used throughout the report. Ella licensing is easier to misread if **FSL**, **open source**, and **Pathways** are conflated.
+
+## What FSL means
+
+**FSL = Fair Source License**, a member of the **Fair Source** family (alongside related **delayed-open** models such as **BSL**, the Business Source License used by some devtools companies).
+
+| Question | FSL answer (Ella draft) |
+|----------|-------------------------|
+| Can I read the core source? | **Yes** |
+| Can I run and modify it locally? | **Yes** |
+| Can I use it for commercial client work? | **Yes** |
+| Can I self-host for my team or company? | **Yes** |
+| Can I ship a **competing hosted Ella** and sell seats? | **No** (until that release converts) |
+| Is it OSI "open source" while restricted? | **No** — Novella asks readers not to call it that |
+| What happens after two years per release? | That release converts to **Apache 2.0** automatically |
+
+**Why "Fair Source" and not "open source"?** Classic open source (MIT, Apache, GPL) grants broad rights **immediately** and without a competing-product carve-out. FSL trades **immediate universality** for **SaaS protection** while still allowing inspection, self-host, and commercial use of outcomes. The "fair" part is the bargain: community gets real access; the vendor keeps a **time-limited** shield against direct substitution of the hosted product.
+
+**Background:** Delayed-open licenses emerged because many products are **expensive to host** (render, storage, sync) and **easy to clone as a service** once source is fully open. Sentry (BSL), Cockroach (BSL), and Fair Source / FSL are responses to **open-core + cloud margin** economics — not to hiding code from users.
+
+## How FSL differs from nearby options
+
+- **MIT / Apache (OSI)** — Do anything with code **now**, including building a rival hosted product. Best for **utilities and interchange**; weak for protecting orchestration ARR unless moat lives elsewhere (Pathways, dataset, brand).
+
+- **PolyForm** — Source-available **templates** (Noncommercial, Small Business, Free Trial, etc.). Novella's bundle uses PolyForm mainly as vocabulary for **cloud SKUs**; Ella picks **FSL** for the **readable core** because of the **fixed Apache conversion** narrative and Fair Source positioning.
+
+- **AGPL** — Strong copyleft; **network use** can trigger share-alike. **Not viable** for Ella as shipped because **Remotion's terms** prevent licensing the combined app under AGPL honestly (PDF and bundle agree).
+
+- **Invite-only non-commercial (Diffusion-style)** — Blocks **commercial creators** on the engine. Novella **explicitly rejects** this; agencies and paid social content are the wedge.
+
+- **Fully closed** — Simplest vendor control; kills **self-host, audit, and contributor trust**. Ella rejects for core; hosted service remains closed.
+
+- **Dual license (open + commercial)** — FSL-blocked uses buy a **commercial license**. PDF leaves terms unsettled; necessary **escape valve** but high support load until templated.
+
+## Two axes: company code vs creator output
+
+Readers should keep two axes separate:
+
+```text
+Axis 1 — NOVELLA/ELLA CODE (repos)
+  MIT packages · FSL core · closed hosted · Remotion peer
+  Question: "What may I do with *their* software?"
+
+Axis 2 — CREATOR WORKFLOW DATA (Pathways)
+  PathwayRuns · OTIO markers · license_terms · consent_scope · technique commons
+  Question: "What may anyone do with *my* edits, recipes, and exports?"
+```
+
+FSL governs **Axis 1**. It does **not** by itself answer whether Novella may train on your timeline, whether a fork may strip attribution from your techniques, or whether a platform may relabel your workflow as its own dataset. **Pathways governs Axis 2.**
 
 ---
 
@@ -85,6 +141,12 @@ Bundle artifacts referenced in this analysis (paths relative to instance 9 root)
 ---
 
 # 2. Novella's chosen model (detailed)
+
+## 2.0 FSL core (Fair Source License) — recap
+
+The **FSL core** is the orchestration and application-assembly repository under **Fair Source License**. It is the middle tier between **MIT utilities** (left) and **closed hosted** (right). Users may treat it as **real software they can operate**; Novella treats it as **not yet fully open source** until each release's two-year clock converts it to Apache 2.0.
+
+This is **Novella's license on Novella's code**. It is not the license on **your editorial decisions**, agent plans, or exported training bundles — see section 7 and the Reader's guide (Axis 2).
 
 ## 2.1 Architecture
 
@@ -552,9 +614,97 @@ When orchestration behavior is encoded as **Pathway templates** with `license_te
 
 ---
 
-# 7. Pathways third way: how it changes the calculus
+# 7. Pathways: a new licensing and cooperative ownership design space
 
-## 7.1 What code licenses cannot do (AI era)
+The Ella PDF answers **"what can you do with our code?"** Pathways answers **"who owns the workflow intelligence you produce on our platform, and under what terms may it travel?"** That second question is the **anti-capture** layer: the same rights posture creators expect from **open tools**, applied to **process, recipes, and editorial decisions** — not only to compiler source.
+
+## 7.1 What Pathways is (high level)
+
+**Pathways** is a framework for **versioned, attestable workflow templates** (YAML), **recorded executions** (PathwayRun JSON), and **machine-readable policy** (`license_terms`, `consent_scope`) bound to editorial artifacts (often via **OpenTimelineIO** markers).
+
+It is **not** a replacement for MIT, FSL, or a SaaS EULA. It is a **parallel rights layer** for:
+
+- **Techniques and meta-techniques** (how editors work, not just where cuts sit in time)
+- **Agent orchestration steps** (what Ella ran, in what order, under what synthesis boundaries)
+- **Export and training tiers** (what may leave the lockbox, for what purpose)
+- **Commons lifecycle** (private draft → discoverable → progressive recovery → canon)
+
+From the third-way report: Pathways is **private-by-default, cryptographically attestable, interoperable** — neither classic "open source everything" nor classic "platform owns all usage data."
+
+## 7.2 The platform-capture problem Pathways targets
+
+In typical creative SaaS:
+
+- **Geometry** may export (OTIO, EDL, FCPXML) while **decision traces** stay inside the vendor cloud
+- **Terms of use** claim broad **training and improvement** rights in prose users do not read
+- **Forks and third-party clients** cannot verify **consent** or **lineage** on recipes
+- **"Open source" the app** still leaves **dataset and workflow IP** undefined
+
+Novella's time-machine and Ella's agent loops generate **high-value process data**: rejected generations, kept takes, re-prompts, consent moments, technique choices. Without a technical rights layer, **company capture defaults to ToS capture** — regardless of how friendly FSL is on repo code.
+
+Pathways makes **policy explicit, granular, and verifiable** so creators can have **parity of rights over outputs** comparable to owning their project files — even when Novella operates hosted orchestration and monetizes storage/render.
+
+## 7.3 Cooperative ownership mechanics (how users keep rights)
+
+Pathways encodes **creator-centric defaults** and **progressive sharing**, not silent exfiltration.
+
+### Private-by-default
+
+Templates and runs start under terms such as **no_redistribution**. Your workflow recipes are **yours** until you promote or export them under narrower terms. The platform MAM may **store** assets you upload; **training and redistribution** require **Pathways-gated export**, not a blanket ToS grant.
+
+### Explicit consent scopes
+
+**consent_scope** on runs and OTIO markers states **permitted uses**: train, evaluate, redistribute technique, commercial fine-tune, canon merge, etc. Export pathways refuse bundles that lack required markers. **Inference can mirror training**: the same graph that blocks unauthorized training export can block model routes that violate stored policy.
+
+### Technique commons (cooperative, not corporate)
+
+The **technique commons** is a **lifecycle on pathways**, not a single OSS license:
+
+- **Discoverable** — metadata public; runs still private; **attribution_required**, **fork_allowed** on your terms
+- **Progressive recovery** — forks accrue **attribution and optional revenue_share_pct** to originators
+- **Canon retired** — frozen reference versions with **canon_immutable** for stable interchange
+
+No single company owns the methodology catalog: **creators retain provenance**; Novella operates infrastructure and optional marketplace SKUs. Partners (Mediabunny, ArtCraft) plug in at **ports** without merging repos or absorbing user technique rights by default.
+
+### Attestation instead of trust-me PDFs
+
+**Aqua seals**, bundle verification (`sign_bundle.py verify`), and **PathwayRun provenance** (`Pathways.Provenance.BindCommitToPathwayRun@v1`) let third parties check **integrity and lineage offline**. Disputes reference **signed artifacts**, not marketing language. That supports **the same cooperative guarantees across bundles** (instance 8 Novella collaboration, instance 9 ecosystem portal, peer bundles via Pathways Trusted Peering).
+
+## 7.4 Ella + Studio: same rights story for two surfaces
+
+| Surface | What you produce | Pathways role |
+|---------|------------------|---------------|
+| **Novella Studio** | Cuts, bins, time-machine traces, editorial techniques | Editorial pathways, OTIO anchors, export tiers |
+| **Ella** | Agent plans, tool loops, generative staging | ZTP boundaries, orchestration PathwayRuns, consent on agent steps |
+
+Both share **Application Playbook** packaging and vendored **IDE core** pathways (provenance, anti-slop pipeline, longitudinal tracking). A user need not understand FSL vs MIT to understand: **my recipe exports carry my license_terms; the company's repo license does not automatically become my output license.**
+
+## 7.5 What Pathways offers that FSL/MIT cannot
+
+| Capability | Code license (FSL/MIT) | Pathways |
+|------------|------------------------|----------|
+| Fork orchestration repo | Yes / conditional | N/A |
+| Own edit decision traces | Not specified | **Default yes**, private terms |
+| Opt-in training contribution | Not specified | **consent_scope** required |
+| Attribution on technique fork | Not specified | **license_terms** on template |
+| Revoke or narrow reuse | Impractical at ToS level | **Export tier + commons state** |
+| Prove what an agent did | No | **PathwayRun + ZTP audit** |
+| Peer bundle without merge | No | **PTP overlay, cross-bundle anchor** |
+
+**Malus / clean-room note:** Competitors may reimplement **patterns** from public behavior regardless of FSL. Pathways strengthens position on **attested recipes and consent-bounded datasets**, not on hiding UI code alone.
+
+## 7.6 Narrative for readers evaluating Novella/Ella
+
+A coherent public story:
+
+1. **We open the edges** (MIT packages, interchange, adapters) and **source-available the orchestration core** (FSL → Apache), so you are not locked out of the engine.
+2. **We monetize orchestration margin** (hosted render, storage, sync) — ArtCraft-shaped: free product, paid compute — not your right to edit commercially.
+3. **We do not claim your editorial intelligence by default.** Pathways terms travel with **your** techniques, runs, and exports; training uses **opt-in, attributed** bundles.
+4. **We attest what we can verify** — seals, OTIO inventory, pathway runs — so partners and future you can trust exports without trusting a slogan.
+
+That is the **cooperative ownership design space**: company sustainability via **infrastructure and SKUs**, creator sovereignty via **process licensing** — two layers, one product.
+
+## 7.7 What code licenses cannot do (AI era)
 
 From bundle polyform guide and third-way report:
 
@@ -562,7 +712,7 @@ From bundle polyform guide and third-way report:
 - OSI edges **do not protect** editorial decision corpus without consent metadata
 - **VELM/training value** lives in **process traces**, not compositor source alone
 
-## 7.2 Ella Application Playbook alignment
+## 7.8 Ella Application Playbook alignment
 
 `Experience.Ella.ApplicationPlaybook@v1` composes:
 
@@ -572,7 +722,7 @@ From bundle polyform guide and third-way report:
 
 **Growth implication:** Developers adopt Ella not only for license clarity but for **attested orchestration** interoperable with Studio time-machine exports.
 
-## 7.3 Technique commons lifecycle
+## 7.9 Technique commons lifecycle
 
 | State | Growth effect | Support effect |
 |-------|---------------|----------------|
@@ -680,9 +830,9 @@ The Ella draft licensing model is a **credible, internally consistent** implemen
 
 Against alternatives, it **dominates** NC and closed models for Novella's stated wedge, **beats** full MIT for orchestration monetization, and **matches** enterprise needs better than perpetual proprietary core **without** the abandonment risk of closed source.
 
-The collaboration bundle's Pathways layer is not optional decoration: it is what allows Novella to pursue **ecosystem growth through attested interoperability** while defending **editorial intelligence** in an era when code licenses alone are **necessary but insufficient**.
+The collaboration bundle's Pathways layer is not optional decoration: it is what allows Novella to pursue **ecosystem growth through attested interoperability** while defending **editorial intelligence** in an era when code licenses alone are **necessary but insufficient**. For creators, Pathways is the mechanism by which **output and technique rights stay with editors** — cooperative ownership of process — while Novella's FSL/MIT stack governs **company code**, not a silent grab of workflow data.
 
-**Net assessment:** **Proceed with the PDF architecture**; invest support savings into **unified legal + Pathways documentation**, **Remotion/Render encoding**, and **published commercial-license terms** so ecosystem growth is limited by product value, not license confusion.
+**Net assessment:** **Proceed with the PDF architecture**; invest support savings into **unified legal + Pathways documentation** (especially **Axis 1 vs Axis 2** for readers), **Remotion/Render encoding**, and **published commercial-license terms** so ecosystem growth is limited by product value, not license confusion — and so users understand they can hold **the same class of rights over their outputs** that open source grants over source code.
 
 ---
 
@@ -698,13 +848,29 @@ The collaboration bundle's Pathways layer is not optional decoration: it is what
 
 # Appendix B — Glossary
 
-| Term | Definition |
-|------|------------|
-| **FSL** | Fair Source License; source-available with use restrictions converting to Apache 2.0 after delay |
-| **Pathways** | Versioned YAML workflow templates with `license_terms` and attestable PathwayRuns |
-| **OTIO** | OpenTimelineIO; editorial geometry interchange |
-| **Ports** | Novella seam interfaces: MediaResolver, ProjectStore, SyncProvider, AssetCatalog, Auth, Render |
-| **Third way** | Private-by-default attested recipes + open interchange, vs classic OSS vs classic closed IP |
+- **FSL (Fair Source License)** — Source-available license with a **competing-use restriction** that **automatically converts** each release to **Apache 2.0** after a fixed delay (two years in Ella draft). Part of the **Fair Source** family; **not** OSI open source while restricted.
+
+- **Fair Source** — Umbrella term for licenses that publish source with **limited use restrictions** and a **defined path** to full open source. Between closed source and immediate OSI openness.
+
+- **BSL (Business Source License)** — Another delayed-open model (e.g. Sentry, Cockroach). Similar economics to FSL; different parameterization and branding.
+
+- **PolyForm** — Family of **source-available** license **templates** (Noncommercial, Free Trial, etc.). Novella bundle references PolyForm for **cloud SKU** vocabulary; Ella core uses **FSL**.
+
+- **OSI open source** — Licenses approved by the Open Source Initiative (MIT, Apache-2.0, GPL, etc.). Broad rights **immediately**, without Fair Source competition carve-outs.
+
+- **Pathways** — Versioned YAML **workflow templates** with **license_terms**, recorded **PathwayRuns**, and **consent_scope** — a **process and output-rights** layer separate from repo licenses.
+
+- **license_terms** — Machine-readable policy on a pathway template or run (e.g. attribution_required, fork_allowed, no_redistribution, revenue_share_pct).
+
+- **consent_scope** — Explicit permission marker for export, training, and inference classes tied to OTIO or runs.
+
+- **Technique commons** — Lifecycle states (private → discoverable → progressive recovery → canon) for **editorial techniques**; not one OSS license on all user content.
+
+- **Third way** — Pathways + Aqua: **private-by-default attested recipes** plus open interchange (OTIO), vs classic OSS vs classic closed IP.
+
+- **OTIO (OpenTimelineIO)** — Editorial **geometry** interchange (where cuts sit in time).
+
+- **Ports** — Novella seam interfaces (MediaResolver, ProjectStore, SyncProvider, AssetCatalog, Auth, Render) where partners attach without repo merge.
 
 # Appendix C — Source note
 
