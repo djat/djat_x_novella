@@ -1,0 +1,12 @@
+manifest_version: "1.0"
+bundle_channel: djat-novella-ecosystem-20260803
+roles:
+  project_anchor: timeline/otio/project.otio
+  attestation_track: Pathways.MediaAnchor
+events:
+  - id: evt_001_portal_genesis
+    path: timeline/events/evt_001_portal_genesis.json
+  - id: evt_002_media_bundle_canon
+    path: timeline/events/evt_002_media_bundle_canon.json
+  - id: evt_003_interop_anchor
+    path: timeline/events/evt_003_interop_anchor.json

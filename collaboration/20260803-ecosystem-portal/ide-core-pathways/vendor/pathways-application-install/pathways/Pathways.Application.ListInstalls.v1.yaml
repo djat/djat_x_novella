@@ -1,0 +1,80 @@
+# Pathways.Application.ListInstalls@v1
+#
+# Reports which bundles are present, at what version, and whether they drifted.
+
+pathway_template:
+  identity:
+    template_id: Pathways.Application.ListInstalls@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Application, action: ListInstalls }
+    version: 1.0.0
+    display_name: "List Application Bundle installs"
+
+  description: |
+    Lists installed bundles with their versions, artifact counts, attribution
+    terms, and last known drift state.
+
+    The list is read from the database index when one is available and rebuilt
+    from the git-tracked ledger when it is not. That fallback is the reason the
+    ledger exists: a host that lost its database should still be able to say
+    what it installed and whom it owes attribution to.
+
+  term: Term.ApplicationBundleInstall@v1
+
+  inputs:
+    - name: include_uninstalled
+      type: boolean
+      default: false
+    - name: source
+      type: string
+      default: index
+      description: "index (database) or ledger (git-tracked file)"
+
+  steps:
+    - id: read_index
+      order: 1
+      agent_id: pathways_bundle
+      skill: list_install_rows
+      boundary_class: deterministic
+      expected_output: Install rows with their items
+
+    - id: fallback_to_ledger
+      order: 2
+      agent_id: pathways_bundle
+      skill: read_install_ledger
+      boundary_class: deterministic
+      expected_output: Ledger entries when the index is empty or unavailable
+      config:
+        ledger: applications/INSTALL_LEDGER.yaml
+        only_when_index_unavailable: true
+
+    - id: summarize
+      order: 3
+      agent_id: pathways_bundle
+      skill: summarize_installs
+      boundary_class: deterministic
+      expected_output: One row per bundle with version, counts, and drift state
+
+  output:
+    artifact: application_bundle_install_list
+    format: json
+    fields:
+      - installs
+      - count
+
+  governance_descriptor: "bundle:pathways-application-install revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  tags:
+    - application-bundle
+    - inventory

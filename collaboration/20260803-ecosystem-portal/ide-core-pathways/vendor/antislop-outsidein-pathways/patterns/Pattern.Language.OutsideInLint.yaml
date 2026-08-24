@@ -1,0 +1,77 @@
+# Pattern.Language.OutsideInLint
+#
+# The reusable shape behind this bundle, stated so it can be applied to
+# something other than a slop lint.
+
+schema: pathways_pattern/1.0
+pattern_id: Pattern.Language.OutsideInLint
+title: Outside-in lint with source mapping and micronized repair
+term: Term.AntiSlopStyleGuide@v1
+
+problem: >
+  Linting a repository lints intent. Linting a rendered site lints what the
+  reader receives, which is what actually matters, but a finding against
+  rendered output names a URL and a DOM path and neither of those can be
+  edited. Teams therefore either lint the wrong artifact or produce reports
+  nobody can act on.
+
+forces:
+  - Rendered output is the only honest subject; source files are the only
+    editable one.
+  - Detection can be deterministic; rewriting prose cannot.
+  - A report that cannot be traced to files is advisory only, and advisory
+    reports are not acted on.
+  - Batched fixes are cheaper to make and much more expensive to review,
+    revert, or cite.
+
+solution: |
+  Five stages, each with a checkable output:
+
+  1. Crawl the rendered surface with a real browser, capturing text, a content
+     hash, a DOM path, and geometry per block. Geometry is what allows layout
+     to be judged by measurement rather than by taste.
+  2. Lint the corpus with deterministic rules, keeping the flagged text
+     verbatim and hashed.
+  3. Map each finding back to the file and structural locator that produced it,
+     excluding build outputs, and report unmapped findings as unmapped rather
+     than assigning them to a plausible file.
+  4. Propose replacements under review, then re-lint the proposals so a repair
+     cannot introduce the defect it was meant to remove.
+  5. Apply one finding per commit with trailers naming the run, the rule, the
+     clause, and the before and after hashes; bind each commit to its run as a
+     git note; then rebuild, re-crawl, and diff the reports.
+
+consequences:
+  benefits:
+    - Every finding is independently checkable against a named tree.
+    - Every fix is independently revertable and independently citable.
+    - Provenance survives a database loss, because it lives in git.
+    - Layout defects become arguable about thresholds rather than about taste.
+  costs:
+    - A crawl is orders of magnitude slower than a grep.
+    - One commit per finding produces a long history; the history is the point,
+      but a reviewer expecting three commits will find thirty.
+    - Source mapping fails on text assembled at runtime from several files, and
+      those findings stay unmapped.
+
+anti_patterns:
+  - Repairing the finding in dist/ or a generated data mirror, which the next
+    build silently reverts.
+  - Matching before and after findings by index, which reports phantom
+    resolutions whenever text above a finding changes.
+  - Measuring layout occupancy from container bounds, which reports a page as
+    full whenever a wrapper is full-bleed.
+
+applies_beyond_slop:
+  - Accessibility findings mapped from rendered roles back to components.
+  - Broken-link and orphan-page audits mapped back to registry entries.
+  - Terminology and translation drift between a canon file and its published
+    rendering.
+
+authors:
+  - did: did:placeholder:collaborator-2-2026-07-22
+    role: source-concept
+    public_label: Collaborator 2
+  - did: did:placeholder:dj-thomson-2026-07-22
+    role: pathways-formalization
+    public_label: DJ Thomson

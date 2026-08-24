@@ -1,0 +1,142 @@
+# Bros.Language.AntiSlop.RepairInRepo@v1
+#
+# One finding, one commit, no exceptions. The reason is reviewability: a batch
+# commit that fixes nine findings cannot be reverted for the one that was
+# wrong, and cannot be cited as evidence for any single finding. Micronizing
+# costs nothing and makes every claim in the contribution report independently
+# checkable.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.RepairInRepo@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: RepairInRepo }
+    version: 1.0.0
+    display_name: "Apply approved fixes as one commit per finding"
+
+  description: |
+    Applies each approved finding to its source file and commits it alone, with
+    machine-greppable trailers naming the pathway run, the finding, the rule,
+    the feedback clause, and the before and after hashes.
+
+    Build outputs are never touched here. Editing dist/ or data.js in a repair
+    commit would mix generated content into a prose diff and make the commit
+    unreadable; regeneration is a separate, later commit.
+
+  inputs:
+    - name: report
+      type: path
+      required: true
+    - name: repo_root
+      type: path
+      required: true
+    - name: branch
+      type: string
+      required: true
+    - name: approved_findings
+      type: array
+      required: true
+      description: Finding ids cleared by review; nothing else is applied
+    - name: base_commit
+      type: string
+      required: true
+
+  steps:
+    - id: verify_before_state
+      order: 1
+      agent_id: provenance
+      skill: verify_before_hashes
+      boundary_class: deterministic
+      expected_output: Confirmation each source still matches its before_sha256
+      config:
+        repo_root: "{{repo_root}}"
+        # A report written against a tree that has since moved is refused
+        # rather than force-applied. Silent reapplication is how a repair
+        # overwrites someone else's edit.
+        abort_on_drift: true
+
+    - id: check_clean_tree
+      order: 2
+      agent_id: provenance
+      skill: assert_clean_worktree
+      boundary_class: deterministic
+      expected_output: Clean worktree on the expected branch
+      config:
+        branch: "{{branch}}"
+
+    - id: apply_one_finding
+      order: 3
+      agent_id: antislop_lint
+      skill: apply_finding_edit
+      boundary_class: deterministic
+      expected_output: Exactly one finding's text replaced in its source files
+      config:
+        approved_findings: "{{approved_findings}}"
+        # A registry value and its inline HTML mirror are the same finding, so
+        # they travel in one commit; two findings never do.
+        allow_multi_file_single_finding: true
+        forbid_paths: ["dist/**", "**/data.js"]
+
+    - id: commit_one_finding
+      order: 4
+      agent_id: provenance
+      skill: commit_with_trailers
+      boundary_class: deterministic
+      expected_output: One commit carrying the full trailer contract
+      config:
+        subject_format: "fix(anti-slop): {{finding.summary}} [{{finding.id}}]"
+        trailers:
+          - Pathway-Id
+          - Pathway-Run-Id
+          - Finding-Id
+          - Rule-Id
+          - Feedback-Clause
+          - Report
+          - Crawl-Surface
+          - Source-File
+          - Source-Locator
+          - Before-Sha256
+          - After-Sha256
+          - Base-Commit
+
+    - id: emit_commit_map
+      order: 5
+      agent_id: provenance
+      skill: write_commit_map
+      boundary_class: deterministic
+      expected_output: COMMIT_MAP.yaml binding every finding id to its commit sha
+
+  output:
+    artifact: repair_ladder
+    format: yaml
+    fields:
+      - commits
+      - skipped
+      - commit_map_path
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A2
+    max_autonomy: A2
+    review_required_for: [apply_one_finding]
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - anti-slop
+    - repair
+    - micronized-commits

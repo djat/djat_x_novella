@@ -1,0 +1,40 @@
+schema: bros_analogy_categories/1.0
+term: Term.Analogy.ProvenancedBinding@v1
+extends: Pattern.Naming.ProvenancedTermBinding
+
+categories:
+  - id: composition
+    label: Composition analogies
+    description: Parts combine into a greater whole.
+    examples:
+      - id: voltron
+        term: Term.Analogy.VoltronComposition@v1
+        mapping:
+          limbs: individual household FOG circles
+          combined_form: federated synergy analysis circle
+          power: cross-household latent match discovery without balance-sheet exposure
+
+  - id: journey
+    label: Journey analogies
+    description: Paths, gates, rooms, and steps.
+    examples:
+      - governance_pathway: "Four auditable steps from quorum through capital call"
+      - closing_room: "Agreement review after match selection"
+
+  - id: trust
+    label: Trust-mechanism analogies
+    description: Cryptographic and process-bound trust, not personal trust.
+    examples:
+      - lockbox: "Sealed identity layer in FPP 0/1 split"
+      - seal: "Ed25519 bundle_root_hash signature"
+
+  - id: mechanical
+    label: Mechanical analogies
+    description: Pipeline, mesh, substrate. Use sparingly; flagged by anti-slop lint.
+    anti_slop_flag: true
+    examples:
+      - mesh: "Anonymous commitment slots in activation dashboard"
+
+registration:
+  pathway: Bros.Analogy.Register@v1
+  classify_pathway: Bros.Analogy.Classify@v1

@@ -1,0 +1,15 @@
+term:
+  id: Term.AntiSlopStyleGuide@v1
+  definition: >
+    A composable Communication/NLP primitive: modular style rules, lint pathways,
+    and seed prompts that enforce tight cohesive prose for naive readers without
+    meta-document description or trust-framing turn-offs.
+  scope: name_and_method
+  grounded_feedback: fb:collaborator-2-20260722/overall
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - { did: did:placeholder:dj-thomson-2026-07-22, pct: 50, role: pathways-formalization }
+      - { did: did:placeholder:collaborator-2-2026-07-22, pct: 50, role: source-concept, public_label: Collaborator 2 }
+    revocation_scope_max: self_only

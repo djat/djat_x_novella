@@ -1,0 +1,54 @@
+# Bros.Language.AntiSlop.ApplySeedPrompt@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.ApplySeedPrompt@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: ApplySeedPrompt }
+    version: 1.0.0
+
+  description: |
+    Assemble staged seed prompt deterministically, run LLM revision on input artifact.
+    Staged-prompt contract (Pathways 1.2 §4.9.3): content-addressable prompt file;
+    boundary_class synthesis on LLM step only.
+
+  inputs:
+    - name: input_text
+      type: string
+      required: true
+    - name: seed_prompt
+      type: path
+      default: bros-pathways/prompts/Language.AntiSlop.SeedPrompt.v1.md
+    - name: practice_profile
+      type: ref
+      default: bros-anti-slop@v1
+    - name: document_kind
+      type: string
+      default: general
+
+  steps:
+    - id: assemble_prompt
+      agent_id: meta
+      skill: staged_prompt_assembly
+      boundary_class: deterministic
+    - id: revise_prose
+      agent_id: synthesis
+      skill: llm_prose_revision
+      boundary_class: synthesis
+      config:
+        prompt_ref: Language.AntiSlop.SeedPrompt.v1
+    - id: record_run
+      agent_id: attestation
+      skill: Collaboration.Attestation.RecordPathwayRun@v1
+
+  output:
+    artifact: revised_text
+    includes: [pathway_run_id, prompt_hash]
+
+  gate_profile:
+    default_autonomy: A2
+    non_delegable_acts: [publish_attested_copy]
+
+  grounded_feedback:
+    - fb:collaborator-2-20260722/anti-slop-optimization
+    - fb:collaborator-2-20260722/no-meta-document-description

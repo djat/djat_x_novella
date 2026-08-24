@@ -1,0 +1,76 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_crawl",
+  "pathway_id": "Web.Corpus.CrawlRenderedSite@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:36Z",
+  "ide": {
+    "host": "Davids-MacBook-Pro-2.local",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.11.12",
+    "ide_root": "/Users/djathomson/Projects/davidXverses/legal-services-crew",
+    "ide_commit": "a8516fac76dca7a12cf962f2eee5d91cc17b6fab"
+  },
+  "inputs": {
+    "base_url": "http://127.0.0.1:8766",
+    "viewports": [
+      1440,
+      1920
+    ]
+  },
+  "steps": [
+    {
+      "id": "discover_routes",
+      "boundary_class": "deterministic",
+      "result": {
+        "routes": 8
+      }
+    },
+    {
+      "id": "render_and_harvest",
+      "boundary_class": "deterministic",
+      "result": {
+        "blocks": 374,
+        "affordances": 163
+      }
+    },
+    {
+      "id": "measure_layout",
+      "boundary_class": "deterministic",
+      "result": {
+        "viewports": [
+          1440,
+          1920
+        ]
+      }
+    },
+    {
+      "id": "capture_screenshots",
+      "boundary_class": "deterministic",
+      "result": {
+        "enabled": true
+      }
+    },
+    {
+      "id": "emit_corpus",
+      "boundary_class": "deterministic",
+      "result": {
+        "schema": "SiteCorpus/1.0"
+      }
+    }
+  ],
+  "outputs": {
+    "corpus_path": "/Users/djathomson/Projects/djat_x_novella/collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/evidence/crawl/corpus.json",
+    "corpus_sha256": "02cd16b1cbd26d8ec1726b4f3a1b54b56ee5d1bbc46cebfd140e13cc1e15a951",
+    "summary": {
+      "pages": 8,
+      "pages_by_kind": {
+        "portal_page": 8
+      },
+      "blocks": 374,
+      "links": 163,
+      "errors": 0
+    }
+  }
+}

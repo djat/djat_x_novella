@@ -1,0 +1,42 @@
+# Bros.Identity.PseudoanonymizeCollaborators@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Identity.PseudoanonymizeCollaborators@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Identity, action: PseudoanonymizeCollaborators }
+    version: 1.0.0
+
+  description: |
+    Issue FPP 0/1 credentials with public Collaborator N labels and sealed lockboxes.
+    Public artifacts show Collaborator 1 / Collaborator 2 only; real identity claimable
+    via Collaboration.Identity.SovereignAttributionProxy@v1.
+
+  inputs:
+    - name: roster
+      type: path
+      default: attribution/collaborators-v1/COLLABORATOR_ROSTER.yaml
+    - name: subjects
+      type: path
+      description: gitignored keys/subjects.collaborators.private.json
+
+  steps:
+    - id: issue_phc
+      agent_id: attestation
+      skill: Collaboration.Identity.IssuePersonhoodCredential@v1
+    - id: seal_lockbox
+      agent_id: attestation
+      skill: Collaboration.Identity.SealNameLockbox@v1
+    - id: publish_roster
+      agent_id: meta
+      skill: emit_collaborator_roster_yaml
+
+  output:
+    artifact: collaborators_v1_bundle
+    includes: [COLLABORATOR_ROSTER.yaml, credentials, lockboxes, CLAIM_INSTRUCTIONS.md]
+
+  gate_profile:
+    default_autonomy: A1
+    non_delegable_acts: [issue_personhood_credential, seal_name_lockbox]
+
+  reference: djat_x_poc/collaboration-pathways/scripts/04_issue_identities.py

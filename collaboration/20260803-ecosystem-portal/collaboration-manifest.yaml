@@ -1,0 +1,129 @@
+# =============================================================================
+# OPEN MEDIA DEVELOPER ECOSYSTEM PORTAL: bundle manifest
+# =============================================================================
+
+manifest_version: "1.0"
+
+bundle:
+  name: "Open Media Developer Ecosystem Portal"
+  prepared_by: "Originator (Pathways framework author)"
+  prepared_for: "Novella, Mediabunny, ArtCraft partners, developers, legal"
+  date: 2026-08-03
+  channel: djat-novella-ecosystem-20260803
+  bundle_kind: media
+  purpose: |
+    Expand Novella × Pathways collaboration into an ecosystem portal: strategy
+    (Novella OSS vs OpenReel), PolyForm legal guide, Mediabunny and ArtCraft sovereign
+    partnership invitations, developer contracts, static site at portal/.
+  disclosure_boundary: architecture-and-method
+  contains_code: false
+  collaboration_kind: ecosystem-portal-and-partner-invitation
+  reciprocation_required: false
+  status: ASSEMBLED
+  status_note: "Instance 9; extends instance 8; H-MEDIA-* pre-registered"
+
+parent_bundle:
+  path: ../20260603-120000/
+  channel: djat-novella-20260603
+  bundle_root_hash: f451d8bcf9b60b24679249025e26175b5cb0089a80c6088b77021936523941fc
+  ref: lineage.yaml
+
+read_order:
+  - executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md
+  - companion-bundle-index.md
+  - legal/license-layering.md
+  - legal/polyform-decision-guide.md
+  - partners/mediabunny/INVITATION.md
+  - partners/mediabunny/MEDIABUNNY_BOUNDARY_SPEC.md
+  - partners/artcraft/INVITATION.md
+  - partners/artcraft/ARTCRAFT_BOUNDARY_SPEC.md
+  - developers/media-resolver-contract.md
+  - developers/otio-pathway-bridge.md
+  - developers/open-media-peering-interop.md
+  - collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md
+  - interop/cross-bundle-anchor.yaml
+  - timeline/timeline-manifest.yaml
+  - ecosystem-pathways/pathways-index.yaml
+  - mediabunny-pathways/pathways-index.yaml
+  - artcraft-pathways/pathways-index.yaml
+  - ide-core-pathways/pathways-index.yaml
+  - novella-applications/APPLICATION_PLAYBOOK_NOVELLA_STUDIO.md
+  - novella-applications/APPLICATION_PLAYBOOK_ELLA.md
+  - novella-applications/pathways-index.yaml
+  - collaboration-pathways/test/HYPOTHESES.md
+  - lineage.yaml
+
+files:
+  - path: executive-summaries/
+    role: executive-summaries
+  - path: legal/
+    role: legal-guides
+  - path: partners/
+    role: partner-invitations
+  - path: developers/
+    role: developer-guides
+  - path: collaboration-pathways/
+    role: media-bundle-technique
+  - path: ecosystem-pathways/
+    role: ecosystem-domain-pathways
+  - path: interop/
+    role: cross-bundle-peering
+  - path: timeline/
+    role: otio-anchor
+  - path: pathway-runs/
+    role: pathway-run-ledger
+  - path: mediabunny-pathways/
+    role: partner-domain-pathways
+  - path: artcraft-pathways/
+    role: partner-domain-pathways
+  - path: ide-core-pathways/
+    role: ide-core-vendor
+  - path: novella-applications/
+    role: application-playbooks
+  - path: collaboration-pathways/test/
+    role: hypothesis-registry
+
+technique_provenance:
+  technique: collaboration-bundle
+  technique_extension: media-bundle
+  technique_version: "1.0 (Pathways v1.1.0 encoding)"
+  canon_ref: ../20260603-120000/collaboration-pathways/canon/COLLABORATION_BUNDLE_TECHNIQUE.md
+  media_canon_ref: collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md
+  instance: 9
+  lineage_note: "Extends instance 8; Media Bundle + Pathways Trusted Peering (PTP) cross-ref (djat-novella-openvideo-20260803)"
+
+peering_cross_ref:
+  channel_id: djat-novella-openvideo-20260803
+  anchor: interop/cross-bundle-anchor.yaml
+  ptp_normative_repo: djat_x_ptp
+  ptp_genesis_hash: 16394e1205a16a5fe05a6958fa253fea4c883d7be69ad02b8a4e474462d55236
+
+interop_facets:
+  substrate_class: novella_hybrid
+  substrate_pathway: Ecosystem.Media.Substrate.Declare@v1
+
+investigation:
+  investigation_id: h-media-contract
+  status: pending
+  hypothesis_ref: collaboration-pathways/test/HYPOTHESES.md#h-media-contract
+  proof_pathway: Ecosystem.Media.SegmentUrlContract@v1
+  optional_reciprocation: H-MEDIA-RECIPROCATE
+
+portal:
+  static_site: ../../portal/
+  build: "npm run build --prefix portal"
+
+verify:
+  bundle: "python3 tools/collaboration-bundle/sign_bundle.py verify collaboration/20260803-ecosystem-portal"
+  media_bundle: "python3 tools/media-bundle/verify_media_bundle.py collaboration/20260803-ecosystem-portal"
+  cross_anchor: "python3 tools/media-bundle/verify_cross_bundle_anchor.py collaboration/20260803-ecosystem-portal/interop/cross-bundle-anchor.yaml"
+
+aqua_provenance:
+  protocol_version: "3.2"
+  sdk: "aqua-js-sdk@3.2.1-45"
+  tree_count: 8
+  sign_type: did_key
+  witness_type: tsa
+  signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+  index: aqua-trees-index.yaml
+  tooling: tools/aqua/

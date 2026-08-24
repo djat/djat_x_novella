@@ -1,0 +1,12 @@
+{
+  "manifest_version": "1.0",
+  "manifest_kind": "bundle_signature",
+  "bundle_id": "djat-mikeoss-20260528",
+  "issued_at": "2026-08-03T16:14:10Z",
+  "issuer_label": "Originator (Pathways framework author)",
+  "signing_method": "Ed25519 OpenSSL rawin over bundle_root_hash hex",
+  "bundle_root_hash": "6e6f4d3ff40f7d4f56072fe6eed46502c5bb279043054d1c4613b6483e45a3ac",
+  "signature_base64": "tpxmme4P9thfzvHd9rUHaNggbrlPekuFL7AVrfkR1LQwMBaHkKJ8Gj5u9MqXtb6OYZU+K/aSkdwiAi9i1N+SAw==",
+  "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADpFgQiwEcrDCiI8cM9r8qeETxU6MilB+oIt7ctc9Mh8=\n-----END PUBLIC KEY-----\n",
+  "verify_command": "python3 tools/collaboration-bundle/sign_bundle.py verify collaboration/20260803-ecosystem-portal"
+}

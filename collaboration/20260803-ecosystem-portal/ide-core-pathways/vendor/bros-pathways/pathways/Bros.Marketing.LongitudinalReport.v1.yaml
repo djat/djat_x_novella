@@ -1,0 +1,38 @@
+# Bros.Marketing.LongitudinalReport@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Marketing.LongitudinalReport@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Marketing, action: LongitudinalReport }
+    version: 1.0.0
+
+  description: Aggregate context→outcome chains over time for marketing language experiments.
+
+  inputs:
+    - name: context_outcome_chains
+      type: list
+      required: true
+    - name: time_window
+      type: string
+      default: all
+    - name: schema
+      type: path
+      default: bros-pathways/data/marketing-context-outcome.v1.yaml
+
+  steps:
+    - id: aggregate
+      agent_id: analysis
+      skill: aggregate_context_outcomes
+    - id: report
+      agent_id: reporting
+      skill: longitudinal_marketing_report
+
+  output:
+    artifact: longitudinal_report
+    fields: [variant_performance, surface_breakdown]
+
+  gate_profile:
+    default_autonomy: A1
+
+  experiment_ref: experiments/marketing-language-tracking/EXPERIMENT.md

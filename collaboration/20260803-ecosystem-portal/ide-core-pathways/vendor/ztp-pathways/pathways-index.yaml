@@ -1,0 +1,51 @@
+# Pathways index for the ztp-pathways bundle
+# Forward `invokes` graph + filesystem anchors per Pathways spec convention.
+
+bundle_id: ztp-pathways
+version: "1.0.0"
+
+filesystem_root: legal-services-crew/applications/ztp-pathways/
+
+pathways:
+  - id: ZTP.Boundary.Declare
+    file: pathways/ZTP.Boundary.Declare.v1.yaml
+    invokes: []
+
+  - id: ZTP.Boundary.Enforce
+    file: pathways/ZTP.Boundary.Enforce.v1.yaml
+    invokes:
+      - ZTP.Audit.Boundary
+
+  - id: ZTP.Synthesis.StagePrompt
+    file: pathways/ZTP.Synthesis.StagePrompt.v1.yaml
+    invokes: []
+
+  - id: ZTP.Synthesis.Consume
+    file: pathways/ZTP.Synthesis.Consume.v1.yaml
+    invokes: []
+
+  - id: ZTP.Audit.Boundary
+    file: pathways/ZTP.Audit.Boundary.v1.yaml
+    invokes:
+      - ZTP.Boundary.Enforce
+      - Pattern.SubstrateFix.Recurrence
+
+  - id: ZTP.Conformance.Test
+    file: pathways/ZTP.Conformance.Test.v1.yaml
+    invokes:
+      - ZTP.Audit.Boundary
+
+patterns:
+  - id: Pattern.SubstrateFix.Recurrence
+    file: patterns/Pattern.SubstrateFix.Recurrence.yaml
+    invokes:
+      - ZTP.Audit.Boundary
+
+  - id: Pattern.LayeredCompression.Invariants
+    file: patterns/Pattern.LayeredCompression.Invariants.yaml
+    invokes: []
+
+registry_seeds:
+  - file: registry/composite-domains.yaml
+  - file: registry/abstract-capabilities.yaml
+  - file: registry/context-lenses.yaml

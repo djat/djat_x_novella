@@ -1,0 +1,108 @@
+schema: pathways_index/1.0
+bundle_id: antislop-outsidein-pathways
+version: 1.1.0
+conformance: Pathways v1.2.0
+
+pathways:
+  - id: Web.Corpus.CrawlRenderedSite@v1
+    path: pathways/Web.Corpus.CrawlRenderedSite.v1.yaml
+    role: crawl
+    dialect: nested
+  - id: Bros.Language.AntiSlop.LintCrawledSite@v1
+    path: pathways/Bros.Language.AntiSlop.LintCrawledSite.v1.yaml
+    role: detect
+    dialect: nested
+    composes: [Bros.Language.AntiSlop.Lint@v1]
+  - id: Bros.Language.AntiSlop.LintLayoutAffordance@v1
+    path: pathways/Bros.Language.AntiSlop.LintLayoutAffordance.v1.yaml
+    role: detect
+    dialect: nested
+    new_rule: dead-right-rail
+  - id: Bros.Language.AntiSlop.MapFindingToSource@v1
+    path: pathways/Bros.Language.AntiSlop.MapFindingToSource.v1.yaml
+    role: map
+    dialect: nested
+  - id: Bros.Language.AntiSlop.ComposeSlopReport@v1
+    path: pathways/Bros.Language.AntiSlop.ComposeSlopReport.v1.yaml
+    role: report
+    dialect: nested
+    composes: [Bros.Language.AntiSlop.ApplySeedPrompt@v1]
+  - id: Bros.Language.AntiSlop.RepairInRepo@v1
+    path: pathways/Bros.Language.AntiSlop.RepairInRepo.v1.yaml
+    role: repair
+    dialect: nested
+  - id: Pathways.Provenance.BindCommitToPathwayRun@v1
+    path: pathways/Pathways.Provenance.BindCommitToPathwayRun.v1.yaml
+    role: provenance
+    dialect: nested
+  - id: Bros.Language.AntiSlop.DiffReport@v1
+    path: pathways/Bros.Language.AntiSlop.DiffReport.v1.yaml
+    role: evidence
+    dialect: nested
+  # Flat dialect, deliberately: a port kept diffable against its original.
+  - id: Pathways.TrustKey.IssueForRepairLadder@v1
+    path: pathways/Pathways.TrustKey.IssueForRepairLadder@v1.yaml
+    role: attest
+    dialect: flat
+    ported_from: Pathways.TrustKey.Issue@v1
+  - id: Pathways.TrustKey.VerifyRepairLadderLink@v1
+    path: pathways/Pathways.TrustKey.VerifyRepairLadderLink@v1.yaml
+    role: verify
+    dialect: flat
+    ported_from:
+      - Pathways.TrustKey.Verify@v1
+      - Pathways.TrustKey.VerifyDimensionalLink@v1
+    note: >
+      Shipped with the issue pathway rather than after it. A key nobody can check
+      is a claim, and the check is the part a recipient needs.
+
+patterns:
+  - id: Pattern.Language.OutsideInLint
+    path: patterns/Pattern.Language.OutsideInLint.yaml
+
+data:
+  - id: layout-affordance-rules.v1
+    path: data/layout-affordance-rules.v1.yaml
+    extends: bros-pathways/data/style-guide-rules.v1.yaml
+    proposed_upstream: true
+
+requires:
+  bundles:
+    - bundle_id: bros-pathways
+      version: 1.0.0
+      reason: >
+        The composed pathways and the rule file this bundle extends live there.
+        Installing this bundle without it registers templates whose composed
+        steps cannot resolve.
+
+skills:
+  # Named here so an install can report which named skills have bodies on this
+  # host and which are specification only.
+  implemented_by:
+    site_crawler:
+      module: backend/app/services/site_crawler.py
+      skills: [discover_site_routes, render_and_harvest_blocks, measure_surface_layout,
+               capture_surface_screenshot, emit_site_corpus]
+    anti_slop_lint:
+      module: backend/app/services/anti_slop_lint.py
+      skills: [load_style_guide_rules, regex_blocklist_lint, meta_document_opener_check,
+               density_and_sentence_check, lint_report_json, aggregate_site_findings]
+    slop_report:
+      module: backend/app/services/slop_report.py
+      skills: [index_repo_sources, match_finding_text, resolve_source_locator,
+               emit_source_mapping, join_findings_and_mapping, hash_finding_before_state,
+               load_layout_affordance_rules, measure_prose_extent,
+               inventory_band_affordances, apply_dead_right_rail_rule,
+               emit_layout_findings, align_report_findings, classify_finding_movement]
+    provenance_git:
+      module: backend/app/services/provenance_git.py
+      skills: [verify_before_hashes, assert_clean_worktree, apply_finding_edit,
+               apply_site_patch, commit_with_trailers, write_commit_map,
+               canonicalize_pathway_run, attach_git_note, tag_commit_for_citation,
+               verify_commit_run_binding, attribute_resolution_to_commit]
+    trust_key:
+      module: backend/app/services/trust_key.py
+      skills: [collect_provenance_context, assemble_attestation_bundle,
+               mint_trust_key, build_dimensional_links, build_deeplink_manifest,
+               apply_multisig_envelope, load_trust_key, verify_trust_key_offline,
+               resolve_deeplink_context]

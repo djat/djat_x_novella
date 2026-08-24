@@ -1,0 +1,13 @@
+{
+  "contributor_channel": "djat-bros-20260722",
+  "target_channel": "djat-novella-ecosystem-20260803",
+  "practice_profile": "bros-anti-slop@v1",
+  "pathways": [
+    "Web.Corpus.CrawlRenderedSite@v1",
+    "Bros.Language.AntiSlop.LintCrawledSite@v1",
+    "Bros.Language.AntiSlop.LintLayoutAffordance@v1",
+    "Bros.Language.AntiSlop.MapFindingToSource@v1",
+    "Bros.Language.AntiSlop.ComposeSlopReport@v1",
+    "Bros.Language.AntiSlop.RecordTextDelta@v1"
+  ]
+}

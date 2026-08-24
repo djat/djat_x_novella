@@ -1,0 +1,115 @@
+# Pathways.Provenance.BindCommitToPathwayRun@v1
+#
+# Generic on purpose: nothing here knows about slop. Any pathway that changes a
+# repository can use this to make the change traceable to the run that produced
+# it.
+#
+# The binding is two-way and lives in git rather than only in a database. A
+# trailer in the commit message points forward to the run; a git note on the
+# commit carries the run document itself. A clone therefore carries its own
+# provenance, which a database row does not survive.
+
+pathway_template:
+  identity:
+    template_id: Pathways.Provenance.BindCommitToPathwayRun@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Provenance, action: BindCommitToPathwayRun }
+    version: 1.0.0
+    display_name: "Bind a git commit to the pathway run that produced it"
+
+  description: |
+    Attaches a pathway-run/1.0 document to a commit as a git note under a
+    dedicated ref, tags the commit for direct citation, and records the pair in
+    a commit map. Verification re-derives the commit's tree hash and the run's
+    content hash, so a broken binding is detectable without trusting either
+    side's own claim.
+
+  inputs:
+    - name: repo_root
+      type: path
+      required: true
+    - name: commit_sha
+      type: string
+      required: true
+    - name: pathway_run
+      type: object
+      required: true
+    - name: notes_ref
+      type: string
+      default: refs/notes/pathways
+    - name: tag_prefix
+      type: string
+      required: false
+      description: When set, a lightweight tag <prefix>/<id> is created
+
+  steps:
+    - id: canonicalize_run
+      order: 1
+      agent_id: provenance
+      skill: canonicalize_pathway_run
+      boundary_class: deterministic
+      expected_output: pathway-run/1.0 with a stable content hash
+      config:
+        # Sorted keys and no timestamps inside the hashed body, so the same run
+        # hashes the same on a rerun.
+        canonical_json: true
+
+    - id: attach_note
+      order: 2
+      agent_id: provenance
+      skill: attach_git_note
+      boundary_class: deterministic
+      expected_output: Note on commit_sha under notes_ref
+      config:
+        notes_ref: "{{notes_ref}}"
+        commit_sha: "{{commit_sha}}"
+
+    - id: tag_commit
+      order: 3
+      agent_id: provenance
+      skill: tag_commit_for_citation
+      boundary_class: deterministic
+      expected_output: Lightweight tag, when a prefix was given
+      config:
+        tag_prefix: "{{tag_prefix}}"
+
+    - id: verify_binding
+      order: 4
+      agent_id: provenance
+      skill: verify_commit_run_binding
+      boundary_class: deterministic
+      expected_output: Both directions of the binding resolve and agree
+
+  output:
+    artifact: commit_run_binding
+    format: json
+    fields:
+      - commit_sha
+      - pathway_run_id
+      - run_sha256
+      - notes_ref
+      - tag
+      - verified
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 100
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - provenance
+    - git
+    - pathway-run
+    - right-to-follow

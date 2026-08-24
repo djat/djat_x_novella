@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MarkdownBody from "../components/MarkdownBody.astro";
+import { loadMarkdown } from "../lib/bundle";
+import { corpusPath } from "../lib/bundle-labels";
+
+const doc = loadMarkdown("hypotheses");
+---
+
+<Layout title="Experiments">
+  <MarkdownBody html={doc.html} />
+  <section class="markdown" style="margin-top: 2rem">
+    <h2>Application Playbooks + IDE core vendor</h2>
+    <p>
+      <strong>H-NOV-APP-STUDIO</strong>, <strong>H-NOV-APP-ELLA</strong>, and
+      <strong>H-IDE-LONGITUDINAL</strong> cover Novella Studio and Ella Application Playbooks and the
+      pinned <code>ide-core-pathways/</code> vendor tree from legal-services-crew.
+    </p>
+    <ul>
+      <li>
+        <a href={corpusPath("novella-applications/APPLICATION_PLAYBOOK_NOVELLA_STUDIO.md")}
+          >Novella Studio Application Playbook</a
+        >
+      </li>
+      <li>
+        <a href={corpusPath("novella-applications/APPLICATION_PLAYBOOK_ELLA.md")}
+          >Ella Application Playbook</a
+        >
+      </li>
+      <li>
+        <a href={corpusPath("ide-core-pathways/README.md")}
+          >IDE core pathways (longitudinal registry)</a
+        >
+      </li>
+    </ul>
+    <h2>Instance 9 partner proofs</h2>
+    <p>
+      <strong>H-MEDIA-*</strong> and <strong>H-ART-*</strong> (Mediabunny media spine,
+      ArtCraft generation routing) are pre-registered in the hypotheses doc above.
+    </p>
+    <h2>Instance 8 (H-NOV-SEAL)</h2>
+    <p>
+      Primary product proof remains in{" "}
+      <code>collaboration/20260603-120000/collaboration-pathways/test/HYPOTHESES.md</code>.
+    </p>
+  </section>
+</Layout>

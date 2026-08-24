@@ -1,0 +1,37 @@
+# Experience.Novella.StudioApplicationPlaybook.v1
+
+pathway_template:
+  identity:
+    template_id: Experience.Novella.StudioApplicationPlaybook@v1
+    artifact_type: pathway-template
+    triple: { domain: Experience, subdomain: Novella, action: StudioApplicationPlaybook }
+    version: 1.0.0
+
+  description: |
+    Encodes Novella Studio as an Application Playbook artifact: editorial time-machine,
+    OTIO ProjectStore integration, export tiers, and link to parent novella-pathways
+    journeys. Intended for bundle packaging and longitudinal IDE install tracking.
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: author_playbook
+      agent_id: pathway
+      config:
+        document: novella-applications/APPLICATION_PLAYBOOK_NOVELLA_STUDIO.md
+    - id: bind_parent_journeys
+      agent_id: pathway
+      config:
+        parent_channel: djat-novella-20260603
+        journeys:
+          - Experience.Novella.OpenSourceStrategyReview@v1
+          - Experience.Novella.SealEditingSession@v1
+    - id: declare_ports
+      agent_id: pathway
+      config:
+        ports: [ProjectStore, Render, AssetCatalog, Auth]
+
+  output:
+    artifact: novella_studio_application_playbook_record

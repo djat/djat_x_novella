@@ -1,0 +1,39 @@
+# Partnership.Mediabunny.AttestedBoundary@v1
+
+pathway_template:
+  identity:
+    template_id: Partnership.Mediabunny.AttestedBoundary@v1
+    artifact_type: pathway-template
+    triple: { domain: Partnership, subdomain: Mediabunny, action: AttestedBoundary }
+    version: 1.0.0
+
+  description: |
+    Records the sovereign split between Mediabunny (MPL-2.0 client media library) and
+    Novella (guarded NLE core + MediaResolver adapter). Interconnect via contract, not merge.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: declare_upstream
+      agent_id: pathway
+      config:
+        upstream: mediabunny.dev
+        license: MPL-2.0
+    - id: declare_novella_ports
+      agent_id: pathway
+      config:
+        ports: [MediaResolver, ProjectStore, AssetCatalog]
+    - id: attach_boundary_spec
+      agent_id: pathway
+      config:
+        document: partners/mediabunny/MEDIABUNNY_BOUNDARY_SPEC.md
+
+  output:
+    artifact: attested_boundary_record
+
+  invokes:
+    - Ecosystem.Media.SegmentUrlContract@v1

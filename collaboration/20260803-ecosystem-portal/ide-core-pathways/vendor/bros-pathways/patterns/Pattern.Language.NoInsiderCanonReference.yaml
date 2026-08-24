@@ -1,0 +1,20 @@
+pattern_id: Pattern.Language.NoInsiderCanonReference
+artifact_type: pattern
+grounded_feedback: fb:collaborator-2-20260722/assume-naive-reader
+description: |
+  Human-facing copy must not assume canon literacy. Reject writer-based prose that
+  minimally references internal document titles (e.g. "The canon framing in Compute,
+  Consent & Community is direct") without stating the claim for a naive reader.
+routing_rules:
+  - reject_patterns:
+      - '\b[Tt]he canon framing in\b'
+      - '\bcanon framing in\b'
+      - '\b[Tt]he canon moves from\b'
+      - '\*\*Marketing translation:\*\*'
+      - '\(\s*Compute, Consent[^)]+\)'
+      - '\bin Compute, Consent & Community\b'
+invokes_pathways:
+  - Bros.Language.AntiSlop.Lint@v1
+license_terms:
+  fork: true
+  attribution_required: true

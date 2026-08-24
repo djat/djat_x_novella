@@ -1,0 +1,80 @@
+# Term.ApplicationBundleInstall@v1
+#
+# Names the thing an install produces, so that "we installed the bundle" becomes
+# a checkable claim rather than a statement of intent.
+
+term:
+  id: Term.ApplicationBundleInstall@v1
+  artifact_type: term
+  version: 1.0.0
+  label: Application Bundle install
+
+  definition: >
+    A recorded, verifiable, reversible registration of an Application Bundle
+    into a host system. The record binds every artifact the bundle ships to the
+    local identifier it was given and to the SHA-256 of the file it came from,
+    so that the host can later prove what it installed, detect whether those
+    files have changed, and remove exactly what it added.
+
+  motivation: >
+    The Application Bundle packaging convention (PACKAGE.yaml, pathways-index.yaml,
+    pathways/, patterns/, terms/, registry/) was in use across several
+    repositories before any host could install one. Adoption instructions said to
+    vendor a bundle into a project, which copies files but records nothing: the
+    host cannot say which of its rows came from the bundle, whether the vendored
+    copy still matches what was published, or how to reverse the adoption. An
+    install is the missing artifact that makes vendoring accountable.
+
+  properties:
+    - id: recorded
+      norm: >
+        Every installed artifact has a row naming its upstream identifier, its
+        path relative to the bundle root, its content hash, and the local
+        identifier assigned to it. A bundle-level hash alone is insufficient
+        because it reports that something changed without saying what.
+    - id: idempotent
+      norm: >
+        Installing is keyed on the pair (bundle_id, version). Re-running
+        re-verifies rather than registering a second copy, so a restart or a
+        repeated call cannot fork one bundle into two registrations.
+    - id: verifiable
+      norm: >
+        The host can re-derive every artifact hash on demand and report clean,
+        local_drift (a tracked file changed), or upstream_drift (composition
+        changed) without contacting the publisher.
+    - id: reversible
+      norm: >
+        Uninstalling removes only rows the install created. Artifacts that were
+        already present when the bundle arrived are left alone, because the
+        install did not create them.
+    - id: attribution_bearing
+      norm: >
+        License terms declared by the bundle, including any royalty split, are
+        written onto each installed artifact. An attribution requirement that is
+        not recorded at install time cannot be honoured afterwards.
+    - id: durable_outside_the_database
+      norm: >
+        The install is mirrored to a git-tracked ledger beside the vendored
+        bundle. A database can be dropped; an attribution claim must outlive it.
+
+  dialect_tolerance: >
+    A conformant installer normalizes the manifest dialects already in use
+    rather than requiring publishers to converge first. Three manifest shapes
+    (a nested package block, a flat mapping, and index-only with no
+    PACKAGE.yaml) and two pathway document shapes (a nested pathway_template
+    block, and flat top-level domain/subdomain/action) are known to exist.
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  related:
+    - Pattern.Application.BundleInstallTracking
+    - Pathways.Application.InstallBundle@v1
+    - Pathways.Application.VerifyBundleInstall@v1

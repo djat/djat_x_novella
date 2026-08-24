@@ -1,0 +1,11 @@
+term:
+  id: Term.NaiveReaderContract@v1
+  definition: >
+    The assumed reader has no insider context. Every specialized term is defined
+    on first use. Human-facing surfaces do not require Pathways or governance jargon.
+  scope: name_only
+  grounded_feedback: fb:collaborator-2-20260722/assume-naive-reader
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only

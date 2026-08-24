@@ -1,0 +1,33 @@
+# AquaTree attestation index - Aqua Protocol v3.2 (aqua-js-sdk)
+# genesis + did:key signature + TSA witness (RFC 3161) per artifact.
+aqua_protocol_version: "3.2"
+sdk: "aqua-js-sdk@3.2.1-45"
+sign_type: did_key
+witness_type: tsa
+signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+count: 4
+trees:
+  - artifact: collaboration/20260803-ecosystem-portal/collaboration-pathways/patterns/Pattern.MediaBundle.OTIOCompleteness.yaml
+    tree: collaboration/20260803-ecosystem-portal/collaboration-pathways/patterns/Pattern.MediaBundle.OTIOCompleteness.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xae46b314e6e5136c749a6e59c92deb6169db6bf4972081f274e408aacc2dac61
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1785773549"
+  - artifact: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml
+    tree: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x76e331b4f01050784fe9de28777605dd7b4f6cbd3100c3f46273d170cdd3519b
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1785773549"
+  - artifact: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml
+    tree: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0x6061077a2a007344da49128c1aef4aff895aa3bdf9a481e09a311f67f9399561
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1785773549"
+  - artifact: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml
+    tree: collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml.aqua.json
+    revisions: 3
+    genesis_hash: 0xa71fc2051bc743f616325d5545af2e687a099f162aabf9f870a44a01525260f5
+    signer_did: "did:key:z6MkmsfBpiFwNcD1ZGczRKetHaYaevDBug1s66EfgPP8RkdZ"
+    witness_timestamp: "1785773549"

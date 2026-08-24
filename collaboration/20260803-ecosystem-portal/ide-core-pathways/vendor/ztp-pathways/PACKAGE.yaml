@@ -1,0 +1,74 @@
+# ZTP-as-Pathways bundle - packaging manifest
+# Formalizes Jake Hoffberg's Zero-Token Primitive discipline (catalog unit #14)
+# as a reusable Pathways sub-bundle that any conformant build may adopt.
+
+bundle_id: ztp-pathways
+version: "1.0.0"
+title: "ZTP as Pathways"
+description: >
+  Formalizes the Zero-Token Primitive boundary discipline as a Pathways pattern
+  bundle. Every step in a Pathway template MUST declare its boundary_class
+  (deterministic | synthesis | boundary-crossing). Deterministic steps MUST NOT
+  invoke an LLM agent inline. Audit pathway emits a blur_inventory; conformance
+  test produces a signed attestation that becomes part of the build manifest.
+
+conformance_target_default: S
+conformance_target_full: F   # claim-grade audit attestations require Aqua
+
+primary_artifact: APPLICATION_PLAYBOOK.md
+pathways_index: pathways-index.yaml
+
+# Attribution - Jake Hoffberg's catalog unit #14 is the structural source.
+# This bundle's *formalization as Pathways* is DJ Thomson's contribution
+# (see legal-services-crew/reports/PANTHEON_PATHWAYS_INTEGRATION_REPORT.md §2).
+attribution:
+  source_concept:
+    label: "Zero-Token Primitive (ZTP)"
+    catalog_unit: 14
+    originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+    originator_label: "Jake Hoffberg (Hoffberg.Live LLC), Strategy vessel S57"
+    inbound_artifact: ../../../transmission-bundle/sidecars/primitive-inventory-and-ztp-status.md
+    inbound_bundle_aqua_pending: ../../../transmission-bundle/transmission-manifest.yaml
+  this_bundle_author:
+    did: did:placeholder:dj-thomson-2026-05-23
+    label: "DJ Thomson (Pathways author)"
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_honored: true
+    royalty_split:
+      - did: did:placeholder:jake-hoffberg-2026-05-20-S57
+        pct: 60
+        role: source-concept
+      - did: did:placeholder:dj-thomson-2026-05-23
+        pct: 40
+        role: pathways-formalization
+    spec_patch_attribution: catalog_unit_14
+    irrevocable_for_existing_forks: true
+
+# What this bundle ships
+files:
+  - APPLICATION_PLAYBOOK.md
+  - PACKAGE.yaml
+  - pathways-index.yaml
+  - pathways/ZTP.Boundary.Declare.v1.yaml
+  - pathways/ZTP.Boundary.Enforce.v1.yaml
+  - pathways/ZTP.Synthesis.StagePrompt.v1.yaml
+  - pathways/ZTP.Synthesis.Consume.v1.yaml
+  - pathways/ZTP.Audit.Boundary.v1.yaml
+  - pathways/ZTP.Conformance.Test.v1.yaml
+  - patterns/Pattern.SubstrateFix.Recurrence.yaml
+  - patterns/Pattern.LayeredCompression.Invariants.yaml
+  - registry/composite-domains.yaml
+  - registry/abstract-capabilities.yaml
+  - registry/context-lenses.yaml
+  - test/HYPOTHESES.md
+  - test/comparator-pairs.yaml
+  - test/measurement-schema.json
+  - test/RUNBOOK.md
+
+normative_substrate_docs:
+  architecture: ../../PATHWAYS_ARCHITECTURE.md
+  reference_spec: ../../PATHWAYS_REFERENCE_IMPLEMENTATION_SPEC.md
+  integration_report: ../../reports/PANTHEON_PATHWAYS_INTEGRATION_REPORT.md
+  decision_intelligence_playbook: ../../DECISION_INTELLIGENCE_APPLICATION_PLAYBOOK.md

@@ -1,0 +1,112 @@
+# Pathways.Application.UninstallBundle@v1
+#
+# Removes what an install added, and nothing else.
+
+pathway_template:
+  identity:
+    template_id: Pathways.Application.UninstallBundle@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Application, action: UninstallBundle }
+    version: 1.0.0
+    display_name: "Uninstall an Application Bundle"
+
+  description: |
+    Deletes the rows a specific install created, marks the install removed, and
+    records the removal in the ledger without erasing its history.
+
+    Two artifacts are deliberately retained. A template recorded as already
+    present when the bundle arrived is left alone, because this install did not
+    create it and another install or a person may depend on it. A template that
+    something has forked is retained when the bundle declares
+    irrevocable_for_existing_forks, so that withdrawing a bundle cannot reach
+    into derivative work that was made while the artifact was available.
+
+    That second rule is the whole point of recording license terms at install
+    time: it is the difference between withdrawing support going forward and
+    revoking something already relied upon.
+
+  term: Term.ApplicationBundleInstall@v1
+
+  inputs:
+    - name: install_id
+      type: string
+      required: true
+    - name: remove_pathways
+      type: boolean
+      default: true
+    - name: remove_vendored
+      type: boolean
+      default: false
+      description: Also delete the vendored bundle tree from disk
+
+  steps:
+    - id: load_install
+      order: 1
+      agent_id: pathways_bundle
+      skill: load_install_record
+      boundary_class: deterministic
+
+    - id: read_revocation_policy
+      order: 2
+      agent_id: pathways_bundle
+      skill: read_license_revocation_policy
+      boundary_class: deterministic
+      expected_output: revocation_scope_max and irrevocable_for_existing_forks
+
+    - id: partition_items
+      order: 3
+      agent_id: pathways_bundle
+      skill: partition_removable_items
+      boundary_class: deterministic
+      expected_output: Removable items separated from retained ones
+      config:
+        retain_already_present: true
+        retain_forked_when_irrevocable: true
+
+    - id: remove_rows
+      order: 4
+      agent_id: pathways_bundle
+      skill: delete_install_created_rows
+      boundary_class: deterministic
+      human_gate: required
+      expected_output: Removed local ids and retained ones with reasons
+
+    - id: record_removal
+      order: 5
+      agent_id: pathways_bundle
+      skill: mark_ledger_uninstalled
+      boundary_class: deterministic
+      expected_output: Ledger entry marked uninstalled, history preserved
+      config:
+        preserve_history: true
+
+  output:
+    artifact: bundle_uninstall_record
+    format: json
+    fields:
+      - install_id
+      - bundle_id
+      - pathways_removed
+      - pathways_retained
+      - vendored_removed
+
+  governance_descriptor: "bundle:pathways-application-install revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    non_delegable_approval:
+      - step: 4
+        role: bundle_steward
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  tags:
+    - application-bundle
+    - uninstall
+    - revocation

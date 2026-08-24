@@ -1,0 +1,104 @@
+# ZTP.Boundary.Declare - Annotates a step with its boundary class.
+#
+# Every step in a Pathway template MUST declare boundary_class in
+#   {deterministic, synthesis, boundary-crossing}.
+# This template performs the declaration as a metadata-write operation that
+# also creates a registry affiliation under
+#   ztp_boundary_classification:<class>
+# which the picker, auditor, and conformance test all consume.
+#
+# Attribution: catalog unit #14 (Jake Hoffberg, Hoffberg.Live).
+# Derivation: structural - Jake's banned-anthropic-imports rule lifted from
+# package layer to Pathway layer. See:
+#   ../../../transmission-bundle/sidecars/primitive-inventory-and-ztp-status.md
+
+local_filesystem:
+  bundle_relative: pathways/ZTP.Boundary.Declare.v1.yaml
+  repo_relative: legal-services-crew/applications/ztp-pathways/pathways/ZTP.Boundary.Declare.v1.yaml
+  pathways_index: pathways-index.yaml
+
+domain: ZTP
+subdomain: Boundary
+action: Declare
+version: 1
+display_name: "Declare boundary class on a step"
+description: >
+  Declares a step's boundary_class. Writes the annotation to the template's
+  metadata and emits a registry affiliation. Idempotent. Refuses to overwrite a
+  declaration that conflicts with the agent's manifest enforces_ztp flag.
+
+input_contract:
+  template_id: { type: string }
+  step_order: { type: integer }
+  boundary_class:
+    type: string
+    enum: [deterministic, synthesis, boundary-crossing]
+  rationale: { type: string, default: "" }
+
+output_contract:
+  type: declaration_record
+  format: json
+
+steps:
+  - agent_id: extraction
+    order: 1
+    skill: agent_manifest_lookup
+    config:
+      template_id: "{{template_id}}"
+      step_order: "{{step_order}}"
+    expected_output: |
+      The agent_id for the step + its declared enforces_ztp flag from the
+      agent registry. Used for consistency check in step 2.
+
+  - agent_id: verification
+    order: 2
+    skill: ztp_consistency
+    config:
+      declared_class: "{{boundary_class}}"
+      agent_facts: "{{steps.1.output}}"
+      rule: |
+        If agent.enforces_ztp == true, declared_class MUST be 'deterministic'.
+        If declared_class == 'synthesis', agent must be 'pathway' or 'prompt'.
+        If declared_class == 'boundary-crossing', agent must be 'prompt'.
+    expected_output: '{ "consistent": bool, "violation": str|null }'
+
+  - agent_id: application
+    order: 3
+    skill: registry_affiliate
+    config:
+      template_id: "{{template_id}}"
+      step_order: "{{step_order}}"
+      registry_kind: ztp_boundary_classification
+      registry_slug: "ztp_boundary_classification:{{boundary_class}}"
+      source: USER
+      weight: 1.0
+
+  - agent_id: application
+    order: 4
+    skill: write_step_metadata
+    config:
+      template_id: "{{template_id}}"
+      step_order: "{{step_order}}"
+      metadata_patch:
+        boundary_class: "{{boundary_class}}"
+        boundary_class_rationale: "{{rationale}}"
+        boundary_class_declared_by: "{{user_did}}"
+        boundary_class_declared_at: "{{now_iso8601}}"
+
+affiliations:
+  - composite_domain:ztp-substrate
+  - abstract_capability:enforce-determinism-judgment-split
+  - context_lens:audit-and-provenance-view
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+
+tags:
+  - ztp
+  - boundary
+  - registry
+  - jake-attribution

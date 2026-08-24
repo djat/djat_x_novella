@@ -1,0 +1,154 @@
+# Pathways.Application.InstallBundle@v1
+#
+# Registers an Application Bundle into a host system and records what it did.
+# Every step is deterministic: an install reads files, hashes them, and writes
+# rows. No step requires judgment, so none may call a model.
+
+pathway_template:
+  identity:
+    template_id: Pathways.Application.InstallBundle@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Application, action: InstallBundle }
+    version: 1.0.0
+    display_name: "Install an Application Bundle"
+
+  description: |
+    Reads a bundle from a local path or a git repository, normalizes its
+    manifest dialect, hashes every artifact, adapts each pathway document into
+    the host's template schema, registers it with the bundle's license terms
+    attached, and writes both a database index and a git-tracked ledger entry.
+
+    Registration failures are recorded rather than fatal. A bundle may carry a
+    pathway the host's boundary audit refuses, and discarding the other
+    artifacts because of one refusal would lose more than it protects.
+
+  term: Term.ApplicationBundleInstall@v1
+
+  inputs:
+    - name: source_path
+      type: path
+      required: false
+      description: Absolute path to the bundle directory
+    - name: source_repo
+      type: string
+      required: false
+      description: Git URL, cloned when source_path is absent
+    - name: source_ref
+      type: string
+      required: false
+      description: Git ref to check out when cloning
+    - name: vendor
+      type: boolean
+      default: true
+      description: Copy the bundle into applications/<bundle_id>/
+    - name: is_public
+      type: boolean
+      default: false
+    - name: dry_run
+      type: boolean
+      default: false
+      description: Report the plan without writing anything
+
+  steps:
+    - id: resolve_source
+      order: 1
+      agent_id: pathways_bundle
+      skill: resolve_bundle_source
+      boundary_class: deterministic
+      expected_output: A readable bundle directory
+      config:
+        source_path: "{{source_path}}"
+        source_repo: "{{source_repo}}"
+        source_ref: "{{source_ref}}"
+
+    - id: normalize_manifest
+      order: 2
+      agent_id: pathways_bundle
+      skill: read_bundle_manifest
+      boundary_class: deterministic
+      expected_output: ApplicationBundleManifest/1.0 with every artifact hashed
+      config:
+        bundle_root: "{{steps.1.artifact.bundle_root}}"
+        # Dialects normalized rather than rejected: nested, flat, index-only.
+        tolerate_dialects: true
+
+    - id: check_existing
+      order: 3
+      agent_id: pathways_bundle
+      skill: lookup_existing_install
+      boundary_class: deterministic
+      expected_output: Existing install for (bundle_id, version), or none
+      config:
+        bundle_id: "{{steps.2.artifact.bundle_id}}"
+        version: "{{steps.2.artifact.version}}"
+
+    - id: vendor_bundle
+      order: 4
+      agent_id: pathways_bundle
+      skill: vendor_bundle_tree
+      boundary_class: deterministic
+      expected_output: Vendored copy under applications/<bundle_id>/
+      config:
+        enabled: "{{vendor}}"
+
+    - id: adapt_and_register
+      order: 5
+      agent_id: pathways_bundle
+      skill: adapt_and_register_artifacts
+      boundary_class: deterministic
+      expected_output: One install item per artifact, with local ids assigned
+      config:
+        # License terms are written onto each registered template: an
+        # attribution requirement not recorded here cannot be honoured later.
+        propagate_license_terms: true
+        record_failures: true
+
+    - id: write_ledger
+      order: 6
+      agent_id: pathways_bundle
+      skill: write_install_ledger
+      boundary_class: deterministic
+      expected_output: applications/INSTALL_LEDGER.yaml entry
+      config:
+        ledger: applications/INSTALL_LEDGER.yaml
+
+    - id: emit_evidence
+      order: 7
+      agent_id: pathways_bundle
+      skill: emit_install_pathway_run
+      boundary_class: deterministic
+      expected_output: pathway-run/1.0 document evidencing the install
+
+  output:
+    artifact: application_bundle_install
+    format: json
+    fields:
+      - install_id
+      - bundle_id
+      - bundle_version
+      - manifest_sha256
+      - source_bundle_root_hash
+      - items
+      - summary
+
+  governance_descriptor: "bundle:pathways-application-install revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  tags:
+    - application-bundle
+    - install
+    - provenance
+    - pathways-technique

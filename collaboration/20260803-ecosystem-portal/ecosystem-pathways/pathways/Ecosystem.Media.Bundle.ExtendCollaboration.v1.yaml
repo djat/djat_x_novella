@@ -1,0 +1,55 @@
+# Ecosystem.Media.Bundle.ExtendCollaboration@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Media.Bundle.ExtendCollaboration@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Media, action: BundleExtendCollaboration }
+    version: 1.0.0
+
+  description: |
+    Declare a convergence snapshot as a Media Bundle: inherits Collaboration Bundle
+    seal and self-description, adds bundle_kind media, optional encryption policy,
+    and gates seal on OTIO inventory closure.
+
+  inputs:
+    - name: bundle_kind
+      type: string
+      default: media
+    - name: encryption_policy
+      type: string
+      enum: [none, lockbox_optional, lockbox_required]
+      default: none
+    - name: technique_canon
+      type: string
+      default: collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: inherit_collaboration_bundle
+      agent_id: pathway
+      config:
+        base: Collaboration.Convergence.AssembleBundle@v1
+        canon: ../20260603-120000/collaboration-pathways/canon/COLLABORATION_BUNDLE_TECHNIQUE.md
+
+    - id: declare_media_kind
+      agent_id: pathway
+      config:
+        manifest_field: bundle_kind
+        value: media
+
+    - id: otio_completeness_gate
+      agent_id: pathway
+      invokes:
+        - Ecosystem.Media.Timeline.AnchorAllPathways@v1
+
+    - id: cross_bundle_link
+      agent_id: pathway
+      invokes:
+        - Ecosystem.Peering.CrossBundleLink@v1
+
+  output:
+    artifact: media_bundle_snapshot

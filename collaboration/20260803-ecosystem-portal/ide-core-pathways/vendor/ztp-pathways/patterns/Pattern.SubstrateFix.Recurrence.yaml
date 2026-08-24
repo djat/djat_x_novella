@@ -1,0 +1,120 @@
+# Pattern.SubstrateFix.Recurrence
+#
+# Encodes Jake Hoffberg's Substrate-Fix Pattern (catalog unit #35) as a
+# Pathways pattern template. Recurrence count drives different responses:
+# patch at 1, inspect at 2, fix substrate at 3, canonize at 4, predictive at 5.
+#
+# Application: any audit pathway can invoke this pattern with a violation
+# class and current count; the pattern returns the appropriate next action
+# and (at predictive count) optionally invokes the predicted substrate fix.
+#
+# Source: ../../../transmission-bundle/sidecars/substrate-fix-pattern.md
+# Attribution: catalog unit #35.
+
+pattern_id: Pattern.SubstrateFix.Recurrence
+version: 1
+display_name: "Substrate-Fix Recurrence Discipline"
+source_canon: ../../../transmission-bundle/sidecars/substrate-fix-pattern.md
+
+description: >
+  Recurrence-count discipline: when a class of bug recurs, look DOWN a layer
+  rather than patch the surface. Counts and corresponding actions:
+    1: One-off; patch the surface, do not over-engineer.
+    2: Inspection trigger; stop the patch; identify the underlying generator.
+    3: Substrate fix usually right; cost-benefit favors substrate now.
+    4: Canon-worthy; file the pattern; cross-link; make teachable.
+    5: Predictive; pattern fires; substrate fix nameable without trial.
+  Predictive count maintains a watch list of candidate next-data-point
+  surfaces with named predicted fixes.
+
+# This is a pattern, not a directly-invokable Pathway. It is referenced from
+# Pathway templates and provides the routing logic.
+
+inputs:
+  violation_class: { type: string }
+  current_count: { type: integer }
+  build_id: { type: string }
+
+outputs:
+  recommended_action:
+    type: string
+    enum: [patch_surface, inspect_generator, substrate_fix, canonize, predictive_apply]
+  rationale: { type: string }
+  predicted_substrate_fix:
+    type: object
+    description: |
+      Populated when current_count >= 5 and a watch-list entry exists for
+      this violation_class. Contains the predicted fix's name, scope, and
+      runbook reference.
+
+invokes_pathways:
+  # When count >= 3, propose a substrate fix as a real Pathway operation.
+  - ZTP.Audit.Boundary
+  # When count == 5 (predictive), pattern can auto-invoke the predicted fix
+  # subject to user authorization.
+
+routing_rules:
+  - count: 1
+    action: patch_surface
+    rationale: "One-off bugs do not warrant new layers. Patch and move on."
+  - count: 2
+    action: inspect_generator
+    rationale: "Two recurrences = the inspection trigger. Identify the underlying generator before patching again."
+  - count: 3
+    action: substrate_fix
+    rationale: "Three recurrences = cost-benefit shifts to substrate fix. The bug class is real. New layer pays for itself by eliminating future surface fixes."
+  - count: 4
+    action: canonize
+    rationale: "Four recurrences = file the pattern. Cross-link; make teachable. Keep the fix discoverable for the next surface that matches the shape."
+  - count: 5
+    action: predictive_apply
+    rationale: "Five recurrences = the pattern is predictive. Watch list lookup; if a predicted fix matches, apply (subject to user gate)."
+
+watch_list_seed:
+  # Initial seed copied from substrate-fix-pattern.md §forward-looking watch list.
+  # Each entry is a candidate predictive case with its predicted fix.
+  - violation_class: "streamlit_widget_full_rerun_friction"
+    predicted_fix: "Migrate control-bucket tabs to Flask sidecar with editable Plotly HTML"
+    inspection_criteria:
+      - "Audit tabs into browse/inspect/control buckets"
+      - "Browse stays Streamlit; control migrates"
+    rationale_source: "substrate-fix-pattern.md Surface A"
+  - violation_class: "static_image_drifts_from_live_data"
+    predicted_fix: "Per-asset signed-URL pattern; image regenerates at fetch time"
+    inspection_criteria:
+      - "Is the static image a snapshot of live data?"
+      - "Is the consuming doc time-sensitive?"
+    rationale_source: "substrate-fix-pattern.md Surface B"
+  - violation_class: "client_side_state_diverges_across_tabs"
+    predicted_fix: "Server-side state at the bottle level; browsers become render layers"
+    inspection_criteria:
+      - "Where does state live? DOM/localStorage/sessionStorage/server"
+      - "Is multi-tab use expected?"
+    rationale_source: "substrate-fix-pattern.md Surface C"
+  - violation_class: "hardcoded_credential_location"
+    predicted_fix: "Centralize at vault root via credentials.load() helper"
+    inspection_criteria:
+      - "Does more than one bottle need this credential?"
+      - "Is it ever displayed to humans?"
+    rationale_source: "substrate-fix-pattern.md Surface D"
+
+  # ZTP-specific watch-list entries proposed by this bundle:
+  - violation_class: "deterministic_step_imports_llm_client"
+    predicted_fix: "Lift LLM call to a synthesis sub-pathway via ZTP.Synthesis.StagePrompt + ZTP.Synthesis.Consume"
+    inspection_criteria:
+      - "Is the call a one-off prompt? -> Stage + Consume"
+      - "Is the call a structured extraction? -> Move to extraction agent (no prompt agent in deterministic step)"
+    rationale_source: "primitive-inventory-and-ztp-status.md §2 frontier"
+  - violation_class: "synthesis_step_assembles_prompt_inline"
+    predicted_fix: "Insert a ZTP.Synthesis.StagePrompt predecessor; consume via Consume"
+    inspection_criteria:
+      - "Is the assembled prompt deterministic?"
+      - "Does it carry user-controlled data unsanitized?"
+    rationale_source: "primitive-inventory-and-ztp-status.md §3 split-done lineage"
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 35
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms

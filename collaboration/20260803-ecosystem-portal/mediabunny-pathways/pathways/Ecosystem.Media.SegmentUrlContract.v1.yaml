@@ -1,0 +1,50 @@
+# Ecosystem.Media.SegmentUrlContract@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Media.SegmentUrlContract@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Media, action: SegmentUrlContract }
+    version: 1.0.0
+
+  description: |
+    Normative client contract for time-ranged media segments and URL/range resolution.
+    Aligns Novella MediaResolver with HLS-style chunks, OPFS cache keys, and local relink.
+    Implementation may use Mediabunny (MPL-2.0) without importing MPL text into this template.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  inputs:
+    - name: reference_kind
+      type: enum
+      values: [local_file, presigned_url, hls_rendition, flow_timestamp]
+    - name: time_range
+      type: object
+      description: RationalTime in/out plus handle margin for transitions
+
+  steps:
+    - id: resolve_reference
+      agent_id: adapter
+      config:
+        output: segment_urls_or_byte_ranges
+    - id: cache_segments
+      agent_id: worker
+      config:
+        layout: "/cache/{assetId}/{renditionId}/{segmentIndex}.m4s"
+        index: indexeddb
+    - id: decode_frame
+      agent_id: client_engine
+      config:
+        requirement: frame_accurate_scrub
+        offline: decode_from_opfs_without_network
+
+  output:
+    artifact: segment_url_contract_manifest
+
+  references:
+    novella_plan: ../20260603-120000/assets/novella-studio-open-source.pdf
+    developer_doc: ../developers/media-resolver-contract.md

@@ -1,0 +1,8 @@
+index_version: "1.0"
+runs:
+  - id: pr_ec9_media_anchor
+    path: pathway-runs/pr_ec9_media_anchor.json
+    template: Ecosystem.Media.Timeline.AnchorAllPathways@v1
+  - id: pr_ec9_ide_core_vendor_genesis
+    path: pathway-runs/pr_ec9_ide_core_vendor_genesis.json
+    template: Ecosystem.IDE.TrackVendorSnapshot@v1

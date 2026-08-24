@@ -1,0 +1,17 @@
+term:
+  id: Term.Analogy.VoltronComposition@v1
+  definition: >
+    Composition analogy: separate capable units (individual household governance circles)
+    combine into a federated whole that performs synergy analysis none could perform alone.
+    Limbs are private instances; the combined form is the Voltron merge pathway output.
+  scope: name_and_analogy_mapping
+  category: composition
+  grounded_feedback: fb:collaborator-2-20260722/overall
+  mapping:
+    limbs: individual minimal FOG circles (2-4 members each)
+    combined_form: Bros.Synergy.VoltronCompose@v1 output
+    power: cross-household latent match discovery without balance-sheet exposure
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Novella.PathwayRunAnchor.v1.1",
+  "description": "OTIO metadata for Media Bundle inventory closure (extends v1)",
+  "allOf": [
+    {
+      "$ref": "../../../../20260603-120000/timeline/otio/schemas/Novella.PathwayRunAnchor.schema.json"
+    }
+  ],
+  "properties": {
+    "novella.pathway_template_id": {
+      "type": "string",
+      "description": "Pathway template id for template-only assets without a run"
+    },
+    "novella.bundle_rel_path": {
+      "type": "string",
+      "description": "Relative path inside the sealed bundle"
+    },
+    "novella.content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

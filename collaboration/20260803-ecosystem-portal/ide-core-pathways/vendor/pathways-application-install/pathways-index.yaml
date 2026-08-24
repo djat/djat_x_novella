@@ -1,0 +1,43 @@
+# Pathways index for the pathways-application-install bundle
+
+bundle_id: pathways-application-install
+version: "1.0.0"
+conformance: Pathways v1.2.0
+
+filesystem_root: legal-services-crew/applications/pathways-application-install/
+
+pathways:
+  - id: Pathways.Application.InstallBundle
+    file: pathways/Pathways.Application.InstallBundle.v1.yaml
+    autonomy: A1
+    invokes: []
+
+  - id: Pathways.Application.VerifyBundleInstall
+    file: pathways/Pathways.Application.VerifyBundleInstall.v1.yaml
+    autonomy: A1
+    invokes: []
+
+  - id: Pathways.Application.UpgradeBundleInstall
+    file: pathways/Pathways.Application.UpgradeBundleInstall.v1.yaml
+    autonomy: A1
+    invokes:
+      - Pathways.Application.InstallBundle
+      - Pathways.Application.VerifyBundleInstall
+
+  - id: Pathways.Application.UninstallBundle
+    file: pathways/Pathways.Application.UninstallBundle.v1.yaml
+    autonomy: A1
+    invokes: []
+
+  - id: Pathways.Application.ListInstalls
+    file: pathways/Pathways.Application.ListInstalls.v1.yaml
+    autonomy: A1
+    invokes: []
+
+patterns:
+  - id: Pattern.Application.BundleInstallTracking
+    file: patterns/Pattern.Application.BundleInstallTracking.yaml
+
+terms:
+  - id: Term.ApplicationBundleInstall@v1
+    file: terms/Term.ApplicationBundleInstall.v1.yaml

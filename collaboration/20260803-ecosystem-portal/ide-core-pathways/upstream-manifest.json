@@ -1,0 +1,553 @@
+{
+  "schema": "ide_core_upstream_manifest/1.0",
+  "upstream_repo_root": "/Users/djathomson/Projects/davidXverses/legal-services-crew",
+  "upstream_commit": "a8516fac76dca7a12cf962f2eee5d91cc17b6fab",
+  "pinned_at": "2026-08-03",
+  "consumer_channel": "djat-novella-ecosystem-20260803",
+  "artifacts": [
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/PACKAGE.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/PACKAGE.yaml",
+      "sha256": "75c5e5b5c736becb029609ad4cb462954c3926ca8fbe0ea1735512d4fcda5930",
+      "bytes": 3336
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/data/layout-affordance-rules.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/data/layout-affordance-rules.v1.yaml",
+      "sha256": "8e003813a7c062c50a1cd08e682fafb8c59b6fa61237564597f9f1ba79579708",
+      "bytes": 3499
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways-index.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways-index.yaml",
+      "sha256": "362dfccc54bc78994cf0cfa80f58ad1564cd22ba51a57f288fc38cd9c474a274",
+      "bytes": 4515
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.ComposeSlopReport.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.ComposeSlopReport.v1.yaml",
+      "sha256": "6855bf84b61d9b022b9b4552965a4b3281f08cf7cb1f38d138f2121f344fa07f",
+      "bytes": 4868
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.DiffReport.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.DiffReport.v1.yaml",
+      "sha256": "d8cf67cdc5288076ee4e03f5edf53af9ebfa45b7b693bd7527624915b788e535",
+      "bytes": 3093
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.LintCrawledSite.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.LintCrawledSite.v1.yaml",
+      "sha256": "fe9f9fafc710448d5afc18966180a641b445e066c3463773c2f2720a71b781ab",
+      "bytes": 3734
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.LintLayoutAffordance.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.LintLayoutAffordance.v1.yaml",
+      "sha256": "c4994a8c998bf8ca0971c781d270d16c3293d543ba358e856a277b8de31d9ec2",
+      "bytes": 4539
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.MapFindingToSource.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.MapFindingToSource.v1.yaml",
+      "sha256": "a9ea1eb9b67c730d34dab751ec81e6f5745b30fa67a8d7e01c12c78440fa858f",
+      "bytes": 3828
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.RepairInRepo.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Bros.Language.AntiSlop.RepairInRepo.v1.yaml",
+      "sha256": "59e4df55864e8f10feb407a44a7e994cadfc498d4e6f20d877c7450817fd3306",
+      "bytes": 4460
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Pathways.Provenance.BindCommitToPathwayRun.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Pathways.Provenance.BindCommitToPathwayRun.v1.yaml",
+      "sha256": "0157306c40ebbfd241dc321e0dfc54df7bf9cf2362fec7d69782f9ab15de0e01",
+      "bytes": 3447
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Pathways.TrustKey.IssueForRepairLadder@v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Pathways.TrustKey.IssueForRepairLadder@v1.yaml",
+      "sha256": "c8b923c9520583e92f34eb6e14832c6611d514c433e95bd619088f438a2d23cd",
+      "bytes": 6108
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Pathways.TrustKey.VerifyRepairLadderLink@v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Pathways.TrustKey.VerifyRepairLadderLink@v1.yaml",
+      "sha256": "133b8eaa7e595a49b58740551942099be440f648879bbfcaeae7845f0e398131",
+      "bytes": 4459
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/pathways/Web.Corpus.CrawlRenderedSite.v1.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/pathways/Web.Corpus.CrawlRenderedSite.v1.yaml",
+      "sha256": "7aa7e829b3696e93ab0960abd05e4da16c6c5c3ffcb4445eab1c609e63a97bc9",
+      "bytes": 4075
+    },
+    {
+      "package_id": "antislop-outsidein-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/antislop-outsidein-pathways/patterns/Pattern.Language.OutsideInLint.yaml",
+      "bundle_path": "vendor/antislop-outsidein-pathways/patterns/Pattern.Language.OutsideInLint.yaml",
+      "sha256": "3e107e387a2374e60ba7cbd895bd90533e4c6cf1ce7a49dd536f25e6f33f1d2b",
+      "bytes": 3428
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/PACKAGE.yaml",
+      "bundle_path": "vendor/bros-pathways/PACKAGE.yaml",
+      "sha256": "3f26cd81a68c3b25594bd3d67a8a7f6edf5aa3f8b7e8e5ef7307402c2c6ebb04",
+      "bytes": 1296
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/data/analogy-categories.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/data/analogy-categories.v1.yaml",
+      "sha256": "884c514acb28509152fe63357a27bb9c2644965428e923a8d774f098aca94442",
+      "bytes": 1386
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/data/marketing-context-outcome.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/data/marketing-context-outcome.v1.yaml",
+      "sha256": "a50489e42c67ef7bb812e8696e6864a2eb2140767f415d943fcf3d81420cb725",
+      "bytes": 1486
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/data/style-guide-rules.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/data/style-guide-rules.v1.yaml",
+      "sha256": "e3f9fff25671c4447e508b696ac3863083e7fb52254ac9919ea4977e07f3bfef",
+      "bytes": 3686
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/data/voice-uniqueness-encoding.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/data/voice-uniqueness-encoding.v1.yaml",
+      "sha256": "84a488b514c6ccdace577d62ffdc5b1194e12364bf7879c1a03e346b460d8f91",
+      "bytes": 2685
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways-index.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways-index.yaml",
+      "sha256": "e17a42da814daafc82c3c923b615dc825b3409f94dc32854a531ddb0d6e05b9f",
+      "bytes": 2267
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Analogy.Classify.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Analogy.Classify.v1.yaml",
+      "sha256": "5a6e51238711694763f53d6b8306f0b856683b10f200b1b758cd50c83b10c5f2",
+      "bytes": 894
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Analogy.Register.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Analogy.Register.v1.yaml",
+      "sha256": "373418288f3b9c8806d8279cc70f6067456467d38cddc028939ade39f4aa4084",
+      "bytes": 1014
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Feedback.EnhanceWithArtifact.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Feedback.EnhanceWithArtifact.v1.yaml",
+      "sha256": "44d35c61f5ccc707a0c452266f85b933541e5e6596025be866426e9f24280e46",
+      "bytes": 2311
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Feedback.GroundCollaboratorReview.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Feedback.GroundCollaboratorReview.v1.yaml",
+      "sha256": "c05604946a08e61b4e61c20d208b51ec3f78190473f1e12a8b681141e2216297",
+      "bytes": 1208
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Identity.PseudoanonymizeCollaborators.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Identity.PseudoanonymizeCollaborators.v1.yaml",
+      "sha256": "9eb0e4806bce616f59f4b1321a0a27c9211d532667d52fce03cf706d483650c1",
+      "bytes": 1412
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Language.AntiSlop.ApplySeedPrompt.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Language.AntiSlop.ApplySeedPrompt.v1.yaml",
+      "sha256": "86deb0e450ce46c97481ba244c17af454117d616699621b29df6ba1c971e6d59",
+      "bytes": 1570
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Language.AntiSlop.Lint.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Language.AntiSlop.Lint.v1.yaml",
+      "sha256": "1fee62f69c2ae0cc31e234d58403925845626ecca4893a56719cff7f9b64e8d6",
+      "bytes": 1207
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Marketing.EncodeContext.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Marketing.EncodeContext.v1.yaml",
+      "sha256": "f8981a7956037e145bc146e1991fd20361ec6b29daa671cb8df7f34231e33f59",
+      "bytes": 991
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Marketing.LongitudinalReport.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Marketing.LongitudinalReport.v1.yaml",
+      "sha256": "f563946b9ee5483686a1c8f413bddb0c299b1141f6b29f1dddc36218c6d8ebad",
+      "bytes": 999
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Marketing.TrackOutcome.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Marketing.TrackOutcome.v1.yaml",
+      "sha256": "e800284f51cec80cf54ab1f1ba406419ef82fe26282b01b9266b2bb8858f96d0",
+      "bytes": 922
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Synergy.VoltronCompose.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Synergy.VoltronCompose.v1.yaml",
+      "sha256": "582dc37741497d83b13216e0b04129d271220eff8ac89d4ff69ab309bd3503cc",
+      "bytes": 1311
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.VoiceUniqueness.BindSignature.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.VoiceUniqueness.BindSignature.v1.yaml",
+      "sha256": "96ae9c2263df6b4023ea1f3b316fa0c88a48398650e4e0376d110cf8a160cb7c",
+      "bytes": 1275
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.VoiceUniqueness.EncodeContext.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.VoiceUniqueness.EncodeContext.v1.yaml",
+      "sha256": "c4ea82b9e4f22290831b91dd768535240dd374f1de92e1c4d8be3ad11983ab2b",
+      "bytes": 1917
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/pathways/Bros.Web.IAM.EntryGate.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/pathways/Bros.Web.IAM.EntryGate.v1.yaml",
+      "sha256": "b2092ef1becdd3921679068b63a16df025011f23ebb393343bb0ce4051b5c753",
+      "bytes": 1834
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Analogy.ProvenancedBinding.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Analogy.ProvenancedBinding.yaml",
+      "sha256": "2bacacb8c2ba801eb7a2cf665219a6c5801d4103e88ec3e090598c1135441d7e",
+      "bytes": 438
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Language.AntiSlopLint.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Language.AntiSlopLint.yaml",
+      "sha256": "bb82a0f40420c8affb053eab77b29e2782ff93fcfc28cd1d27afec53761637e2",
+      "bytes": 460
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Language.CompleteSentencesOnly.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Language.CompleteSentencesOnly.yaml",
+      "sha256": "180ee35eb8a8eaaab4a225324e5a6038c6bb1eb4b5d037b1db6841869d9435f9",
+      "bytes": 348
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Language.NoInsiderCanonReference.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Language.NoInsiderCanonReference.yaml",
+      "sha256": "810155bd0a6937c036d23727759974a7148e7dcbb321e1f7160bd27788d8ad03",
+      "bytes": 784
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Language.NoMetaDocumentDescription.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Language.NoMetaDocumentDescription.yaml",
+      "sha256": "35c06387259a5d1a1aa32a61cf3ab9cd1fe9b14ab64f6f451ec0111b4a687ef6",
+      "bytes": 519
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Synergy.VoltronMerge.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Synergy.VoltronMerge.yaml",
+      "sha256": "03f8a0b41583567329d446cbc828bb9fcf75a10fceb87b1b901ab03a6f13fc56",
+      "bytes": 523
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/patterns/Pattern.Voice.ContextSpecificUniqueness.yaml",
+      "bundle_path": "vendor/bros-pathways/patterns/Pattern.Voice.ContextSpecificUniqueness.yaml",
+      "sha256": "58be12fd8dbd27675d390728a8097696b7d1cb87dc8375e08c9e40a3ff5c3528",
+      "bytes": 932
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/terms/Term.Analogy.VoltronComposition.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/terms/Term.Analogy.VoltronComposition.v1.yaml",
+      "sha256": "5028489258cbf76e6b917b86bf7760650f01c4ed851d2ac17a3ff757ac584baa",
+      "bytes": 756
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/terms/Term.AntiSlopStyleGuide.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/terms/Term.AntiSlopStyleGuide.v1.yaml",
+      "sha256": "5c75e010c2a3fba25d75fec48bdd868292558c107827fbf2ab0671777b7fd60f",
+      "bytes": 689
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/terms/Term.NaiveReaderContract.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/terms/Term.NaiveReaderContract.v1.yaml",
+      "sha256": "44eb8f861ea196b9ed41b0bea6ce79d0cd5d28f8b0c813069eaffd5da0562bb3",
+      "bytes": 409
+    },
+    {
+      "package_id": "bros-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/bros-pathways/terms/Term.VoiceUniquenessEncoding.v1.yaml",
+      "bundle_path": "vendor/bros-pathways/terms/Term.VoiceUniquenessEncoding.v1.yaml",
+      "sha256": "cfd0d810d967ede38a56fa5acaf2f6cdf29376291c222656d98db78f7ae53eb9",
+      "bytes": 1017
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/PACKAGE.yaml",
+      "bundle_path": "vendor/pathways-application-install/PACKAGE.yaml",
+      "sha256": "a2ebd0b16ce85c965a2387184df474071625882f1b80413c1cbed3c3dd237f66",
+      "bytes": 2479
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/bindings/host-agent-bindings.yaml",
+      "bundle_path": "vendor/pathways-application-install/bindings/host-agent-bindings.yaml",
+      "sha256": "dbacfbf5fd8c61d689051d04e7cf9769e7b809cc2c06d57afbb396b33f733e29",
+      "bytes": 5799
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways-index.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways-index.yaml",
+      "sha256": "e5b28fe91dbd5a45728eb3f59c6e1917bf88b2a2f4408f9386d7af2d0fa24205",
+      "bytes": 1281
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways/Pathways.Application.InstallBundle.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways/Pathways.Application.InstallBundle.v1.yaml",
+      "sha256": "83384a8ceceade612dc21c95b29716a51b1d732bd2e4ff47e51f5d1e54ab1d1f",
+      "bytes": 4859
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways/Pathways.Application.ListInstalls.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways/Pathways.Application.ListInstalls.v1.yaml",
+      "sha256": "3b083948d5d1faf3c456e4c515b666f613820ac42b1c59f3bd656ae574d3be6e",
+      "bytes": 2346
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways/Pathways.Application.UninstallBundle.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways/Pathways.Application.UninstallBundle.v1.yaml",
+      "sha256": "307821b59967aecf350690a3f678be9630863977fd6eee7fc16df4e0fdd20ef9",
+      "bytes": 3415
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways/Pathways.Application.UpgradeBundleInstall.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways/Pathways.Application.UpgradeBundleInstall.v1.yaml",
+      "sha256": "44ec081b1ee10bea966f6e824a9355873b8e9e116357bda2d623d677f0fe8129",
+      "bytes": 3364
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/pathways/Pathways.Application.VerifyBundleInstall.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/pathways/Pathways.Application.VerifyBundleInstall.v1.yaml",
+      "sha256": "9ba8fdd975cbae6134d21797d5efc2a9dad748f699c026bdb5031a211921cadf",
+      "bytes": 3005
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/patterns/Pattern.Application.BundleInstallTracking.yaml",
+      "bundle_path": "vendor/pathways-application-install/patterns/Pattern.Application.BundleInstallTracking.yaml",
+      "sha256": "c99bc283f929e0c1999a3a955530f67cb4f714255f196d61def0b59eed094ce0",
+      "bytes": 3337
+    },
+    {
+      "package_id": "pathways-application-install",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/pathways-application-install/terms/Term.ApplicationBundleInstall.v1.yaml",
+      "bundle_path": "vendor/pathways-application-install/terms/Term.ApplicationBundleInstall.v1.yaml",
+      "sha256": "2db99ce706624635a27f90420de3fb2263ea25016ad2f8b426d1f8a44b75b7da",
+      "bytes": 3612
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/PACKAGE.yaml",
+      "bundle_path": "vendor/ztp-pathways/PACKAGE.yaml",
+      "sha256": "e9fca18c793a962ef6ce0c6d7ecca7e148eb7b1117e16ee0df06cf3572e0d2fb",
+      "bytes": 3008
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways-index.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways-index.yaml",
+      "sha256": "a81f8cff22e03d8b24cd126ec9a9cfabcabcf216b951249ed6e53a3d3018b3ae",
+      "bytes": 1341
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Audit.Boundary.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Audit.Boundary.v1.yaml",
+      "sha256": "e94b70412c57b65e9be335ddbad19d574d3e3be65a1fc1b4698d5aca745ee345",
+      "bytes": 5099
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Boundary.Declare.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Boundary.Declare.v1.yaml",
+      "sha256": "6690ddd150065c8eb6e8d0117c30b5111867dea72419effb7d3c1e0475c60d1e",
+      "bytes": 3484
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Boundary.Enforce.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Boundary.Enforce.v1.yaml",
+      "sha256": "9c9785977a6b1a96915013962d133d62dacb05840d2465d6243f9067e974b113",
+      "bytes": 4158
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Conformance.Test.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Conformance.Test.v1.yaml",
+      "sha256": "4feb1c0c498aa502da0ad9f7f774149b0dbe55c0dac4c67be22f2e0543294c89",
+      "bytes": 4567
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Synthesis.Consume.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Synthesis.Consume.v1.yaml",
+      "sha256": "b69b66841213e60b663034567b1b016b1972d05107b37d33c31f56c45e7ed9ed",
+      "bytes": 3855
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/pathways/ZTP.Synthesis.StagePrompt.v1.yaml",
+      "bundle_path": "vendor/ztp-pathways/pathways/ZTP.Synthesis.StagePrompt.v1.yaml",
+      "sha256": "04dac9ce727940277e14b5e1cdfdfba722f72f8308ac03f62d46e41c286bf0c9",
+      "bytes": 4132
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/patterns/Pattern.LayeredCompression.Invariants.yaml",
+      "bundle_path": "vendor/ztp-pathways/patterns/Pattern.LayeredCompression.Invariants.yaml",
+      "sha256": "6cbada67984cc318e488d1835d981226e3e8712eb8becc71e9b7c738fe7ba346",
+      "bytes": 6669
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/patterns/Pattern.SubstrateFix.Recurrence.yaml",
+      "bundle_path": "vendor/ztp-pathways/patterns/Pattern.SubstrateFix.Recurrence.yaml",
+      "sha256": "0d0fed8f490512aeddc7463d91340e4949f039ab1dbd737c0c8a06a97ce9817d",
+      "bytes": 5778
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/registry/abstract-capabilities.yaml",
+      "bundle_path": "vendor/ztp-pathways/registry/abstract-capabilities.yaml",
+      "sha256": "e346706cc59e52a7cd6157aaad1713cc4ab4e5748169eae2b2943cbf06bebd11",
+      "bytes": 1985
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/registry/composite-domains.yaml",
+      "bundle_path": "vendor/ztp-pathways/registry/composite-domains.yaml",
+      "sha256": "93c6686410312dab01c07783f6af320dbdbacee0cb0ac31e6c724e34598fb5ac",
+      "bytes": 1396
+    },
+    {
+      "package_id": "ztp-pathways",
+      "upstream_repo": "davidXverses/legal-services-crew",
+      "upstream_path": "applications/ztp-pathways/registry/context-lenses.yaml",
+      "bundle_path": "vendor/ztp-pathways/registry/context-lenses.yaml",
+      "sha256": "e014c82637e0881d6aa30b3b041cc6c4ce68c4f472039875d9bae9a348a3cc3d",
+      "bytes": 842
+    }
+  ]
+}

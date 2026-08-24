@@ -1,0 +1,61 @@
+# Experience.Partnership.MediabunnyOpenInvitation@v1
+
+pathway_template:
+  identity:
+    template_id: Experience.Partnership.MediabunnyOpenInvitation@v1
+    artifact_type: pathway-template
+    triple: { domain: Experience, subdomain: Partnership, action: MediabunnyOpenInvitation }
+    version: 1.0.0
+
+  description: |
+    Journey wrapper for a sovereign Mediabunny partnership invitation bundle.
+    Analog of Experience.Collaboration.OpenInvitation@v1 (MikeOSS pattern):
+    assemble bundle, embed technique provenance, pre-register H-MEDIA hypotheses,
+    seal, no product merge required; reciprocation optional (H-MEDIA-RECIPROCATE).
+
+  inputs:
+    - name: counterparty
+      type: string
+      default: Mediabunny maintainers / Vanilagy
+    - name: channel
+      type: string
+      default: djat-novella-ecosystem-20260803
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: author_invitation
+      agent_id: pathway
+      config:
+        document: partners/mediabunny/INVITATION.md
+
+    - id: encode_boundary
+      agent_id: pathway
+      invokes:
+        - Partnership.Mediabunny.AttestedBoundary@v1
+
+    - id: encode_contract
+      agent_id: pathway
+      invokes:
+        - Ecosystem.Media.SegmentUrlContract@v1
+
+    - id: preregister_hypotheses
+      agent_id: pathway
+      config:
+        registry: collaboration-pathways/test/HYPOTHESES.md
+        ids: [H-MEDIA-CONTRACT, H-MEDIA-ATTEST, H-MEDIA-RECIPROCATE]
+
+    - id: seal
+      agent_id: pathway
+      config:
+        note: "Collaboration.Bundle.SealBundle when full collaboration-pathways harness present; instance 9 uses sign_bundle.py"
+
+  output:
+    artifact: mediabunny_open_invitation_bundle
+
+  parent_instance:
+    repo: djat_x_novella
+    collaboration: collaboration/20260603-120000/
+    reference_pathway: Experience.Collaboration.OpenInvitation@v1

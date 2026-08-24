@@ -1,0 +1,24 @@
+term:
+  id: Term.VoiceUniquenessEncoding@v1
+  definition: >
+    A context-bound signature of how a person uses voice — not one monolithic biometric,
+    but a family of encodings keyed to situation. Each encoding captures language choices
+    and tone together: written surfaces (word choice, rhythm, sentence shape) and oral
+    performance (prosody, PICS mode, warmth × control). The same person has different
+    valid encodings in different contexts; conflating them loses signal and invites slop.
+  scope: name_and_method
+  not:
+    - monolithic_voiceprint
+    - single_biometric_across_all_contexts
+  modalities:
+    - written
+    - oral
+    - mixed
+  grounded_feedback: fb:collaborator-2-20260722/overall
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - { did: did:placeholder:dj-thomson-2026-07-22, pct: 50, role: pathways-formalization }
+      - { did: did:placeholder:collaborator-2-2026-07-22, pct: 50, role: source-concept }
+    revocation_scope_max: self_only

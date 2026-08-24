@@ -1,0 +1,42 @@
+# Bros.Feedback.GroundCollaboratorReview@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Feedback.GroundCollaboratorReview@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Feedback, action: GroundCollaboratorReview }
+    version: 1.0.0
+
+  description: |
+    Transform Collaborator 2 anti-slop feedback into fb: clauses, crosswalk edges,
+    and style-guide implementation checklist. Mirrors FOG Ben grounding pattern.
+
+  inputs:
+    - name: feedback_canon
+      type: path
+      default: canon/feedback-collaborator-2.v1.yaml
+    - name: crosswalk
+      type: path
+      default: crosswalks/feedback-collaborator-2-crosswalk.v1.yaml
+
+  steps:
+    - id: extract_clauses
+      agent_id: extraction
+      skill: extract_verbatim_feedback
+    - id: map_vectors
+      agent_id: analysis
+      skill: map_to_style_guide_vectors
+    - id: publish_crosswalk
+      agent_id: reporting
+      skill: emit_crosswalk_yaml
+
+  output:
+    artifact: grounded_feedback_bundle
+    includes: [crosswalk, pathway_run_record]
+
+  gate_profile:
+    default_autonomy: A1
+    non_delegable_acts: [publish_grounded_feedback_response]
+
+  grounded_feedback:
+    - fb:collaborator-2-20260722/overall

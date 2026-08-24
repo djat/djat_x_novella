@@ -1,0 +1,135 @@
+# Bros.Language.AntiSlop.LintLayoutAffordance@v1
+#
+# New work rather than a port. The Bros rules judge sentences; none of them
+# judge the page. The reasoning that extends their assume-naive-reader clause
+# to layout: a reader handed a column of prose and no visible way onward has
+# been left to guess what to do next, which is the same failure the clause
+# already names, expressed in geometry instead of words.
+#
+# The rule is a measurement, not a preference. It fires on captured bounding
+# boxes, so it can be argued with by disputing the thresholds rather than by
+# disputing taste.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.LintLayoutAffordance@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: LintLayoutAffordance }
+    version: 1.0.0
+    display_name: "Lint layout affordance from crawl geometry"
+
+  description: |
+    Measures, per surface and per viewport width, the band of usable width that
+    no prose block reaches, and whether that band offers the reader any
+    outbound link into the bundle. A surface is flagged when a wide empty band
+    persists over a long vertical run and carries nothing actionable.
+
+    Container width is deliberately ignored. A full-bleed wrapper makes the
+    page look occupied to a selector query while leaving the reader's eye with
+    nothing on the right, so the measurement uses text-bearing blocks only.
+
+  extends:
+    clause: fb:collaborator-2-20260722/assume-naive-reader
+    relationship: extends-clause-to-new-modality
+
+  inputs:
+    - name: corpus
+      type: path
+      required: true
+    - name: layout_rules
+      type: path
+      default: data/layout-affordance-rules.v1.yaml
+    - name: empty_fraction_min
+      type: number
+      default: 0.25
+      description: Fraction of usable width left unreached by prose
+    - name: run_height_min_px
+      type: number
+      default: 400
+      description: Continuous vertical extent the empty band must span
+
+  steps:
+    - id: load_layout_rules
+      order: 1
+      agent_id: antislop_lint
+      skill: load_layout_affordance_rules
+      boundary_class: deterministic
+      expected_output: Rule set with thresholds and the clause it descends from
+      config:
+        layout_rules: "{{layout_rules}}"
+
+    - id: measure_prose_extent
+      order: 2
+      agent_id: antislop_lint
+      skill: measure_prose_extent
+      boundary_class: deterministic
+      expected_output: Per-surface prose right edge and vertical run per viewport
+      config:
+        corpus: "{{corpus}}"
+        # Text-bearing blocks only, for the reason in the description above.
+        ignore_container_bounds: true
+
+    - id: inventory_rail_links
+      order: 3
+      agent_id: antislop_lint
+      skill: inventory_band_affordances
+      boundary_class: deterministic
+      expected_output: Actionable elements whose box falls inside the empty band
+
+    - id: apply_dead_rail_rule
+      order: 4
+      agent_id: antislop_lint
+      skill: apply_dead_right_rail_rule
+      boundary_class: deterministic
+      expected_output: Findings for surfaces with a wide, tall, empty, linkless band
+      config:
+        empty_fraction_min: "{{empty_fraction_min}}"
+        run_height_min_px: "{{run_height_min_px}}"
+        # A finding must reproduce at a width the audience actually uses, and
+        # must record which widths it reproduced at.
+        require_viewports: [1440, 1920]
+
+    - id: emit_layout_findings
+      order: 5
+      agent_id: antislop_lint
+      skill: emit_layout_findings
+      boundary_class: deterministic
+      expected_output: Findings carrying the measured evidence that produced them
+
+  output:
+    artifact: layout_affordance_findings
+    format: json
+    fields:
+      - findings
+      - measurements
+      - thresholds
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: clause-originator
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: rule-author
+        public_label: DJ Thomson
+
+  hypotheses:
+    - H-BROS-1
+
+  tags:
+    - anti-slop
+    - layout
+    - affordance
+    - new-rule

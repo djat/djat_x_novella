@@ -1,0 +1,61 @@
+# Bros.VoiceUniqueness.EncodeContext@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.VoiceUniqueness.EncodeContext@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: VoiceUniqueness, action: EncodeContext }
+    version: 1.0.0
+  term: Term.VoiceUniquenessEncoding@v1
+
+  description: |
+    Encode a context-specific voice signature — language + tone for written, oral, or mixed
+    modality. Not a monolithic voiceprint; each context_id gets its own encoding record.
+
+  inputs:
+    - name: context_id
+      type: string
+      required: true
+    - name: modality
+      type: enum
+      values: [written, oral, mixed]
+      required: true
+    - name: person_ref
+      type: string
+      description: Placeholder or commitment hash — no raw PII in open record
+    - name: sample_artifact
+      type: path
+      description: Optional text transcript or written sample to derive features from
+    - name: schema
+      type: path
+      default: bros-pathways/data/voice-uniqueness-encoding.v1.yaml
+
+  steps:
+    - id: bind_context
+      agent_id: meta
+      skill: compose_context_dimensions
+      boundary_class: deterministic
+    - id: extract_features
+      agent_id: analysis
+      skill: extract_language_and_tone_features
+      boundary_class: deterministic
+    - id: project_pics_written
+      agent_id: analysis
+      skill: map_pics_to_written_intensity
+      when: modality in [written, mixed]
+      note: Bridge from voice PICS to copy authority/invitation
+    - id: hash_encoding
+      agent_id: attestation
+      skill: content_addressable_hash
+    - id: record_run
+      agent_id: attestation
+      skill: Collaboration.Attestation.RecordPathwayRun@v1
+
+  output:
+    artifact: voice_uniqueness_encoding_record
+    fields: [encoding_id, context_hash, modality, feature_snapshot]
+
+  gate_profile:
+    default_autonomy: A1
+
+  pattern: Pattern.Voice.ContextSpecificUniqueness

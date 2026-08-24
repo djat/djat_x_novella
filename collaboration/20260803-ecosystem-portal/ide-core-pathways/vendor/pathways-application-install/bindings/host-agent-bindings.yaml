@@ -1,0 +1,128 @@
+# Host agent bindings for Application Bundle installs.
+#
+# WHY THIS FILE EXISTS
+#
+# A pathway document declares a boundary_class per step, and the host audits that
+# declaration by resolving the step's agent_id against its agent registry. An
+# agent the registry cannot vouch for is treated as LLM-bearing, so a step
+# declared deterministic whose agent is unknown reads as a contradiction and is
+# refused.
+#
+# Agent names are not portable. The bros-pathways bundle declares
+# `agent_id: analysis` on steps that match regular expressions against a rule
+# file, which is genuinely deterministic work. In this host, `analysis` is the
+# LLM analysis agent. The declaration is right and the name resolves wrong, so
+# the audit refuses a correct template.
+#
+# The alternative approaches are both worse. Weakening the audit to admit unknown
+# agents would remove the only thing making the declaration checkable. Having the
+# adapter silently rewrite `analysis` to a deterministic agent would make the
+# adapter guess what the bundle meant.
+#
+# So the mapping is written down here, owned by the host, applied at install
+# time, and recorded on each install item. A reviewer can see exactly which
+# steps were bound and to what.
+#
+# UPSTREAM IMPLICATION
+#
+# Bundles that want their boundary_class declarations checkable by any host
+# should either name agents by capability rather than by local role, or ship a
+# declared binding of their own. This is reported back to the bros-pathways
+# authors as a portability finding, not a defect of judgment.
+
+schema: host_agent_bindings/1.0
+version: "1.0.0"
+
+# Skills that stage a prompt deterministically. The Z3 rule requires a synthesis
+# step to have a predecessor that produced a hash-addressable staged prompt; the
+# host recognizes that by the `stage_prompt` skill or a `config.stage_prompt`
+# flag. Bundles use their own names for the same operation, listed here so the
+# staging contract is recognized rather than the synthesis step refused.
+staging_skills:
+  - stage_prompt
+  - staged_prompt_assembly
+  - assemble_staged_prompt
+  - stage_seed_prompt
+
+bindings:
+  bros-pathways:
+    note: >
+      Deterministic rule matching, hashing, and record writing, declared under
+      this bundle's own agent vocabulary. Every binding below preserves the
+      bundle's stated boundary_class; only the agent that performs the work is
+      resolved to a local one.
+    by_skill:
+      # Anti-slop lint: rule loading and regex matching against
+      # data/style-guide-rules.v1.yaml. No model involved.
+      load_style_guide_rules: antislop_lint
+      regex_blocklist_lint: antislop_lint
+      meta_document_opener_check: antislop_lint
+      insider_canon_reference_check: antislop_lint
+      lint_report_json: antislop_lint
+      layout_affordance_measure: antislop_lint
+      # Deterministic prompt staging (the Z3 predecessor).
+      staged_prompt_assembly: pathways_bundle
+      # Attestation writes hash-linked records.
+      Collaboration.Attestation.RecordPathwayRun@v1: provenance
+      record_pathway_run: provenance
+      attest_artifact: provenance
+      # Byte-level operations: constant-time comparison, token minting, content
+      # addressing, and verbatim preservation. Each is unambiguously structural,
+      # which is why it is bound here while genuinely ambiguous skills are not.
+      channel_passphrase_check: provenance
+      mint_iam_session_token: provenance
+      content_addressable_hash: provenance
+      preserve_verbatim_feedback: provenance
+      # NOT BOUND, deliberately:
+      #   extract_language_and_tone_features (Bros.VoiceUniqueness.EncodeContext)
+      #     is declared deterministic over an LLM-bearing agent. Tone feature
+      #     extraction can be lexicon-driven or model-driven and the document
+      #     does not say which. Binding it would be the host deciding what the
+      #     bundle meant, so the refusal stands and is reported upstream.
+    by_agent:
+      # Applied only to steps this bundle declared deterministic, so a step it
+      # declared synthesis or boundary-crossing keeps its LLM-bearing agent.
+      attestation: provenance
+      meta: pathways_bundle
+      reporting: antislop_lint
+
+  ztp-pathways:
+    note: >
+      ZTP steps are structural audits of template metadata: manifest lookup,
+      declaration writes, and conformance checks.
+    by_skill:
+      agent_manifest_lookup: pathways_bundle
+      write_boundary_declaration: pathways_bundle
+      registry_affiliation_write: pathways_bundle
+      conformance_check: pathways_bundle
+      stage_prompt: pathways_bundle
+    by_agent:
+      attestation: provenance
+
+  pathways-application-install:
+    note: >
+      This bundle's own agent, registered as non-LLM-bearing in the host
+      registry. Present so the install path is uniform rather than special.
+    by_agent:
+      pathways_bundle: pathways_bundle
+
+  antislop-outsidein-pathways:
+    note: >
+      Extension bundle authored on this host, so most steps already name local
+      deterministic agents. Two bindings remain because the bundle keeps the
+      upstream vocabulary where it composes upstream pathways: `reporting` for
+      report emission, and `pathways_trustkey` for the ported Trust Key
+      pathway, whose agent name comes from the collaboration it was ported from
+      and is not registered here.
+    by_skill:
+      lint_report_json: antislop_lint
+      # Trust Key steps: context collection, hashing, and deep-link assembly.
+      collect_provenance_context: provenance
+      assemble_attestation_bundle: provenance
+      mint_trust_key: provenance
+      build_dimensional_links: provenance
+      build_deeplink_manifest: provenance
+      apply_multisig_envelope: provenance
+    by_agent:
+      reporting: antislop_lint
+      pathways_trustkey: provenance

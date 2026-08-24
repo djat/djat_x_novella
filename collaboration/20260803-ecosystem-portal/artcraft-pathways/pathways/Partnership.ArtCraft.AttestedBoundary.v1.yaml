@@ -1,0 +1,40 @@
+# Partnership.ArtCraft.AttestedBoundary@v1
+
+pathway_template:
+  identity:
+    template_id: Partnership.ArtCraft.AttestedBoundary@v1
+    artifact_type: pathway-template
+    triple: { domain: Partnership, subdomain: ArtCraft, action: AttestedBoundary }
+    version: 1.0.0
+
+  description: |
+    Records the sovereign split between ArtCraft (open desktop AI video/images) and
+    Novella (generative MAM, time-machine, guarded NLE). Interconnect via generation
+    routing and consent-scoped exports, not merge.
+
+  conformance: M
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: declare_counterparty
+      agent_id: pathway
+      config:
+        counterparty: getartcraft.com
+        product_class: open_desktop_generation
+    - id: declare_novella_ports
+      agent_id: pathway
+      config:
+        ports: [Render, ProjectStore, Auth]
+    - id: attach_boundary_spec
+      agent_id: pathway
+      config:
+        document: partners/artcraft/ARTCRAFT_BOUNDARY_SPEC.md
+
+  output:
+    artifact: attested_boundary_record
+
+  invokes:
+    - Ecosystem.Generation.ModelRoutingContract@v1

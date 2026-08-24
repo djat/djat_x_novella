@@ -1,0 +1,14 @@
+pattern_id: Pattern.Analogy.ProvenancedBinding
+artifact_type: pattern
+extends: Pattern.Naming.ProvenancedTermBinding
+description: Analogy instances are versioned terms with provenance, not free-floating metaphor.
+inputs:
+  - name: analogy_label
+  - name: category_id
+  - name: mapping
+outputs:
+  - term_id
+invokes_pathways:
+  - Bros.Analogy.Register@v1
+  - Bros.Analogy.Classify@v1
+data_ref: bros-pathways/data/analogy-categories.v1.yaml

@@ -1,0 +1,7 @@
+# Longitudinal tracking for vendored IDE pathways
+schema: ide_core_longitudinal_registry/1.0
+channel: djat-novella-ecosystem-20260803
+upstream_commit: a8516fac76dca7a12cf962f2eee5d91cc17b6fab
+tracking_pathway: Ecosystem.IDE.TrackVendorSnapshot@v1
+template_count: 35
+# Full machine-readable registry: longitudinal-registry.json

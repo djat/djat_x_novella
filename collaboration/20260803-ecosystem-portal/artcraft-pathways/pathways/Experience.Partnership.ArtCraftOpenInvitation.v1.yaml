@@ -1,0 +1,50 @@
+# Experience.Partnership.ArtCraftOpenInvitation@v1
+
+pathway_template:
+  identity:
+    template_id: Experience.Partnership.ArtCraftOpenInvitation@v1
+    artifact_type: pathway-template
+    triple: { domain: Experience, subdomain: Partnership, action: ArtCraftOpenInvitation }
+    version: 1.0.0
+
+  description: |
+    Journey wrapper for a sovereign ArtCraft partnership invitation bundle.
+    Assemble docs, encode generation boundary, pre-register H-ART hypotheses,
+    seal; no product merge required; reciprocation optional (H-ART-RECIPROCATE).
+
+  inputs:
+    - name: counterparty
+      type: string
+      default: ArtCraft / getartcraft.com
+    - name: channel
+      type: string
+      default: djat-novella-ecosystem-20260803
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: author_invitation
+      agent_id: pathway
+      config:
+        document: partners/artcraft/INVITATION.md
+
+    - id: encode_boundary
+      agent_id: pathway
+      invokes:
+        - Partnership.ArtCraft.AttestedBoundary@v1
+
+    - id: encode_routing_contract
+      agent_id: pathway
+      invokes:
+        - Ecosystem.Generation.ModelRoutingContract@v1
+
+    - id: preregister_hypotheses
+      agent_id: pathway
+      config:
+        document: collaboration-pathways/test/HYPOTHESES.md
+        prefix: H-ART-
+
+  output:
+    artifact: artcraft_invitation_bundle_record

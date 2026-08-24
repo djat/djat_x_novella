@@ -1,0 +1,19 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_ec9_ide_core_vendor_genesis",
+  "pathway_id": "Ecosystem.IDE.TrackVendorSnapshot@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:35:00Z",
+  "inputs": {
+    "vendor_root": "ide-core-pathways",
+    "upstream_commit": "a8516fac76dc",
+    "artifact_count": 68,
+    "pathway_template_count": 35
+  },
+  "outputs": {
+    "manifest": "ide-core-pathways/upstream-manifest.json",
+    "longitudinal_registry": "ide-core-pathways/longitudinal-registry.json",
+    "verify_cmd": "python3 tools/ide-core/verify_vendor_manifest.py collaboration/20260803-ecosystem-portal/ide-core-pathways"
+  }
+}

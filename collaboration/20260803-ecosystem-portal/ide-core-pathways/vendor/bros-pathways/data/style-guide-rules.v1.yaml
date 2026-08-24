@@ -1,0 +1,81 @@
+schema: bros_style_guide_rules/1.0
+term: Term.AntiSlopStyleGuide@v1
+grounded_feedback: fb:collaborator-2-20260722/*
+
+# Deterministic repairs applied unless a site is explicitly declined in review.
+default_repairs:
+  - id: remove-em-dash
+    rule_id: avoid-turnoffs
+    subrule: punctuation
+    apply_by_default: true
+    replacements:
+      - from: "—"
+        to: ", "
+      - from: "–"
+        to: ", "
+
+rules:
+  - id: anti-slop-density
+    clause: fb:collaborator-2-20260722/anti-slop-optimization
+    norm: One idea per sentence. Headlines max twelve words.
+    positive: "Fragmented capital. Coordination has a price."
+    negative: "This document describes how fragmented capital across relatives creates coordination challenges."
+    lint_heuristic: reject_if_opener_matches "^(This (document|report|certificate|receipt))"
+
+  - id: no-meta-description
+    clause: fb:collaborator-2-20260722/no-meta-document-description
+    norm: Never describe the document inside the document.
+    positive: "Ben Spievak · Contribution attested 2026-07-22 · Commitment hash bound."
+    negative: "This receipt certifies Ben Spievak's contribution to the Family Office Governance prototype."
+    lint_heuristic: reject_phrases ["This document", "This report describes", "The purpose of this certificate"]
+
+  - id: naive-reader
+    clause: fb:collaborator-2-20260722/assume-naive-reader
+    norm: Define terms on first use. No unexplained jargon.
+    positive: "A pathway is a versioned recipe that orchestrates steps with audit lineage."
+    negative: "Pseudoanonymous activation unlocks the matcher substrate."
+    lint_heuristic: flag_terms ["pseudoanonymous", "substrate", "predicate", "Pareto"]
+
+  - id: complete-sentences
+    clause: fb:collaborator-2-20260722/complete-sentences-only
+    norm: Body prose uses complete sentences.
+    positive: "The family coordinates capital through encoded rules."
+    negative: "Encoded rules. Capital coordination. Family unit."
+    lint_heuristic: reject_fragment_chains_in_body: true
+
+  - id: avoid-turnoffs
+    clause: fb:collaborator-2-20260722/avoid-turnoff-patterns
+    norm: Avoid trust-framing and AI slop patterns. Remove em dashes by default (comma-space unless two sentences read cleaner).
+    blocklist:
+      - "trust the steward"
+      - "you must trust"
+      - "As an AI"
+      - "0% optimization"
+      - "leverage synergies"
+      - "—"
+    lint_heuristic: blocklist_match
+
+  - id: insider-canon-reference
+    clause: fb:collaborator-2-20260722/assume-naive-reader
+    norm: Write for the reader's perspective, not the author's backstage map. Do not drop internal canon titles or "canon framing in …" without plain-language context.
+    positive: "Communities hosting data centers deserve legible ownership, participation rights, and shared upside before they approve construction."
+    negative: "The canon framing in Compute, Consent & Community is direct."
+    lint_heuristic:
+      reject_patterns:
+        - '\b[Tt]he canon framing in\b'
+        - '\bcanon framing in\b'
+        - '\b[Tt]he canon moves from\b'
+        - '\*\*Marketing translation:\*\*'
+        - '\(\s*Compute, Consent[^)]+\)'
+        - '\bin Compute, Consent & Community\b'
+      insider_canon_titles:
+        - "Compute, Consent & Community"
+        - "Compute, Consent and Community"
+        - "Cooperative AI Stewardship"
+
+voice_to_language_plane:
+  note: "Extends Delaire PICS control × warmth to written copy intensity"
+  mapping:
+    high_control_low_warmth: "Direct imperative headlines, short sentences"
+    high_control_high_warmth: "Clear authority with invitation to act"
+    low_control_high_warmth: "Exploratory questions, softer CTAs"

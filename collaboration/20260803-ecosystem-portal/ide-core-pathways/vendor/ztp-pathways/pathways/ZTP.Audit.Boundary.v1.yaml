@@ -1,0 +1,162 @@
+# ZTP.Audit.Boundary - Walks a build's templates and emits a blur_inventory.
+#
+# Recurrence-counted per Pattern.SubstrateFix.Recurrence:
+#   count 1: patch the surface (file the violation as a one-off)
+#   count 2: inspection trigger - emit a substrate_fix_proposal
+#   count 3: substrate fix usually right - escalate to design review
+#   count 4: canon-worthy - file as a recurring blur class
+#   count 5: predictive - pattern fires; substrate fix nameable on sight
+#
+# Output: blur_inventory.json with per-class counts, per-template breakdowns,
+# and a recurrence_predictions array.
+#
+# Attribution: catalog units #14 (ZTP) + #35 (Substrate-Fix Pattern).
+
+local_filesystem:
+  bundle_relative: pathways/ZTP.Audit.Boundary.v1.yaml
+  repo_relative: legal-services-crew/applications/ztp-pathways/pathways/ZTP.Audit.Boundary.v1.yaml
+  pathways_index: pathways-index.yaml
+
+domain: ZTP
+subdomain: Audit
+action: Boundary
+version: 1
+display_name: "Audit a build's pathway templates for ZTP boundary violations"
+description: >
+  Walks all templates in a build, runs ZTP.Boundary.Enforce in dry-run mode
+  on each, accumulates violations into a blur_inventory, applies the
+  substrate-fix recurrence pattern to classify each violation by its count,
+  and emits the inventory plus an AquaTree revision (entity_type=ztp_audit)
+  for the build manifest to reference.
+
+input_contract:
+  build_id: { type: string }
+  triggered_by:
+    type: string
+    enum: [scheduled, pre_registration_refusal, manual, conformance_test]
+  violations_input:
+    type: array
+    description: |
+      If triggered_by == pre_registration_refusal, the violations array from
+      ZTP.Boundary.Enforce; otherwise empty (audit will scan the build).
+    default: []
+
+output_contract:
+  type: blur_inventory
+  format: json
+  shape:
+    build_id: string
+    audit_run_id: string
+    inventory:
+      - violation_class: string
+        count: integer
+        recurrence_count: integer  # historical count for THIS class
+        recurrence_status: string  # 'patch' | 'inspect' | 'substrate-fix' | 'canonize' | 'predictive'
+        instances:
+          - template_id: string
+            step_order: integer
+            message: string
+    aqua_attestation_pending: object
+
+steps:
+  - agent_id: extraction
+    order: 1
+    skill: list_build_templates
+    config:
+      build_id: "{{build_id}}"
+    expected_output: |
+      Array of template_id, version pairs.
+
+  - agent_id: pathway
+    order: 2
+    skill: subrun_each
+    config:
+      template: ZTP.Boundary.Enforce
+      mode: dry_run
+      iterate_over: "{{steps.1.output}}"
+    expected_output: |
+      Array of enforcement_decision objects, one per template.
+
+  - agent_id: analysis
+    order: 3
+    skill: blur_class_grouping
+    config:
+      enforcement_decisions: "{{steps.2.output}}"
+      pre_registration_violations: "{{violations_input}}"
+    expected_output: |
+      Per-class violation counts within this audit run.
+
+  - agent_id: extraction
+    order: 4
+    skill: load_historical_recurrence
+    config:
+      build_id: "{{build_id}}"
+      lookback_days: 90
+    expected_output: |
+      Map of violation_class -> historical_recurrence_count.
+
+  - agent_id: analysis
+    order: 5
+    skill: substrate_fix_classify
+    config:
+      current_groupings: "{{steps.3.output}}"
+      historical_counts: "{{steps.4.output}}"
+      pattern: ../patterns/Pattern.SubstrateFix.Recurrence.yaml
+      thresholds:
+        patch: 1
+        inspect: 2
+        substrate_fix: 3
+        canonize: 4
+        predictive: 5
+    expected_output: |
+      Inventory rows with recurrence_count and recurrence_status set.
+
+  - agent_id: application
+    order: 6
+    skill: emit_aqua_revision
+    config:
+      entity_type: ztp_audit
+      entity_id: "{{audit_run_id}}"
+      payload: "{{steps.5.output}}"
+      build_id: "{{build_id}}"
+    expected_output: |
+      AquaTree revision hash; pending if no signing key configured.
+
+  - agent_id: pathway
+    order: 7
+    skill: subrun_conditional
+    config:
+      condition: "any(row.recurrence_status == 'predictive' for row in steps.5.output.inventory)"
+      template: Pattern.SubstrateFix.Recurrence
+      args:
+        triggered_class: "{{steps.5.output.predictive_classes}}"
+        action: file_predictive_substrate_fix_proposal
+
+step_boundary_classes:
+  1: deterministic
+  2: deterministic   # subrun-each is deterministic dispatching of sub-pathways
+  3: deterministic   # grouping is mechanical
+  4: deterministic
+  5: deterministic   # classification is deterministic via thresholds
+  6: deterministic
+  7: deterministic
+
+affiliations:
+  - composite_domain:ztp-substrate
+  - abstract_capability:audit-and-provenance
+  - context_lens:audit-and-provenance-view
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  related_catalog_units: [35]
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+
+tags:
+  - ztp
+  - audit
+  - blur-inventory
+  - substrate-fix
+  - jake-attribution

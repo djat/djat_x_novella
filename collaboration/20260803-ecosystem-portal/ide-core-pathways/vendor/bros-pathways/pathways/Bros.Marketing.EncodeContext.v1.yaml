@@ -1,0 +1,39 @@
+# Bros.Marketing.EncodeContext@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Marketing.EncodeContext@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Marketing, action: EncodeContext }
+    version: 1.0.0
+
+  description: Encode precise marketing language context (channel, audience, CTA, variant).
+
+  inputs:
+    - name: surface
+      type: string
+      required: true
+    - name: variant_id
+      type: string
+    - name: clause_refs
+      type: list
+    - name: schema
+      type: path
+      default: bros-pathways/data/marketing-context-outcome.v1.yaml
+
+  steps:
+    - id: compose_context
+      agent_id: meta
+      skill: encode_marketing_context
+    - id: hash_context
+      agent_id: attestation
+      skill: content_addressable_hash
+
+  output:
+    artifact: marketing_context_record
+    fields: [context_hash, surface, variant_id]
+
+  gate_profile:
+    default_autonomy: A1
+
+  experiment_ref: experiments/marketing-language-tracking/EXPERIMENT.md

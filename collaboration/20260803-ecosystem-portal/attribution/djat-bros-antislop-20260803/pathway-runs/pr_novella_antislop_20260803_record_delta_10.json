@@ -1,0 +1,79 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_record_delta_10",
+  "pathway_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:09Z",
+  "inputs": {
+    "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+    "category": "portal_pathways_documentation",
+    "delta_count": 1
+  },
+  "steps": [
+    {
+      "id": "hash_texts",
+      "boundary_class": "deterministic",
+      "result": {
+        "files": 1
+      }
+    },
+    {
+      "id": "validate_invariants",
+      "boundary_class": "deterministic",
+      "result": {
+        "schema": "bros_text_delta_attribution/1.0"
+      }
+    },
+    {
+      "id": "append_record",
+      "boundary_class": "deterministic",
+      "result": {
+        "delta_ids": [
+          "delta-0110"
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "text_delta_records": [
+      {
+        "delta_id": "delta-0110",
+        "occurred_at": "2026-08-03T17:02:09Z",
+        "path": "portal/src/pages/pathways.astro",
+        "category": "portal_pathways_documentation",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "dd50cd6243c910f931f952b89733c82401f1eadaf7365bac701cafdb50672f08",
+        "before_bytes": 0,
+        "after_bytes": 6430,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:no-meta-description"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences",
+          "fb:collaborator-2-20260722/no-meta-description"
+        ],
+        "pathway_template_id": "Experience.Partnership.MediabunnyOpenInvitation@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      }
+    ],
+    "primary_pathway_refs": [
+      "Experience.Partnership.MediabunnyOpenInvitation@v1"
+    ]
+  }
+}

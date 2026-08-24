@@ -1,0 +1,26 @@
+{
+  "name": "portal",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/sync-corpus-static.mjs && astro dev",
+    "prebuild": "node scripts/sync-corpus-static.mjs",
+    "build": "astro build",
+    "postbuild": "node scripts/copy-pages-functions.mjs",
+    "check:links": "node scripts/check-markdown-links.mjs",
+    "preview": "astro preview",
+    "astro": "astro",
+    "pages:dev": "npm run build && wrangler pages dev dist",
+    "pages:deploy": "npm run build && wrangler pages deploy dist --project-name=novella-open-media-portal"
+  },
+  "dependencies": {
+    "astro": "^7.1.6",
+    "marked": "^18.0.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.24.0"
+  }
+}

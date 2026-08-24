@@ -1,0 +1,47 @@
+# Aqua event id ↔ OTIO Marker on track Pathways.MediaAnchor
+mapping_version: "1.1"
+otio_file: timeline/otio/project.otio
+track_name: Pathways.MediaAnchor
+entries:
+  - aqua_event_id: evt_001_portal_genesis
+    otio_marker_name: evt_001_portal_genesis
+    rational_time: { rate: 24, value: 0 }
+  - aqua_event_id: evt_002_media_bundle_canon
+    otio_marker_name: evt_002_media_bundle_canon
+    rational_time: { rate: 24, value: 24 }
+  - aqua_event_id: evt_003_interop_anchor
+    otio_marker_name: evt_003_interop_anchor
+    rational_time: { rate: 24, value: 48 }
+    pathway_run_id: pr_ec9_media_anchor
+  - pathway_template_id: Ecosystem.Media.SegmentUrlContract@v1
+    otio_marker_name: pt_Ecosystem.Media.SegmentUrlContract@v1
+    rational_time: { rate: 24, value: 72 }
+    bundle_rel_path: mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml
+  - pathway_template_id: Partnership.Mediabunny.AttestedBoundary@v1
+    otio_marker_name: pt_Partnership.Mediabunny.AttestedBoundary@v1
+    rational_time: { rate: 24, value: 96 }
+    bundle_rel_path: mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml
+  - pathway_template_id: Experience.Partnership.MediabunnyOpenInvitation@v1
+    otio_marker_name: pt_Experience.Partnership.MediabunnyOpenInvitation@v1
+    rational_time: { rate: 24, value: 120 }
+    bundle_rel_path: mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml
+  - pathway_template_id: Ecosystem.Media.Bundle.ExtendCollaboration@v1
+    otio_marker_name: pt_Ecosystem.Media.Bundle.ExtendCollaboration@v1
+    rational_time: { rate: 24, value: 144 }
+    bundle_rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Bundle.ExtendCollaboration.v1.yaml
+  - pathway_template_id: Ecosystem.Media.Timeline.AnchorAllPathways@v1
+    otio_marker_name: pt_Ecosystem.Media.Timeline.AnchorAllPathways@v1
+    rational_time: { rate: 24, value: 168 }
+    bundle_rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Timeline.AnchorAllPathways.v1.yaml
+  - pathway_template_id: Ecosystem.Media.Substrate.Declare@v1
+    otio_marker_name: pt_Ecosystem.Media.Substrate.Declare@v1
+    rational_time: { rate: 24, value: 192 }
+    bundle_rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Substrate.Declare.v1.yaml
+  - pathway_template_id: Ecosystem.Peering.CrossBundleLink@v1
+    otio_marker_name: pt_Ecosystem.Peering.CrossBundleLink@v1
+    rational_time: { rate: 24, value: 216 }
+    bundle_rel_path: ecosystem-pathways/pathways/Ecosystem.Peering.CrossBundleLink.v1.yaml
+  - pathway_run_id: pr_ec9_media_anchor
+    otio_marker_name: pr_ec9_media_anchor
+    rational_time: { rate: 24, value: 240 }
+    bundle_rel_path: pathway-runs/pr_ec9_media_anchor.json

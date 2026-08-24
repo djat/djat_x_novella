@@ -1,0 +1,77 @@
+# Layout affordance rules — proposed addition to bros_style_guide_rules/1.0
+#
+# Written in the upstream rule dialect so it can be merged into
+# bros-pathways/data/style-guide-rules.v1.yaml verbatim if the Bros team
+# accepts it. Kept as a separate file here because editing a vendored upstream
+# bundle in place would break its install hash and put this host in drift.
+#
+# The extension argument: assume-naive-reader already says define terms on
+# first use and leave no unexplained jargon, because a reader should not have
+# to reconstruct what the author meant. A page that ends its prose two thirds
+# of the way across the screen and offers nothing in the remaining band asks
+# the reader to reconstruct where to go next. Same clause, different modality.
+
+schema: bros_style_guide_rules/1.0
+extends: bros-pathways/data/style-guide-rules.v1.yaml
+term: Term.AntiSlopStyleGuide@v1
+grounded_feedback: fb:collaborator-2-20260722/assume-naive-reader
+proposed_by: did:placeholder:dj-thomson-2026-07-22
+modality: layout
+
+rules:
+  - id: dead-right-rail
+    clause: fb:collaborator-2-20260722/assume-naive-reader
+    norm: >
+      A wide surface must not strand a tall band of usable width that carries
+      no way onward. Prose may be measured for readability, but the space that
+      measure leaves over belongs to the reader.
+    positive: >
+      Prose capped at a readable measure, with the remaining band carrying a
+      sticky column of labelled links into the projects the prose names.
+    negative: >
+      Prose capped at a readable measure inside a much wider shell, with the
+      remaining third of the screen left empty for the full height of the page.
+    modality: layout
+    severity: medium
+    lint_heuristic:
+      measure: unreached_width_band
+      # Fractions are of usable width, which is the shell's inner width, not
+      # the viewport: a page with wide gutters by design is not stranding space.
+      empty_fraction_min: 0.25
+      run_height_min_px: 400
+      # An empty band is only a defect when it offers nothing. A band holding a
+      # navigational affordance is a margin, not a dead rail.
+      require_no_affordance_in_band: true
+      affordance_selectors:
+        - "a[href]"
+        - "button"
+        - "[role=link]"
+      # A position:sticky affordance covers the vertical run of its container,
+      # not just its resting height. Measuring only the resting box would call a
+      # band dead that a sticky rail accompanies for the whole scroll, and would
+      # push authors toward padding the rail with entries nobody needs.
+      sticky_covers_container_run: true
+      # Reported per width, because a finding that only reproduces at 2560 is
+      # not the same claim as one that reproduces at 1440.
+      viewports: [1440, 1920]
+      ignore_container_bounds: true
+    remedy: >
+      Give the band a purpose or take it away: either add labelled outbound
+      links drawn from the surface's own subject matter, or narrow the shell so
+      the page is honestly the width of its content.
+
+  - id: unlabelled-affordance
+    clause: fb:collaborator-2-20260722/assume-naive-reader
+    norm: A link must say where it goes without requiring the surrounding sentence.
+    positive: "Delaire — brand and voice system"
+    negative: "click here"
+    modality: layout
+    severity: low
+    lint_heuristic:
+      reject_link_labels:
+        - "click here"
+        - "read more"
+        - "learn more"
+        - "here"
+        - "this"
+      min_label_chars: 3

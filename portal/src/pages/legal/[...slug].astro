@@ -1,0 +1,14 @@
+---
+import { legacyRedirectStaticPaths, resolveLegacyPortalPath } from "../../lib/corpus";
+
+export function getStaticPaths() {
+  return legacyRedirectStaticPaths("legal");
+}
+
+const slug = Astro.params.slug ?? "";
+const target = resolveLegacyPortalPath(`legal/${slug}`);
+if (!target) {
+  return Astro.redirect("/404");
+}
+return Astro.redirect(target, 301);
+---

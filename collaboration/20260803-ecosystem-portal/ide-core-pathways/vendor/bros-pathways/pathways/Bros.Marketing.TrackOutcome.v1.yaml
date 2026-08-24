@@ -1,0 +1,39 @@
+# Bros.Marketing.TrackOutcome@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Marketing.TrackOutcome@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Marketing, action: TrackOutcome }
+    version: 1.0.0
+
+  description: Bind downstream action/outcome event to encoded marketing context hash.
+
+  inputs:
+    - name: context_hash
+      type: hex
+      required: true
+    - name: outcome_event
+      type: object
+      required: true
+    - name: schema
+      type: path
+      default: bros-pathways/data/marketing-context-outcome.v1.yaml
+
+  steps:
+    - id: validate_context
+      agent_id: analysis
+      skill: lookup_context_hash
+    - id: record_outcome
+      agent_id: attestation
+      skill: bind_outcome_event
+
+  output:
+    artifact: context_outcome_chain
+    fields: [context_hash, outcome_type, timestamp]
+
+  gate_profile:
+    default_autonomy: A1
+
+  hypotheses:
+    - H-BROS-4

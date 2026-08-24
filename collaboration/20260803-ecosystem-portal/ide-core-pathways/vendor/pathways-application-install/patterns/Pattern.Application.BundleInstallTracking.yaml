@@ -1,0 +1,78 @@
+# Pattern.Application.BundleInstallTracking
+#
+# The routing rule that makes vendoring accountable.
+
+pattern:
+  id: Pattern.Application.BundleInstallTracking
+  artifact_type: pattern
+  version: 1.0.0
+  term: Term.ApplicationBundleInstall@v1
+
+  problem: >
+    Adoption instructions for Application Bundles say to vendor the package into
+    a host project. Copying files moves content but records nothing, so
+    afterwards the host cannot answer three questions that matter: which of its
+    rows came from the bundle, whether the vendored files still match what was
+    published, and how to remove the bundle without damaging local work.
+    Attribution suffers most, because a bundle that declares
+    attribution_required has nowhere to record whom to credit.
+
+  rule: >
+    Never register bundle artifacts directly. Route every adoption through
+    Pathways.Application.InstallBundle@v1 so that each artifact gets an install
+    item binding its upstream identifier, path, and content hash to the local
+    identifier assigned to it, and so that declared license terms are written
+    onto the registered artifact rather than left in the manifest.
+
+  invokes:
+    - Pathways.Application.InstallBundle@v1
+    - Pathways.Application.VerifyBundleInstall@v1
+    - Pathways.Application.UpgradeBundleInstall@v1
+    - Pathways.Application.UninstallBundle@v1
+    - Pathways.Application.ListInstalls@v1
+
+  invariants:
+    - id: hash-per-artifact
+      norm: >
+        Track a hash per artifact, not only per bundle. A bundle-level hash
+        reports that something changed without saying what, which cannot be
+        acted upon.
+    - id: identity-keyed-idempotence
+      norm: >
+        Key installs on (bundle_id, version). Without this a restart can
+        register the same bundle twice and leave two rows claiming the same
+        upstream artifact.
+    - id: partial-install-is-reportable
+      norm: >
+        A refused artifact does not fail the install. Record the refusal and its
+        reason, and keep the artifacts that did register. Discarding a working
+        bundle because one pathway was inadmissible loses more than it protects.
+    - id: durable-outside-the-index
+      norm: >
+        Mirror installs to a git-tracked ledger. A database is a cache of this
+        information; an attribution claim must survive its loss.
+    - id: revocation-does-not-reach-forks
+      norm: >
+        When a bundle declares irrevocable_for_existing_forks, uninstalling
+        retains templates that have been forked. Withdrawing support going
+        forward is legitimate; retracting something already built upon is not.
+
+  anti_patterns:
+    - id: seed-file-registration
+      description: >
+        Hand-writing host-native seed definitions for artifacts that arrived in a
+        bundle. The copy immediately diverges from the source, and the row cannot
+        name the artifact it represents.
+    - id: dialect-gatekeeping
+      description: >
+        Refusing a bundle because its manifest uses a different shape.
+        Normalization belongs in the installer; publishers converging on one
+        dialect is a later and separate matter.
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator

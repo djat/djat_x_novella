@@ -1,0 +1,17 @@
+pattern_id: Pattern.Synergy.VoltronMerge
+artifact_type: pattern
+term: Term.Analogy.VoltronComposition@v1
+description: Merge N individual-family FOG instances into federated synergy analysis.
+inputs:
+  - name: instance_exports
+    description: Anonymized aggregate exports (compatibility scores, asset-class bands only)
+  - name: min_instances
+    default: 2
+outputs:
+  - synergy_report
+  - voltron_circle_descriptor
+invokes_pathways:
+  - Bros.Synergy.VoltronCompose@v1
+hypotheses:
+  - H-BROS-VOLTRON-1
+  - H-BROS-VOLTRON-2

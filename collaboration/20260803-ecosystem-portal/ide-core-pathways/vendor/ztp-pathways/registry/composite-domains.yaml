@@ -1,0 +1,37 @@
+# Registry seed - composite_domain nodes for ZTP-as-Pathways
+version: 1
+bundle_id: ztp-pathways
+
+nodes:
+  - slug: ztp-substrate
+    kind: composite_domain
+    display_name: "ZTP Substrate"
+    description: >
+      The Zero-Token Primitive boundary discipline as a Pathways concern.
+      Every step declares its boundary class; deterministic and synthesis
+      work are kept structurally separate. Catalog unit #14.
+    attribution:
+      originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+      innovation_catalog_unit: 14
+
+  - slug: substrate-fix-discipline
+    kind: composite_domain
+    display_name: "Substrate-Fix Discipline"
+    description: >
+      Recurrence-count discipline for architectural refactor. Catalog unit
+      #35. Companion of ztp-substrate; the audit produces inputs to the
+      recurrence pattern.
+    attribution:
+      originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+      innovation_catalog_unit: 35
+
+  - slug: layered-compression
+    kind: composite_domain
+    display_name: "Layered Compression"
+    description: >
+      Multi-layer knowledge architecture invariants from Jake's seed letter.
+      Eight invariants enforced at the application layer when a Pathways
+      build composes layered syntheses. Catalog unit #44.
+    attribution:
+      originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+      innovation_catalog_unit: 44

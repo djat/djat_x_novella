@@ -1,0 +1,47 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import MarkdownBody from "../../components/MarkdownBody.astro";
+import CorpusChrome from "../../components/CorpusChrome.astro";
+import { loadCorpusAsset } from "../../lib/corpus";
+import { getStaticPaths } from "./corpus-static-paths";
+
+export { getStaticPaths };
+
+const raw = Astro.params.path;
+const relParam = Array.isArray(raw) ? raw.join("/") : raw ?? "";
+const asset = loadCorpusAsset(relParam);
+
+if (!asset) {
+  return new Response(null, {
+    status: 404,
+    statusText: "Not Found",
+  });
+}
+---
+
+<Layout title={asset.title}>
+  <CorpusChrome relPath={asset.relPath} language={asset.language} />
+  {
+    asset.kind === "markdown" ? (
+      <MarkdownBody html={asset.html} />
+    ) : asset.kind === "binary" ? (
+      <div class="code-reader">
+        <p>{asset.note}</p>
+        <p>
+          <a
+            class="external-link"
+            href={`/corpus-static/${asset.relPath.split("/").map(encodeURIComponent).join("/")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open {asset.title}
+          </a>
+        </p>
+      </div>
+    ) : (
+      <div class="code-reader">
+        <pre class="code-reader__pre"><code class={`language-${asset.language}`}>{asset.text}</code></pre>
+      </div>
+    )
+  }
+</Layout>

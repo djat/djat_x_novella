@@ -1,0 +1,24 @@
+# Registry seed - context_lens nodes for ZTP-as-Pathways
+version: 1
+bundle_id: ztp-pathways
+
+nodes:
+  - slug: audit-and-provenance-view
+    kind: context_lens
+    display_name: "Audit and provenance"
+    description: >
+      Picker filter for views that show ZTP audit results, blur inventories,
+      and provenance chains. Pre-existing in the DI app's context_lens
+      registry; this bundle seeds explicit affiliation to ZTP pathways.
+
+  - slug: ztp-conformance-view
+    kind: context_lens
+    display_name: "ZTP conformance"
+    description: >
+      A specialized view of the audit-and-provenance lens scoped to ZTP
+      conformance test results across builds.
+
+attribution_block:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23

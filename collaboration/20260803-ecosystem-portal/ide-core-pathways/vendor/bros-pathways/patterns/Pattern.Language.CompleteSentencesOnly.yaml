@@ -1,0 +1,9 @@
+pattern_id: Pattern.Language.CompleteSentencesOnly
+artifact_type: pattern
+grounded_feedback: fb:collaborator-2-20260722/complete-sentences-only
+description: Body prose must use grammatical complete sentences.
+routing_rules:
+  - reject_fragment_chains_in: body_prose
+  - allow_short_labels: true
+invokes_pathways:
+  - Bros.Language.AntiSlop.Lint@v1

@@ -1,0 +1,133 @@
+# Pathways.TrustKey.VerifyRepairLadderLink@v1
+#
+# A port of Pathways.TrustKey.Verify@v1 and VerifyDimensionalLink@v1, merged into
+# one pathway because in a repair ladder the two questions are never asked apart:
+# a reader holding a link for one finding wants to know both that the link
+# derives from a real root and that the commit it names says what the link claims.
+#
+# Every check reads git objects or hashes bytes on disk. Nothing resolves against
+# the instance that issued the key. That is the property worth having: a relying
+# party with a clone can refute the claim, which is what makes believing it
+# reasonable.
+#
+# A3 rather than A2. Verification is non-mutating, and gating a read behind
+# review would mean nobody checks anything. The one exception is a burnable
+# one-time link, which is why burn_if_one_time is declared rather than assumed.
+
+domain: Pathways
+subdomain: TrustKey
+action: VerifyRepairLadderLink
+version: 1
+instance: djat-x-pathways-antislop-20260729
+display_name: "Verify a Trust Key link over a repair ladder, offline"
+description: >
+  Given a Trust Key, one dimensional link, and a clone, confirm that the key
+  binds the context it claims, that the link derives from that key and no other,
+  that the commit named by the link carries the finding in its trailers, that the
+  PathwayRun in refs/notes/pathways canonicalizes to the hash the link quotes,
+  and that the committed bytes hash to the after-state the link asserts.
+
+technique:
+  concept: Trust Key
+  ported_from:
+    - Pathways.TrustKey.Verify@v1
+    - Pathways.TrustKey.VerifyDimensionalLink@v1
+  extension: resolution against git notes and commit trailers rather than a platform
+  authors:
+    - order: 1
+      did: did:placeholder:dj-thomson-pathways
+      name: DJ Thomson
+      role: technique-originator
+    - order: 2
+      did: did:placeholder:cameron-sajedi
+      name: Cameron Sajedi
+      role: design-space-co-author
+      note: "Participating in creating/authoring the design space."
+  unique_aspects:
+    - offline_verifiable_without_issuer_platform
+    - no_merged_super_hash
+    - hash_linked_cross_reference_only
+    - right_to_follow
+    - per_finding_commit_dimension
+    - git_note_bound_run_resolution
+
+input_contract:
+  trust_key: { type: object }
+  dimensional_link: { type: object, default: null }
+  manifest_row: { type: object, default: null }
+  repo: { type: path }
+  trust_card:
+    type: object
+    default: {}
+    note: "Witness set of DIDs. Empty when the key stands on the bundle seal."
+  burn_if_one_time: { type: boolean, default: false }
+
+output_contract:
+  type: trust_key_verification
+  format: json
+
+steps:
+  - agent_id: provenance
+    order: 1
+    skill: load_trust_key
+    boundary_class: deterministic
+    config:
+      trust_key: "{{trust_key}}"
+      dimensional_link: "{{dimensional_link}}"
+      repo: "{{repo}}"
+
+  - agent_id: provenance
+    order: 2
+    skill: verify_trust_key_offline
+    boundary_class: deterministic
+    config:
+      trust_key: "{{steps.1.artifact.trust_key}}"
+      link: "{{steps.1.artifact.dimensional_link}}"
+      manifest_row: "{{manifest_row}}"
+      repo: "{{repo}}"
+      checks:
+        - key_material_binds_context
+        - orchestration_plane_present
+        - no_merged_super_hash
+        - link_derives_from_root
+        - one_time_not_burned
+        - commit_names_finding
+        - run_note_matches
+        - after_hash_matches_committed_bytes
+
+  - agent_id: provenance
+    order: 3
+    skill: resolve_deeplink_context
+    boundary_class: deterministic
+    config:
+      link: "{{steps.1.artifact.dimensional_link}}"
+      repo: "{{repo}}"
+      # Reading a key must not silently spend it, so burning is opt-in.
+      burn_if_one_time: "{{burn_if_one_time}}"
+      emit:
+        - commit_diff
+        - pathway_run
+        - source_locator
+
+governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+gate_profile:
+  default_autonomy: A3
+  non_delegable_approval: []
+
+license_terms:
+  type: revenue-share
+  fork: true
+  attribution_required: true
+  revocation_scope_max: self_only
+  irrevocable_for_existing_forks: true
+  royalty_split:
+    - { did: did:placeholder:dj-thomson-pathways, pct: 95, role: technique-originator }
+    - { did: did:placeholder:cameron-sajedi, pct: 5, role: design-space-co-author }
+
+tags:
+  - trust-key
+  - offline-verify
+  - provenance-root
+  - right-to-follow
+  - anti-slop

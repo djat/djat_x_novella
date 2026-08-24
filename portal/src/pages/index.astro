@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { NAV } from "../lib/bundle";
+---
+
+<Layout title="Home" description="Open Media Developer Ecosystem Portal, Novella, open-standard Pathways, Mediabunny, ArtCraft">
+  <section class="hero">
+    <p class="hero-badge">Open Media Developer Ecosystem</p>
+    <h1>Build on the same stack Novella ships</h1>
+    <p>
+      Strategy (including open-standard Pathways-backed training consent), legal layering, developer{" "}
+      contracts, and sovereign Mediabunny and ArtCraft partnerships, built from the signed{" "}
+      Open Media ecosystem portal bundle, extending the Novella third-way collaboration snapshot.
+    </p>
+  </section>
+
+  <div class="card-grid">
+    {NAV.filter((n) => n.href !== "/").map((item) => (
+      <a class="card" href={item.href}>
+        <strong>{item.label}</strong>
+        <span>Read the bundle-backed doc →</span>
+      </a>
+    ))}
+  </div>
+
+  <section class="markdown" style="margin-top: 2rem">
+    <h2>Novella collaboration bundle (parent snapshot)</h2>
+    <p>
+      Third-way report and H-NOV-SEAL design live in{" "}
+      <code>collaboration/20260603-120000/</code> (channel{" "}
+      <code>djat-novella-20260603</code>).
+    </p>
+  </section>
+</Layout>

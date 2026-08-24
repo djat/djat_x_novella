@@ -1,0 +1,34 @@
+package:
+  name: bros-pathways
+  version: 1.0.0
+  channel: djat-bros-20260722
+  description: >
+    Collaborator 2 Anti-Slop Communication/NLP primitive — style guide, lint pathways,
+    seed prompts, analogy taxonomy, Voltron synergy, and marketing language tracking.
+  conformance: Pathways v1.2.0
+
+attribution:
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - { did: did:placeholder:dj-thomson-2026-07-22, pct: 50, role: pathways-formalization }
+      - { did: did:placeholder:collaborator-2-2026-07-22, pct: 50, role: source-concept, public_label: Collaborator 2 }
+    revocation_scope_max: self_only
+  roster: attribution/collaborators-v1/COLLABORATOR_ROSTER.yaml
+  claim: attribution/collaborators-v1/CLAIM_INSTRUCTIONS.md
+
+collaboration:
+  kind: open-invitation
+  originator: did:placeholder:dj-thomson-2026-07-22
+  collaborators_public:
+    - { public_label: Collaborator 1, placeholder: person-collaborator-1, role: invited-collaborator }
+    - { public_label: Collaborator 2, placeholder: person-collaborator-2, role: co-originator }
+
+domain_application:
+  name: bros-anti-slop
+  subject: Communication/NLP style guide as composable Pathways IP
+  feedback_slug: fb:collaborator-2-20260722
+  pathway_count: 12
+  pattern_count: 6
+  term_count: 4

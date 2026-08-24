@@ -1,0 +1,7 @@
+package: collaboration-pathways-media-extension
+version: "1.0.0"
+technique_canon: canon/MEDIA_BUNDLE_TECHNIQUE.md
+patterns:
+  - patterns/Pattern.MediaBundle.OTIOCompleteness.yaml
+ecosystem_pathways_ref: ../ecosystem-pathways/pathways-index.yaml
+mediabunny_pathways_ref: ../mediabunny-pathways/pathways-index.yaml

@@ -1,0 +1,99 @@
+# Pathways.Application.VerifyBundleInstall@v1
+#
+# Answers one question: is what is installed still what was given?
+
+pathway_template:
+  identity:
+    template_id: Pathways.Application.VerifyBundleInstall@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Application, action: VerifyBundleInstall }
+    version: 1.0.0
+    display_name: "Verify an Application Bundle install"
+
+  description: |
+    Re-derives the content hash of every tracked artifact and compares it to the
+    hash recorded at install time, then recomputes the bundle manifest hash to
+    catch changes in composition rather than content.
+
+    Three outcomes are distinguished because they call for different responses.
+    A local_drift means a vendored file was edited after installation, so the
+    host is running something the publisher did not ship. An upstream_drift
+    means artifacts were added or removed, so the bundle is a different shape
+    than the one recorded. A missing means the vendored tree is gone, so nothing
+    can be verified at all.
+
+    Runs entirely offline. Verification that required contacting the publisher
+    would be useless precisely when it matters.
+
+  term: Term.ApplicationBundleInstall@v1
+
+  inputs:
+    - name: install_id
+      type: string
+      required: true
+
+  steps:
+    - id: load_install
+      order: 1
+      agent_id: pathways_bundle
+      skill: load_install_record
+      boundary_class: deterministic
+      expected_output: Install row plus every recorded item
+
+    - id: rehash_items
+      order: 2
+      agent_id: pathways_bundle
+      skill: rehash_install_items
+      boundary_class: deterministic
+      expected_output: Per-artifact changed and missing lists
+      config:
+        algorithm: sha256
+
+    - id: recompute_manifest
+      order: 3
+      agent_id: pathways_bundle
+      skill: recompute_bundle_manifest_hash
+      boundary_class: deterministic
+      expected_output: Observed manifest hash and any added artifacts
+
+    - id: classify
+      order: 4
+      agent_id: pathways_bundle
+      skill: classify_drift
+      boundary_class: deterministic
+      expected_output: clean | local_drift | upstream_drift | missing
+      config:
+        # Recorded on the install so drift is visible without re-running.
+        update_install_state: true
+
+  output:
+    artifact: bundle_install_verification
+    format: json
+    fields:
+      - install_id
+      - status
+      - manifest_sha256_recorded
+      - manifest_sha256_observed
+      - changed
+      - missing
+      - added
+      - checked
+
+  governance_descriptor: "bundle:pathways-application-install revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  tags:
+    - application-bundle
+    - verify
+    - drift-detection
+    - offline-verify

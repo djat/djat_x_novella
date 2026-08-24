@@ -1,0 +1,17 @@
+# Parent convergence snapshot: do not re-seal instance 8
+parent_bundle:
+  path: ../20260603-120000/
+  channel: djat-novella-20260603
+  bundle_root_hash: f451d8bcf9b60b24679249025e26175b5cb0089a80c6088b77021936523941fc
+  instance: 8
+  purpose: Novella × Pathways third-way report and H-NOV-SEAL design
+
+this_bundle:
+  channel: djat-novella-ecosystem-20260803
+  instance: 9
+  extends: open-media-developer-ecosystem-portal
+  bundle_kind: media
+  bundle_root_hash_ref: attestations/BUNDLE_SIGNATURE.json
+  peering_channel: djat-novella-openvideo-20260803
+  cross_bundle_anchor: interop/cross-bundle-anchor.yaml
+  ptp_normative_repo: djat_x_ptp

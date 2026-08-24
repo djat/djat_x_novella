@@ -1,0 +1,121 @@
+# ZTP.Boundary.Enforce - Pre-registration audit; refuses templates that
+# violate the boundary rule.
+#
+# This is the lint Jake ships at the package layer (banned anthropic imports)
+# lifted to the Pathway layer. A template entering the registry is run through
+# this audit; if it fires, registration is rejected with a structured reason.
+#
+# Operating posture: this template is invoked from the seeder/registrar, not
+# by end users. End-user UX is the picker showing "blocked: ZTP boundary
+# violation in step N" with a link to the rationale.
+#
+# Attribution: catalog unit #14 + substrate-fix #3 (the api-key-as-substrate-bug).
+# Derivation: structural-function lift from
+#   ../../../transmission-bundle/sidecars/primitive-inventory-and-ztp-status.md §2
+
+local_filesystem:
+  bundle_relative: pathways/ZTP.Boundary.Enforce.v1.yaml
+  repo_relative: legal-services-crew/applications/ztp-pathways/pathways/ZTP.Boundary.Enforce.v1.yaml
+  pathways_index: pathways-index.yaml
+
+domain: ZTP
+subdomain: Boundary
+action: Enforce
+version: 1
+display_name: "Enforce ZTP boundary at template registration"
+description: >
+  Walks every step of a candidate template. For each step, fetches the agent
+  manifest, reads the declared boundary_class, and refuses registration if
+  any of the following holds:
+    R1. A step missing boundary_class declaration.
+    R2. A step declared deterministic invokes an LLM-bearing agent
+        (prompt|analysis|reporting|comparison|fusion|sub-pathway-of-LLM).
+    R3. A step declared synthesis is not preceded (within the template's
+        DAG) by a ZTP.Synthesis.StagePrompt step or equivalent staged-prompt
+        contract.
+    R4. The template-level governance_descriptor is missing.
+  Returns either { admitted: true } or { admitted: false, violations: [...] }.
+
+input_contract:
+  candidate_template:
+    type: object
+    description: The Pathway template payload, pre-registration.
+
+output_contract:
+  type: enforcement_decision
+  format: json
+
+steps:
+  - agent_id: extraction
+    order: 1
+    skill: walk_template_steps
+    config:
+      template: "{{candidate_template}}"
+    expected_output: |
+      Array of { step_order, agent_id, boundary_class, predecessors }.
+
+  - agent_id: extraction
+    order: 2
+    skill: agent_manifest_lookup_bulk
+    config:
+      agent_ids: "{{steps.1.output.distinct_agent_ids}}"
+    expected_output: |
+      Map of agent_id -> { is_llm_bearing: bool, enforces_ztp: bool }.
+
+  - agent_id: verification
+    order: 3
+    skill: ztp_rules_engine
+    config:
+      walked_steps: "{{steps.1.output}}"
+      agent_facts: "{{steps.2.output}}"
+      template_meta: "{{candidate_template.metadata}}"
+      rules:
+        R1_missing_declaration: refuse
+        R2_llm_in_deterministic: refuse
+        R3_synthesis_without_staged_prompt: refuse
+        R4_missing_governance_descriptor: refuse
+    expected_output: |
+      { admitted: bool, violations: [{rule, step_order, message}] }
+
+  - agent_id: application
+    order: 4
+    skill: emit_audit_record
+    config:
+      record_type: ztp_pre_registration_audit
+      decision: "{{steps.3.output}}"
+      template_id: "{{candidate_template.id}}"
+      now: "{{now_iso8601}}"
+      auditor_did: "{{user_did}}"
+
+  - agent_id: pathway
+    order: 5
+    skill: subrun_conditional
+    config:
+      condition: "{{steps.3.output.admitted}} == false"
+      template: ZTP.Audit.Boundary
+      args:
+        triggered_by: "pre_registration_refusal"
+        violations: "{{steps.3.output.violations}}"
+    expected_output: |
+      Sub-run id, or null if the conditional did not trigger.
+
+affiliations:
+  - composite_domain:ztp-substrate
+  - abstract_capability:enforce-determinism-judgment-split
+  - abstract_capability:audit-and-provenance
+  - agent_role:agent_role_verification
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  related_catalog_units: [35]
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+
+tags:
+  - ztp
+  - boundary
+  - enforcement
+  - pre-registration
+  - jake-attribution

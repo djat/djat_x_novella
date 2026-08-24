@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import MarkdownBody from "../../components/MarkdownBody.astro";
+import { loadMarkdown } from "../../lib/bundle";
+
+const invitation = loadMarkdown("artcraft-invitation");
+const boundary = loadMarkdown("artcraft-boundary");
+---
+
+<Layout title="ArtCraft partnership">
+  <MarkdownBody html={invitation.html} />
+  <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-subtle)" />
+  <MarkdownBody html={boundary.html} />
+</Layout>

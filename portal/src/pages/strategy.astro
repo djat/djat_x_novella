@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MarkdownBody from "../components/MarkdownBody.astro";
+import { loadMarkdown } from "../lib/bundle";
+
+const doc = loadMarkdown("strategy");
+---
+
+<Layout title="Strategy">
+  <MarkdownBody html={doc.html} />
+</Layout>

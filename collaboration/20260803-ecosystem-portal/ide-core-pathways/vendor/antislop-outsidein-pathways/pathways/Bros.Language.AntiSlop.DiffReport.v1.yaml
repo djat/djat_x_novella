@@ -1,0 +1,104 @@
+# Bros.Language.AntiSlop.DiffReport@v1
+#
+# The claim "we fixed it" is worth nothing without the second crawl. This
+# re-runs detection against the rebuilt site and diffs the two reports, which
+# also catches the failure mode that matters most: a repair that resolved its
+# own finding while introducing another.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.DiffReport@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: DiffReport }
+    version: 1.0.0
+    display_name: "Diff a before and after slop report"
+
+  description: |
+    Compares two SlopReport/1.0 documents by finding identity rather than by
+    count, classifying each as resolved, persisting, or newly introduced, and
+    reports per-rule and per-surface movement with the commit that closed each
+    resolved finding.
+
+  inputs:
+    - name: before_report
+      type: path
+      required: true
+    - name: after_report
+      type: path
+      required: true
+    - name: commit_map
+      type: path
+      required: false
+
+  steps:
+    - id: align_findings
+      order: 1
+      agent_id: antislop_lint
+      skill: align_report_findings
+      boundary_class: deterministic
+      expected_output: Findings matched across reports by rule, surface, and text
+      config:
+        # Matched on identity, not index. Positions shift when text above them
+        # changes, so index matching would report phantom resolutions.
+        match_on: [rule_id, surface_id, before_sha256]
+
+    - id: classify_movement
+      order: 2
+      agent_id: antislop_lint
+      skill: classify_finding_movement
+      boundary_class: deterministic
+      expected_output: resolved, persisting, and introduced sets
+
+    - id: attribute_resolutions
+      order: 3
+      agent_id: provenance
+      skill: attribute_resolution_to_commit
+      boundary_class: deterministic
+      expected_output: Each resolved finding paired with the commit that closed it
+      config:
+        commit_map: "{{commit_map}}"
+
+    - id: emit_delta
+      order: 4
+      agent_id: reporting
+      skill: lint_report_json
+      boundary_class: deterministic
+      expected_output: SLOP_REPORT.delta.{json,md}
+      config:
+        formats: [json, markdown]
+
+  output:
+    artifact: slop_report_delta
+    format: json
+    fields:
+      - resolved
+      - persisting
+      - introduced
+      - by_rule
+      - by_surface
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - anti-slop
+    - delta
+    - evidence

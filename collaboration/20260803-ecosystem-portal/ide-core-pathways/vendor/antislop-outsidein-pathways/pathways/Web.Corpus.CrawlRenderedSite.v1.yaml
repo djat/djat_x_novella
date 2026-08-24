@@ -1,0 +1,127 @@
+# Web.Corpus.CrawlRenderedSite@v1
+#
+# Reads a site the way a reader does. A hash-routed single-page application
+# returns an empty shell to an HTTP fetch, so linting the served HTML would
+# lint a template rather than the prose a reader sees. This drives a real
+# browser instead, which also makes geometry available: bounding boxes are the
+# only honest basis for judging whether a page uses the space it occupies.
+
+pathway_template:
+  identity:
+    template_id: Web.Corpus.CrawlRenderedSite@v1
+    artifact_type: pathway-template
+    triple: { domain: Web, subdomain: Corpus, action: CrawlRenderedSite }
+    version: 1.0.0
+    display_name: "Crawl a rendered site into a corpus"
+
+  description: |
+    Enumerates every route of a rendered site, including hash routes and
+    drawer states that only exist after a click, and captures per-block text,
+    a content hash, a DOM path, and a bounding box at each requested viewport
+    width. Outputs a corpus document plus one screenshot per surface.
+
+    Two viewport widths rather than one: a layout that strands space at 1920
+    may be well-proportioned at 1440, and a finding that only reproduces at
+    one width should say so.
+
+  inputs:
+    - name: base_url
+      type: string
+      required: true
+    - name: routes
+      type: array
+      required: false
+      description: Explicit route list; discovered from the page when absent
+    - name: viewports
+      type: array
+      default: [1440, 1920]
+    - name: block_selector
+      type: string
+      default: "h1, h2, h3, h4, p, li, blockquote, figcaption, dt, dd, th, td"
+    - name: screenshots
+      type: boolean
+      default: true
+
+  steps:
+    - id: discover_routes
+      order: 1
+      agent_id: web_corpus
+      skill: discover_site_routes
+      boundary_class: deterministic
+      expected_output: Route list with kind (tab, project_drawer, reader)
+      config:
+        base_url: "{{base_url}}"
+        # Project ids are read from the page's own data mirror rather than
+        # guessed, so a route list cannot drift from the site it describes.
+        read_data_mirror: true
+
+    - id: render_and_harvest
+      order: 2
+      agent_id: web_corpus
+      skill: render_and_harvest_blocks
+      boundary_class: deterministic
+      expected_output: Per-surface blocks with text, hash, dom_path, geometry
+      config:
+        routes: "{{steps.1.artifact.routes}}"
+        viewports: "{{viewports}}"
+        block_selector: "{{block_selector}}"
+        # Scoped to the active view and any open drawer. Harvesting the whole
+        # document would attribute a hidden tab's prose to this route.
+        scope: active_view_and_open_drawer
+
+    - id: measure_layout
+      order: 3
+      agent_id: web_corpus
+      skill: measure_surface_layout
+      boundary_class: deterministic
+      expected_output: Per-surface content edges and shell bounds per viewport
+
+    - id: capture_screenshots
+      order: 4
+      agent_id: web_corpus
+      skill: capture_surface_screenshot
+      boundary_class: deterministic
+      expected_output: One full-page PNG per surface per viewport
+      config:
+        enabled: "{{screenshots}}"
+
+    - id: emit_corpus
+      order: 5
+      agent_id: web_corpus
+      skill: emit_site_corpus
+      boundary_class: deterministic
+      expected_output: site-corpus/1.0 document with a corpus-level hash
+
+  output:
+    artifact: site_corpus
+    format: json
+    fields:
+      - schema
+      - base_url
+      - crawled_at
+      - pages
+      - summary
+      - corpus_sha256
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 100
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - crawl
+    - corpus
+    - geometry
+    - outside-in

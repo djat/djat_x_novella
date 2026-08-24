@@ -1,0 +1,125 @@
+# Bros.Language.AntiSlop.LintCrawledSite@v1
+#
+# Composition, not replacement. Bros.Language.AntiSlop.Lint@v1 judges one
+# string; this runs it over every block of a crawled corpus and aggregates.
+# The upstream pathway is invoked as-is so an upstream rule change reaches this
+# pathway without an edit here.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.LintCrawledSite@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: LintCrawledSite }
+    version: 1.0.0
+    display_name: "Lint a crawled site for slop"
+
+  description: |
+    Runs the deterministic anti-slop lint across every text block of a site
+    corpus, then aggregates by rule, by surface, and by severity. Adds a
+    per-surface prose lint of the block sequence so openers can be judged in
+    position: a meta-document opener is only an opener if it comes first, which
+    a per-block lint cannot know.
+
+  extends:
+    template_id: Bros.Language.AntiSlop.Lint@v1
+    relationship: composes
+
+  inputs:
+    - name: corpus
+      type: path
+      required: true
+      description: site-corpus/1.0 document from Web.Corpus.CrawlRenderedSite@v1
+    - name: style_rules
+      type: path
+      default: bros-pathways/data/style-guide-rules.v1.yaml
+    - name: min_severity
+      type: string
+      default: low
+
+  steps:
+    - id: load_rules
+      order: 1
+      agent_id: antislop_lint
+      skill: load_style_guide_rules
+      boundary_class: deterministic
+      expected_output: Parsed rule set with a rules hash
+      config:
+        style_rules: "{{style_rules}}"
+        # Upstream ships one malformed mapping. Normalized in memory with a
+        # recorded warning rather than patched, so the defect stays reportable.
+        normalize_malformed: true
+
+    - id: lint_blocks
+      order: 2
+      agent_id: antislop_lint
+      skill: regex_blocklist_lint
+      boundary_class: deterministic
+      expected_output: Findings per block with character offsets
+      config:
+        corpus: "{{corpus}}"
+
+    - id: check_surface_openers
+      order: 3
+      agent_id: antislop_lint
+      skill: meta_document_opener_check
+      boundary_class: deterministic
+      expected_output: Findings on the first prose block of each surface
+      config:
+        scope: first_block_per_surface
+
+    - id: check_density
+      order: 4
+      agent_id: antislop_lint
+      skill: density_and_sentence_check
+      boundary_class: deterministic
+      expected_output: Fragment-chain and sentence-length findings
+
+    - id: aggregate
+      order: 5
+      agent_id: antislop_lint
+      skill: aggregate_site_findings
+      boundary_class: deterministic
+      expected_output: Findings grouped by rule, surface, and severity
+      config:
+        min_severity: "{{min_severity}}"
+        dedupe_overlapping_spans: true
+
+  output:
+    artifact: site_lint_findings
+    format: json
+    fields:
+      - findings
+      - by_rule
+      - by_surface
+      - rules_sha256
+      - warnings
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  hypotheses:
+    - H-BROS-1
+
+  tags:
+    - anti-slop
+    - lint
+    - outside-in
+    - composition

@@ -1,0 +1,44 @@
+# Bros.VoiceUniqueness.BindSignature@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.VoiceUniqueness.BindSignature@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: VoiceUniqueness, action: BindSignature }
+    version: 1.0.0
+  term: Term.VoiceUniquenessEncoding@v1
+
+  description: |
+    Bind an encoding record to a downstream artifact (copy block, audio segment, receipt)
+    so the same context_hash can be verified later. Supports mixed-modality alignment checks.
+
+  inputs:
+    - name: encoding_id
+      type: string
+      required: true
+    - name: target_artifact
+      type: path
+      required: true
+    - name: require_alignment
+      type: boolean
+      default: false
+      description: When true and modality is mixed, fail if written/oral features diverge
+
+  steps:
+    - id: lookup_encoding
+      agent_id: analysis
+      skill: lookup_voice_uniqueness_record
+    - id: bind_artifact
+      agent_id: attestation
+      skill: bind_encoding_to_artifact_hash
+    - id: optional_lint
+      agent_id: analysis
+      skill: Bros.Language.AntiSlop.Lint@v1
+      when: target is written surface
+
+  output:
+    artifact: signature_binding
+    fields: [encoding_id, artifact_hash, context_id]
+
+  gate_profile:
+    default_autonomy: A1

@@ -1,0 +1,242 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_record_delta_08",
+  "pathway_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:09Z",
+  "inputs": {
+    "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+    "category": "portal_corpus_reader",
+    "delta_count": 6
+  },
+  "steps": [
+    {
+      "id": "hash_texts",
+      "boundary_class": "deterministic",
+      "result": {
+        "files": 6
+      }
+    },
+    {
+      "id": "validate_invariants",
+      "boundary_class": "deterministic",
+      "result": {
+        "schema": "bros_text_delta_attribution/1.0"
+      }
+    },
+    {
+      "id": "append_record",
+      "boundary_class": "deterministic",
+      "result": {
+        "delta_ids": [
+          "delta-0009",
+          "delta-0084",
+          "delta-0092",
+          "delta-0093",
+          "delta-0099",
+          "delta-0100"
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "text_delta_records": [
+      {
+        "delta_id": "delta-0009",
+        "occurred_at": "2026-08-03T17:02:06Z",
+        "path": "collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/evidence/crawl/corpus.json",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "54e9d144136427ed384f8e149eaf7bdeab9ed7b01630c8ead6d87ba82cbcd126",
+        "before_bytes": 0,
+        "after_bytes": 533362,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0084",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "portal/scripts/sync-corpus-static.mjs",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "0f2dd968ed0518ad783bba6fea36b4f30b069e43f5803e07c14ac890c7645f92",
+        "before_bytes": 0,
+        "after_bytes": 993,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0092",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "portal/src/lib/corpus-resolve.ts",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "f82ed5a818cd17a818571333ffbd3ad185c0f03d157436c001891bd4bd08fb83",
+        "before_bytes": 0,
+        "after_bytes": 3509,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0093",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "portal/src/lib/corpus.ts",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "65bc8a0ac0de637342e207d578261cb26794334a00dcdeb9257932cb6ae54979",
+        "before_bytes": 0,
+        "after_bytes": 4708,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0099",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "portal/src/pages/corpus/[...path].astro",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "8554c503a07f155ed6c904fc3f6d779501a58e3005a6786d09d6166c368881e6",
+        "before_bytes": 0,
+        "after_bytes": 1321,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0100",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "portal/src/pages/corpus/corpus-static-paths.ts",
+        "category": "portal_corpus_reader",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "5e2eeab724ad19be7078d08298219aa50ef4ea95eb88bc59ff7a39456edfd6a9",
+        "before_bytes": 0,
+        "after_bytes": 986,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader",
+          "rule:complete-sentences"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader",
+          "fb:collaborator-2-20260722/complete-sentences"
+        ],
+        "pathway_template_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      }
+    ],
+    "primary_pathway_refs": [
+      "Bros.Language.AntiSlop.RecordTextDelta@v1"
+    ]
+  }
+}

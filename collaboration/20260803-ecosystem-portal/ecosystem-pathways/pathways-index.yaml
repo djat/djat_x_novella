@@ -1,0 +1,9 @@
+package: ecosystem-pathways
+version: "1.0.0"
+channel: djat-novella-ecosystem-20260803
+pathways:
+  - Ecosystem.Media.Bundle.ExtendCollaboration@v1
+  - Ecosystem.Media.Timeline.AnchorAllPathways@v1
+  - Ecosystem.Media.Substrate.Declare@v1
+  - Ecosystem.Peering.CrossBundleLink@v1
+  - Ecosystem.IDE.TrackVendorSnapshot@v1

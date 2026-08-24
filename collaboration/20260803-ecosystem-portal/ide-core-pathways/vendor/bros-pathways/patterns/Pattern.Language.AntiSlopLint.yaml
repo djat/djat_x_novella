@@ -1,0 +1,14 @@
+pattern_id: Pattern.Language.AntiSlopLint
+artifact_type: pattern
+grounded_feedback: fb:collaborator-2-20260722/anti-slop-optimization
+description: Deterministic lint for anti-slop rules and turn-off blocklist.
+inputs:
+  - name: text
+  - name: style_rules
+    default: bros-pathways/data/style-guide-rules.v1.yaml
+outputs:
+  - lint_report
+  - pass_fail
+invokes_pathways:
+  - Bros.Language.AntiSlop.Lint@v1
+data_ref: bros-pathways/data/style-guide-rules.v1.yaml

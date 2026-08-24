@@ -1,0 +1,52 @@
+# Registry seed - abstract_capability nodes for ZTP-as-Pathways
+version: 1
+bundle_id: ztp-pathways
+
+nodes:
+  - slug: enforce-determinism-judgment-split
+    kind: abstract_capability
+    display_name: "Enforce determinism / judgment split"
+    description: >
+      The core ZTP capability. Refuse template registrations that blur the
+      boundary; emit blur events when violations are detected at run time.
+
+  - slug: stage-prompt-deterministic
+    kind: abstract_capability
+    display_name: "Stage prompt deterministically"
+    description: >
+      Assemble a synthesis prompt by deterministic substitution (no LLM call)
+      and write it to a content-addressable location. Companion of consume-
+      staged-prompt.
+
+  - slug: consume-staged-prompt
+    kind: abstract_capability
+    display_name: "Consume staged prompt"
+    description: >
+      Load and hash-verify a staged prompt artifact, then invoke the prompt
+      agent. The only boundary-crossing step pattern in the bundle.
+
+  - slug: audit-and-provenance
+    kind: abstract_capability
+    display_name: "Audit and provenance"
+    description: >
+      Walk a build's templates and emit a blur_inventory; chain an AquaTree
+      revision; classify violations by recurrence count.
+
+  - slug: substrate-fix-recurrence
+    kind: abstract_capability
+    display_name: "Substrate-fix by recurrence count"
+    description: >
+      Apply the recurrence-count discipline to an audit inventory; route
+      each violation to patch / inspect / substrate-fix / canonize / predictive.
+
+  - slug: layered-compression-invariants
+    kind: abstract_capability
+    display_name: "Layered compression invariants"
+    description: >
+      Enforce the eight invariants on multi-layer knowledge syntheses;
+      flag invariant violations as audit events.
+
+attribution_block:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_units: [14, 35, 44]
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23

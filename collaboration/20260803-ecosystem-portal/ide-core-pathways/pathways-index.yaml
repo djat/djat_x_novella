@@ -1,0 +1,13 @@
+schema: ide_core_pathways_index/1.0
+channel: djat-novella-ecosystem-20260803
+upstream_commit: a8516fac76dca7a12cf962f2eee5d91cc17b6fab
+description: >
+  Vendored core IDE pathways (application install, outside-in anti-slop pipeline,
+  Bros language/marketing longitudinal, ZTP synthesis boundaries) pinned for
+  Novella ecosystem longitudinal tracking.
+packages:
+  - pathways-application-install
+  - antislop-outsidein-pathways
+  - bros-pathways
+  - ztp-pathways
+pathway_template_count: 35

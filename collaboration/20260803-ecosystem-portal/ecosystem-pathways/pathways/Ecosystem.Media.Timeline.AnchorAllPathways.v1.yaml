@@ -1,0 +1,49 @@
+# Ecosystem.Media.Timeline.AnchorAllPathways@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Media.Timeline.AnchorAllPathways@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Media, action: TimelineAnchorAllPathways }
+    version: 1.0.0
+
+  description: |
+    Build or verify the OTIO project anchor so every Pathways asset in the bundle
+    inventory has a marker (or linked clip) on Pathways.MediaAnchor or
+    Pathways.Attestations, per aqua-otio-map.yaml.
+
+  inputs:
+    - name: otio_file
+      type: string
+      default: timeline/otio/project.otio
+    - name: mapping_file
+      type: string
+      default: timeline/otio/mappings/aqua-otio-map.yaml
+    - name: anchor_schema
+      type: string
+      default: timeline/otio/schemas/Novella.PathwayRunAnchor.v1.1.schema.json
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: collect_inventory
+      agent_id: pathway
+      config:
+        sources:
+          - pathway-runs/index.yaml
+          - mediabunny-pathways/pathways-index.yaml
+          - artcraft-pathways/pathways-index.yaml
+          - ide-core-pathways/pathways-index.yaml
+          - novella-applications/pathways-index.yaml
+          - ecosystem-pathways/pathways-index.yaml
+          - timeline/timeline-manifest.yaml
+
+    - id: verify_closure
+      agent_id: pathway
+      config:
+        tool: tools/media-bundle/verify_media_bundle.py
+
+  output:
+    artifact: otio_anchor_verification_report

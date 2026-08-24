@@ -1,0 +1,60 @@
+# Ecosystem.Peering.CrossBundleLink@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Peering.CrossBundleLink@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Peering, action: CrossBundleLink }
+    version: 1.0.0
+
+  description: |
+    Emit and sign interop/cross-bundle-anchor.yaml binding local and peer genesis
+    bundle_root_hash values and pinning Pathways Trusted Peering (PTP) normative files. Enables
+    H-TPEER-CROSSREF verification across djat_x_novella and djat_x_ptp.
+
+  inputs:
+    - name: channel_id
+      type: string
+      default: djat-novella-openvideo-20260803
+    - name: anchor_path
+      type: string
+      default: interop/cross-bundle-anchor.yaml
+    - name: ptp_repo
+      type: string
+      default: djat_x_ptp
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: pin_genesis_hashes
+      agent_id: pathway
+      config:
+        local_genesis_snapshot: ../20260603-120000/
+        peer_genesis_snapshot: djat_x_ptp/collaboration/20260803-ptp-genesis/
+
+    - id: pin_ptp_normative
+      agent_id: pathway
+      config:
+        files:
+          - peering/PEERING_PROTOCOL.md
+          - applications/pathways-trusted-peering/schema/peering-exchange.schema.json
+          - applications/pathways-trusted-peering/schema/peer-state-vector.schema.json
+          - tools/peering/ptp.py
+
+    - id: sign_anchor_digest
+      agent_id: pathway
+      config:
+        alg: Ed25519
+        over: anchor_digest
+        verify: tools/media-bundle/verify_cross_bundle_anchor.py
+
+  output:
+    artifact: cross_bundle_anchor
+
+  ptp_pathways_by_reference:
+    - Peering.State.Capture@v1
+    - Peering.Divergence.Compare@v1
+    - Peering.Merge.Plan@v1
+    - Peering.Merge.Execute@v1

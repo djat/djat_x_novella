@@ -1,0 +1,40 @@
+pattern:
+  id: Pattern.MediaBundle.OTIOCompleteness
+  version: 1.0.0
+  title: Media Bundle OTIO completeness
+
+  description: |
+    Every Pathways asset claimed in a Media Bundle must appear on the project-class
+    OTIO anchor track. Inventory is built from pathway-runs, pathway templates listed
+    in manifest indices, and Aqua timeline events. Set difference(inventory, otio_links)
+    must be empty before seal.
+
+  invariants:
+    - project_otio_present
+    - timeline_manifest_declares_roles
+    - inventory_closure
+    - marker_metadata_validates_against_anchor_schema
+    - media_bytes_not_in_otio
+
+  inventory_sources:
+    - pathway-runs/index.yaml
+    - pathway-runs/pr_*.json
+    - "*-pathways/pathways-index.yaml"
+    - timeline/timeline-manifest.yaml
+    - timeline/events/*.json
+
+  otio_track_roles:
+    - Pathways.MediaAnchor
+    - Pathways.Attestations
+
+  invokes:
+    - Ecosystem.Media.Timeline.AnchorAllPathways@v1
+    - Ecosystem.Media.Bundle.ExtendCollaboration@v1
+
+  anti_patterns:
+    - name: orphan_pathway_template
+      why: a pathway in the manifest without an OTIO marker breaks cross-instance discovery
+    - name: otio_without_manifest
+      why: markers for assets not listed in manifest are unattested extras
+    - name: essence_in_marker
+      why: OTIO carries references and digests only, never raw media

@@ -1,0 +1,42 @@
+# Bros.Analogy.Register@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Analogy.Register@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Analogy, action: Register }
+    version: 1.0.0
+
+  description: Register analogy as provenanced term/pattern via Pattern.Analogy.ProvenancedBinding.
+
+  inputs:
+    - name: analogy_label
+      type: string
+      required: true
+    - name: category_id
+      type: string
+      required: true
+    - name: mapping
+      type: object
+      required: true
+    - name: taxonomy
+      type: path
+      default: bros-pathways/data/analogy-categories.v1.yaml
+
+  steps:
+    - id: validate_category
+      agent_id: analysis
+      skill: classify_analogy_category
+    - id: mint_term
+      agent_id: meta
+      skill: Pattern.Analogy.ProvenancedBinding
+    - id: record_term
+      agent_id: attestation
+      skill: register_term_yaml
+
+  output:
+    artifact: term_yaml
+    includes: [term_id, provenance_refs]
+
+  gate_profile:
+    default_autonomy: A1

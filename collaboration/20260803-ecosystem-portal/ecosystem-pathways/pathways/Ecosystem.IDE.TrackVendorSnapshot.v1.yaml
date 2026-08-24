@@ -1,0 +1,42 @@
+# Ecosystem.IDE.TrackVendorSnapshot.v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.IDE.TrackVendorSnapshot@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: IDE, action: TrackVendorSnapshot }
+    version: 1.0.0
+
+  description: |
+    Records a longitudinal snapshot of vendored IDE core pathways: upstream commit,
+    per-template SHA-256 pins, and linkage to a PathwayRun. Enables drift detection
+    when legal-services-crew updates and Novella re-pins.
+
+  inputs:
+    - name: vendor_root
+      type: string
+      default: ide-core-pathways
+    - name: manifest
+      type: string
+      default: ide-core-pathways/upstream-manifest.json
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: load_manifest
+      agent_id: pathway
+      config:
+        tool: tools/ide-core/verify_vendor_manifest.py
+    - id: append_longitudinal_registry
+      agent_id: pathway
+      config:
+        registry: ide-core-pathways/longitudinal-registry.json
+    - id: bind_pathway_run
+      agent_id: pathway
+      invokes:
+        - Pathways.Provenance.BindCommitToPathwayRun@v1
+
+  output:
+    artifact: ide_vendor_snapshot_record

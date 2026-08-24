@@ -1,0 +1,83 @@
+# Anti-Slop Outside-In — extension bundle
+#
+# Extends the Bros Anti-Slop package from linting a string to linting a
+# rendered site and repairing the repository that produced it. The Bros
+# package answers "is this sentence slop"; nothing in it answers "which file
+# do I edit" or "does this page leave the reader a way onward". Those are the
+# gaps this bundle fills, and it fills them without modifying the upstream
+# bundle: every pathway here composes Bros primitives rather than replacing
+# them.
+#
+# Attribution is 50/50 on every derived pathway because the detection
+# technique is not ours. Where a pathway is new work (LintLayoutAffordance,
+# RepairInRepo) the split is unchanged but the roles differ, since the rule
+# still descends from a Bros feedback clause.
+
+package:
+  bundle_id: antislop-outsidein-pathways
+  version: 1.1.0
+  title: Anti-Slop Outside-In
+  conformance: Pathways v1.2.0
+  conformance_target: Pathways v1.2.0
+  description: |
+    Crawl a rendered site, lint what a reader actually sees, map every finding
+    back to the file that produced it, repair it one commit per repair site, and
+    bind those commits to their pathway runs and to a Trust Key a recipient can
+    verify from a clone.
+
+  # 1.1.0 rather than 1.0.1: the Trust Key verification pathway is a new
+  # capability a dependent could not have called before, which is a minor bump
+  # under the versioning the conformance target names.
+  changelog:
+    - version: 1.1.0
+      changes:
+        - Added Pathways.TrustKey.VerifyRepairLadderLink@v1, so a minted key can
+          be checked offline rather than only issued.
+        - RepairInRepo@v1 accepts a recorded patch for structural repairs that a
+          find-and-replace pair cannot express.
+        - dead-right-rail measures a sticky affordance as covering the vertical
+          run of its container, not just its resting height.
+
+  extends:
+    bundle_id: bros-pathways
+    version: 1.0.0
+    relationship: composes
+    upstream_artifacts:
+      - Bros.Language.AntiSlop.Lint@v1
+      - Bros.Language.AntiSlop.ApplySeedPrompt@v1
+      - Bros.Feedback.GroundCollaboratorReview@v1
+
+  primary_artifact: pathways/Bros.Language.AntiSlop.LintCrawledSite.v1.yaml
+
+  attribution:
+    required: true
+    statement: |
+      Anti-slop detection technique and the style-guide clauses it enforces
+      originate with Collaborator 2 (djat_x_bros, collaboration 20260722-160000).
+      Outside-in crawl, source mapping, layout affordance measurement, and
+      commit binding are additions by DJ Thomson. Neither half is usable
+      without the other, so the split is even.
+    authors:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        public_label: Collaborator 2
+        role: source-concept
+      - did: did:placeholder:dj-thomson-2026-07-22
+        public_label: DJ Thomson
+        role: pathways-formalization
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  index: pathways-index.yaml

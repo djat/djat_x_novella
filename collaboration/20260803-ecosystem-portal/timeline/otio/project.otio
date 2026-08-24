@@ -1,0 +1,295 @@
+{
+  "OTIO_SCHEMA": "Timeline.1",
+  "metadata": {
+    "novella.bundle_channel": "djat-novella-ecosystem-20260803",
+    "novella.bundle_kind": "media",
+    "opentimelineio.docs": "https://opentimelineio.readthedocs.io/"
+  },
+  "name": "Novella Media Bundle Anchor",
+  "global_start_time": null,
+  "tracks": {
+    "OTIO_SCHEMA": "Stack.1",
+    "metadata": {},
+    "name": "media_anchor_stack",
+    "source_range": null,
+    "effects": [],
+    "markers": [],
+    "enabled": true,
+    "children": [
+      {
+        "OTIO_SCHEMA": "Track.1",
+        "metadata": {
+          "novella.track_role": "pathways_media_anchor"
+        },
+        "name": "Pathways.MediaAnchor",
+        "source_range": null,
+        "effects": [],
+        "markers": [
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_001_portal_genesis",
+              "novella.event_kind": "bundle_genesis",
+              "novella.pathway_template": "Experience.Partnership.MediabunnyOpenInvitation@v1"
+            },
+            "name": "evt_001_portal_genesis",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 0.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_002_media_bundle_canon",
+              "novella.pathway_template": "Ecosystem.Media.Bundle.ExtendCollaboration@v1",
+              "novella.bundle_rel_path": "collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md"
+            },
+            "name": "evt_002_media_bundle_canon",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 24.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "aqua.bundle_event_id": "evt_003_interop_anchor",
+              "novella.pathway_run_id": "pr_ec9_media_anchor",
+              "novella.pathway_template": "Ecosystem.Peering.CrossBundleLink@v1"
+            },
+            "name": "evt_003_interop_anchor",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 48.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Ecosystem.Media.SegmentUrlContract@v1",
+              "novella.pathway_template": "Ecosystem.Media.SegmentUrlContract@v1",
+              "aqua.bundle_event_id": "evt_001_portal_genesis",
+              "novella.bundle_rel_path": "mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml"
+            },
+            "name": "pt_Ecosystem.Media.SegmentUrlContract@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 72.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+              "novella.pathway_template": "Partnership.Mediabunny.AttestedBoundary@v1",
+              "aqua.bundle_event_id": "evt_001_portal_genesis",
+              "novella.bundle_rel_path": "mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml"
+            },
+            "name": "pt_Partnership.Mediabunny.AttestedBoundary@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 96.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Experience.Partnership.MediabunnyOpenInvitation@v1",
+              "novella.pathway_template": "Experience.Partnership.MediabunnyOpenInvitation@v1",
+              "aqua.bundle_event_id": "evt_001_portal_genesis",
+              "novella.bundle_rel_path": "mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml"
+            },
+            "name": "pt_Experience.Partnership.MediabunnyOpenInvitation@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 120.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Ecosystem.Media.Bundle.ExtendCollaboration@v1",
+              "novella.pathway_template": "Ecosystem.Media.Bundle.ExtendCollaboration@v1",
+              "aqua.bundle_event_id": "evt_002_media_bundle_canon",
+              "novella.bundle_rel_path": "ecosystem-pathways/pathways/Ecosystem.Media.Bundle.ExtendCollaboration.v1.yaml"
+            },
+            "name": "pt_Ecosystem.Media.Bundle.ExtendCollaboration@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 144.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Ecosystem.Media.Timeline.AnchorAllPathways@v1",
+              "novella.pathway_template": "Ecosystem.Media.Timeline.AnchorAllPathways@v1",
+              "aqua.bundle_event_id": "evt_002_media_bundle_canon",
+              "novella.bundle_rel_path": "ecosystem-pathways/pathways/Ecosystem.Media.Timeline.AnchorAllPathways.v1.yaml"
+            },
+            "name": "pt_Ecosystem.Media.Timeline.AnchorAllPathways@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 168.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Ecosystem.Media.Substrate.Declare@v1",
+              "novella.pathway_template": "Ecosystem.Media.Substrate.Declare@v1",
+              "aqua.bundle_event_id": "evt_002_media_bundle_canon",
+              "novella.bundle_rel_path": "ecosystem-pathways/pathways/Ecosystem.Media.Substrate.Declare.v1.yaml"
+            },
+            "name": "pt_Ecosystem.Media.Substrate.Declare@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 192.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_template_id": "Ecosystem.Peering.CrossBundleLink@v1",
+              "novella.pathway_template": "Ecosystem.Peering.CrossBundleLink@v1",
+              "aqua.bundle_event_id": "evt_003_interop_anchor",
+              "novella.bundle_rel_path": "ecosystem-pathways/pathways/Ecosystem.Peering.CrossBundleLink.v1.yaml"
+            },
+            "name": "pt_Ecosystem.Peering.CrossBundleLink@v1",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 216.0
+              }
+            }
+          },
+          {
+            "OTIO_SCHEMA": "Marker.2",
+            "metadata": {
+              "novella.pathway_run_id": "pr_ec9_media_anchor",
+              "novella.pathway_template": "Ecosystem.Media.Timeline.AnchorAllPathways@v1",
+              "aqua.bundle_event_id": "evt_003_interop_anchor",
+              "novella.bundle_rel_path": "pathway-runs/pr_ec9_media_anchor.json"
+            },
+            "name": "pr_ec9_media_anchor",
+            "color": "GREEN",
+            "marked_range": {
+              "OTIO_SCHEMA": "TimeRange.1",
+              "duration": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 1.0
+              },
+              "start_time": {
+                "OTIO_SCHEMA": "RationalTime.1",
+                "rate": 24.0,
+                "value": 240.0
+              }
+            }
+          }
+        ],
+        "enabled": true,
+        "children": []
+      }
+    ]
+  }
+}

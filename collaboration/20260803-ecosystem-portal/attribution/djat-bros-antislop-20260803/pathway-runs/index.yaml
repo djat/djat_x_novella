@@ -1,0 +1,47 @@
+index_version: "1.0"
+runs:
+  - id: pr_novella_antislop_20260803_crawl
+    path: pathway-runs/pr_novella_antislop_20260803_crawl.json
+    template: Web.Corpus.CrawlRenderedSite@v1
+  - id: pr_novella_antislop_20260803_lint
+    path: pathway-runs/pr_novella_antislop_20260803_lint.json
+    template: Bros.Language.AntiSlop.LintCrawledSite@v1
+  - id: pr_novella_antislop_20260803_layout
+    path: pathway-runs/pr_novella_antislop_20260803_layout.json
+    template: Bros.Language.AntiSlop.LintLayoutAffordance@v1
+  - id: pr_novella_antislop_20260803_map
+    path: pathway-runs/pr_novella_antislop_20260803_map.json
+    template: Bros.Language.AntiSlop.MapFindingToSource@v1
+  - id: pr_novella_antislop_20260803_report
+    path: pathway-runs/pr_novella_antislop_20260803_report.json
+    template: Bros.Language.AntiSlop.ComposeSlopReport@v1
+  - id: pr_novella_antislop_20260803_record_delta_01
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_01.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_02
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_02.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_03
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_03.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_04
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_04.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_05
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_05.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_06
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_06.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_07
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_07.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_08
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_08.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_09
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_09.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1
+  - id: pr_novella_antislop_20260803_record_delta_10
+    path: pathway-runs/pr_novella_antislop_20260803_record_delta_10.json
+    template: Bros.Language.AntiSlop.RecordTextDelta@v1

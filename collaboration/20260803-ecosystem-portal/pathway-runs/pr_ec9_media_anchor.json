@@ -1,0 +1,11 @@
+{
+  "pathway_run_id": "pr_ec9_media_anchor",
+  "template_id": "Ecosystem.Media.Timeline.AnchorAllPathways@v1",
+  "started_at": "2026-08-03T16:00:00Z",
+  "status": "completed",
+  "bundle_channel": "djat-novella-ecosystem-20260803",
+  "outputs": {
+    "otio_file": "timeline/otio/project.otio",
+    "verifier": "tools/media-bundle/verify_media_bundle.py"
+  }
+}

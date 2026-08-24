@@ -1,0 +1,323 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_record_delta_05",
+  "pathway_id": "Bros.Language.AntiSlop.RecordTextDelta@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:09Z",
+  "inputs": {
+    "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+    "category": "mediabunny_partnership_pathways",
+    "delta_count": 9
+  },
+  "steps": [
+    {
+      "id": "hash_texts",
+      "boundary_class": "deterministic",
+      "result": {
+        "files": 9
+      }
+    },
+    {
+      "id": "validate_invariants",
+      "boundary_class": "deterministic",
+      "result": {
+        "schema": "bros_text_delta_attribution/1.0"
+      }
+    },
+    {
+      "id": "append_record",
+      "boundary_class": "deterministic",
+      "result": {
+        "delta_ids": [
+          "delta-0065",
+          "delta-0066",
+          "delta-0067",
+          "delta-0068",
+          "delta-0069",
+          "delta-0070",
+          "delta-0071",
+          "delta-0072",
+          "delta-0073"
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "text_delta_records": [
+      {
+        "delta_id": "delta-0065",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways-index.yaml",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "fa0e90785cbc31c796366db4e37473ff242245705e310cbff3ba84ddf9e2251c",
+        "before_bytes": 0,
+        "after_bytes": 241,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0066",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "f387453218e64fbeba0e7112f1fbe0c8416fdccbe4fc43626af0512194008cef",
+        "before_bytes": 0,
+        "after_bytes": 1525,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0067",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml.aqua.json",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "c7a428b063156fa13a7cf26bfa56b0e07b13f9ab3fbba0b8ef0e0933af85ea66",
+        "before_bytes": 0,
+        "after_bytes": 12925,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0068",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "1ef33584d37e25c60110e54398535f81a00790ed1d279009920a52d25af6dc59",
+        "before_bytes": 0,
+        "after_bytes": 1864,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0069",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml.aqua.json",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "52056e5bc420f422dd1f0457a25f025510050fcdf923288e2bd5cfdd49e97f9e",
+        "before_bytes": 0,
+        "after_bytes": 12938,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0070",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "8cc6a116163cb44c9f5996ea74a708da9d3422a2dfd9e403fc8d11248cb4537a",
+        "before_bytes": 0,
+        "after_bytes": 1067,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0071",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml.aqua.json",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "40e723d3fb013671a67a083be2fedc83b4d14f3addc4d167bee3523a0f17d045",
+        "before_bytes": 0,
+        "after_bytes": 12930,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0072",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/partners/mediabunny/INVITATION.md",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "7c8dfb4629ad19329ca4b7e3901c2e34254e6ede522a72065328eca7483db5ea",
+        "before_bytes": 0,
+        "after_bytes": 2132,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      },
+      {
+        "delta_id": "delta-0073",
+        "occurred_at": "2026-08-03T17:02:08Z",
+        "path": "collaboration/20260803-ecosystem-portal/partners/mediabunny/MEDIABUNNY_BOUNDARY_SPEC.md",
+        "category": "mediabunny_partnership_pathways",
+        "before_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_text_sha256": "08794708c533895e787e2520d24ecbca1a7ddc7cfadff0ebb2c949a3f80f3df8",
+        "before_bytes": 0,
+        "after_bytes": 2626,
+        "technique_package_id": "pkg:pia-szabo-quarterly-antislop@v1",
+        "enabled_technique_ids": [
+          "lt:pia-szabo-20260729/no-summary-beats",
+          "lt:pia-szabo-20260729/no-rhetorical-crutches",
+          "rule:anti-slop-density",
+          "rule:no-meta-description",
+          "rule:naive-reader",
+          "rule:complete-sentences",
+          "rule:avoid-turnoffs",
+          "rule:insider-canon-reference"
+        ],
+        "violation_technique_ids": [
+          "rule:naive-reader"
+        ],
+        "core_clause_refs": [
+          "fb:collaborator-2-20260722/naive-reader"
+        ],
+        "pathway_template_id": "Partnership.Mediabunny.AttestedBoundary@v1",
+        "editor_kind": "llm",
+        "surface": "djat_x_novella_ecosystem_portal_session"
+      }
+    ],
+    "primary_pathway_refs": [
+      "Partnership.Mediabunny.AttestedBoundary@v1"
+    ]
+  }
+}

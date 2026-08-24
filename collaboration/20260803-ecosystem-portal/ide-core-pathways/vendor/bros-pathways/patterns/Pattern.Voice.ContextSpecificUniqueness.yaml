@@ -1,0 +1,23 @@
+pattern_id: Pattern.Voice.ContextSpecificUniqueness
+artifact_type: pattern
+term: Term.VoiceUniquenessEncoding@v1
+description: >
+  Voice uniqueness is encoded per context, not as a single identity vector.
+  A receipt voice differs from a hero headline voice differs from oral crisis prosody.
+inputs:
+  - name: context_id
+    description: Stable key for the situational binding (surface, audience, channel, intent)
+  - name: modality
+    enum: [written, oral, mixed]
+  - name: language_features
+    description: Word choice, sentence length distribution, opener patterns, jargon density
+  - name: tone_features
+    description: Written intensity (authority vs invitation) or oral PICS mode + prosody dims
+outputs:
+  - encoding_id
+  - context_hash
+  - signature_binding
+data_ref: bros-pathways/data/voice-uniqueness-encoding.v1.yaml
+invokes_pathways:
+  - Bros.VoiceUniqueness.EncodeContext@v1
+  - Bros.VoiceUniqueness.BindSignature@v1

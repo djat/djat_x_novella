@@ -1,0 +1,36 @@
+# Experience.Ella.ApplicationPlaybook.v1
+
+pathway_template:
+  identity:
+    template_id: Experience.Ella.ApplicationPlaybook@v1
+    artifact_type: pathway-template
+    triple: { domain: Experience, subdomain: Ella, action: ApplicationPlaybook }
+    version: 1.0.0
+
+  description: |
+    Encodes Ella (in-product agent orchestration) as an Application Playbook artifact.
+    Composes vendored ZTP synthesis boundaries and outside-in Pathways pipeline
+    templates for multi-step agentic workflows with provenance and consent markers.
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: author_playbook
+      agent_id: pathway
+      config:
+        document: novella-applications/APPLICATION_PLAYBOOK_ELLA.md
+    - id: compose_ztp_boundaries
+      agent_id: pathway
+      invokes:
+        - ZTP.Boundary.Declare
+        - ZTP.Synthesis.StagePrompt
+        - ZTP.Synthesis.Consume
+    - id: compose_provenance
+      agent_id: pathway
+      invokes:
+        - Pathways.Provenance.BindCommitToPathwayRun@v1
+
+  output:
+    artifact: ella_application_playbook_record

@@ -1,0 +1,153 @@
+# Bros.Language.AntiSlop.ComposeSlopReport@v1
+#
+# Where the deterministic half meets the judgment half, and the only place in
+# this bundle that crosses that line. Detection, source mapping, and layout
+# measurement are all mechanical. Proposing replacement prose is not.
+#
+# The crossing is split in two on purpose: a deterministic step assembles and
+# hashes the prompt, and a separate synthesis step calls the model. That way
+# the input to the judgment is auditable even though its output is not, and the
+# whole pathway is gated at A2 — a sealed portal's copy is not rewritten
+# without a human reading the diff.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.ComposeSlopReport@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: ComposeSlopReport }
+    version: 1.0.0
+    display_name: "Compose a SlopReport with proposed rewrites"
+
+  description: |
+    Joins prose findings, layout findings, and source mappings into one
+    SlopReport/1.0, then proposes replacement text for each mapped finding
+    through the upstream seed prompt. Every finding carries the hash of the
+    text it was raised against, so a report can be checked against the tree it
+    was produced from before any of it is applied.
+
+  extends:
+    template_id: Bros.Language.AntiSlop.ApplySeedPrompt@v1
+    relationship: composes
+
+  inputs:
+    - name: prose_findings
+      type: path
+      required: true
+    - name: layout_findings
+      type: path
+      required: false
+    - name: source_mapping
+      type: path
+      required: true
+    - name: seed_prompt
+      type: path
+      default: bros-pathways/prompts/anti-slop-seed.v1.md
+    - name: out_dir
+      type: path
+      required: true
+    - name: base_commit
+      type: string
+      required: true
+
+  steps:
+    - id: join_findings
+      order: 1
+      agent_id: antislop_lint
+      skill: join_findings_and_mapping
+      boundary_class: deterministic
+      expected_output: Findings with stable F-NNN ids, source files, and locators
+      config:
+        # Ordered by surface then position so ids are stable across reruns of
+        # an unchanged tree. An id that moves cannot be cited in a commit.
+        stable_id_order: [surface_id, dom_path, char_offset]
+
+    - id: hash_before_state
+      order: 2
+      agent_id: antislop_lint
+      skill: hash_finding_before_state
+      boundary_class: deterministic
+      expected_output: before_sha256 per finding over the verbatim flagged text
+      config:
+        base_commit: "{{base_commit}}"
+
+    - id: stage_rewrite_prompt
+      order: 3
+      agent_id: antislop_lint
+      skill: staged_prompt_assembly
+      boundary_class: deterministic
+      expected_output: One hash-addressable prompt per finding
+      config:
+        seed_prompt: "{{seed_prompt}}"
+        # The rewrite must satisfy the rule that raised the finding without
+        # tripping another, so the whole rule set travels with the prompt.
+        constrain_by_full_rule_set: true
+        stage_prompt: true
+
+    - id: propose_rewrites
+      order: 4
+      agent_id: writing
+      skill: propose_replacement_text
+      boundary_class: synthesis
+      expected_output: proposed_after_text per finding
+      config:
+        staged_prompt: "{{steps.3.artifact.staged_prompts}}"
+        preserve_meaning: true
+      requires_review: true
+
+    - id: relint_proposals
+      order: 5
+      agent_id: antislop_lint
+      skill: regex_blocklist_lint
+      boundary_class: deterministic
+      expected_output: Confirmation that each proposal is clean under the same rules
+      config:
+        target: proposed_after_text
+        reject_on_new_finding: true
+
+    - id: emit_report
+      order: 6
+      agent_id: reporting
+      skill: lint_report_json
+      boundary_class: deterministic
+      expected_output: SLOP_REPORT.{json,md} in SlopReport/1.0
+      config:
+        out_dir: "{{out_dir}}"
+        formats: [json, markdown]
+
+  output:
+    artifact: slop_report
+    format: json
+    fields:
+      - schema
+      - base_commit
+      - findings
+      - summary
+      - corpus_sha256
+      - rules_sha256
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A2
+    max_autonomy: A2
+    review_required_for: [propose_rewrites]
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - anti-slop
+    - report
+    - outside-in

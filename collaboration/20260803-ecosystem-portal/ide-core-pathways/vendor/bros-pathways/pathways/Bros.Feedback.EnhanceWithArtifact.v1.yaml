@@ -1,0 +1,71 @@
+# Bros.Feedback.EnhanceWithArtifact@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Feedback.EnhanceWithArtifact@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Feedback, action: EnhanceWithArtifact }
+    version: 1.0.0
+
+  description: |
+    Collaborator 2 (co-originator) drops an artifact into the invitation inbox and says
+    "enhance this with this". Ingests verbatim seeds, extends style guide + seed prompt,
+    records PathwayRun with attribution bound to person-collaborator-2.
+
+  invitation_sidecar: sidecars/invitations/collaborator-2-enhance-anti-slop/
+  enhance_prompt: sidecars/invitations/collaborator-2-enhance-anti-slop/ENHANCE.prompt.md
+  inbox: sidecars/invitations/collaborator-2-enhance-anti-slop/inbox/
+
+  inputs:
+    - name: artifact_path
+      type: path
+      required: true
+      description: File dropped in inbox/
+    - name: target_paths
+      type: list
+      default:
+        - bros-pathways/prompts/Language.AntiSlop.SeedPrompt.v1.md
+        - bros-pathways/data/style-guide-rules.v1.yaml
+    - name: instruction
+      type: string
+      default: "enhance this with this"
+    - name: contributor
+      type: ref
+      default: person-collaborator-2
+      public_label: Collaborator 2
+
+  steps:
+    - id: ingest_artifact
+      agent_id: extraction
+      skill: preserve_verbatim_feedback
+      boundary_class: deterministic
+    - id: infer_context
+      agent_id: analysis
+      skill: Bros.VoiceUniqueness.EncodeContext@v1
+      note: Tag context_id when artifact is surface-specific
+    - id: enhance_target
+      agent_id: synthesis
+      skill: apply_enhance_prompt
+      boundary_class: synthesis
+      config:
+        prompt_ref: ENHANCE.prompt.md
+    - id: emit_rules
+      agent_id: reporting
+      skill: emit_style_guide_delta
+    - id: record_run
+      agent_id: attestation
+      skill: Collaboration.Attestation.RecordPathwayRun@v1
+
+  output:
+    artifact: style_guide_delta
+    includes: [new_fb_clauses, revised_prompt_sections, pathway_run_id]
+
+  gate_profile:
+    default_autonomy: A2
+    non_delegable_acts: [publish_grounded_feedback_response]
+
+  attribution:
+    public_label: Collaborator 2
+    placeholder: person-collaborator-2
+    roster: attribution/collaborators-v1/COLLABORATOR_ROSTER.yaml
+    royalty_split: 50/50

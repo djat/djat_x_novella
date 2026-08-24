@@ -1,0 +1,69 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_report",
+  "pathway_id": "Bros.Language.AntiSlop.ComposeSlopReport@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:36Z",
+  "ide": {
+    "host": "Davids-MacBook-Pro-2.local",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.11.12",
+    "ide_root": "/Users/djathomson/Projects/davidXverses/legal-services-crew",
+    "ide_commit": "a8516fac76dca7a12cf962f2eee5d91cc17b6fab"
+  },
+  "inputs": {
+    "corpus_sha256": "02cd16b1cbd26d8ec1726b4f3a1b54b56ee5d1bbc46cebfd140e13cc1e15a951",
+    "prose_rules_sha256": "e3f9fff25671c4447e508b696ac3863083e7fb52254ac9919ea4977e07f3bfef",
+    "layout_rules_sha256": "8e003813a7c062c50a1cd08e682fafb8c59b6fa61237564597f9f1ba79579708",
+    "base_commit": "5c65a1ded0dc57197098b121490ca5a45fe548db"
+  },
+  "steps": [
+    {
+      "id": "join_findings",
+      "boundary_class": "deterministic",
+      "result": {
+        "findings": 10
+      }
+    },
+    {
+      "id": "hash_before_state",
+      "boundary_class": "deterministic",
+      "result": {
+        "hashed": 10
+      }
+    },
+    {
+      "id": "stage_rewrite_prompt",
+      "boundary_class": "deterministic",
+      "status": "skipped",
+      "result": {
+        "reason": "detection phase only"
+      }
+    },
+    {
+      "id": "propose_rewrites",
+      "boundary_class": "synthesis",
+      "status": "skipped",
+      "result": {
+        "reason": "gated at A2; rewrites proposed under review"
+      }
+    },
+    {
+      "id": "emit_report",
+      "boundary_class": "deterministic",
+      "result": {
+        "json_path": "/Users/djathomson/Projects/djat_x_novella/collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/reports/SLOP_REPORT.after.json",
+        "json_sha256": "8779fedb8a5e58da107d7de13df1998645908888dcc4169e024b2bc8c7acae04",
+        "md_path": "/Users/djathomson/Projects/djat_x_novella/collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/reports/SLOP_REPORT.after.md",
+        "md_sha256": "856b906f0743864990916c84c5f94969c83c9ac811db188296bb4b7b2ec96332"
+      }
+    }
+  ],
+  "outputs": {
+    "findings": 10,
+    "report_json_sha256": "8779fedb8a5e58da107d7de13df1998645908888dcc4169e024b2bc8c7acae04",
+    "report_md_sha256": "856b906f0743864990916c84c5f94969c83c9ac811db188296bb4b7b2ec96332",
+    "report_json": "/Users/djathomson/Projects/djat_x_novella/collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/reports/SLOP_REPORT.after.json"
+  }
+}

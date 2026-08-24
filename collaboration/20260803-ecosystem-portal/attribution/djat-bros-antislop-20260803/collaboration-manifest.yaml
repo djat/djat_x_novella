@@ -1,0 +1,45 @@
+manifest_version: "1.0"
+bundle_kind: downstream_application
+bundle_id: novella-djat-bros-antislop-20260803
+pattern: Pattern.Language.TechniqueAttributedEdit
+term: Term.LanguageTechniqueToggleStudy@v1
+repository: djat_x_novella
+collaboration_channel: djat-novella-ecosystem-20260803
+contributor_channel: djat-bros-20260722
+
+direction: application_of_contributor_rules
+applied_from:
+  repo: djat_x_bros
+  channel: djat-bros-20260722
+  snapshot: collaboration/20260722-160000
+  technique_package: pkg:pia-szabo-quarterly-antislop@v1
+  style_rules: bros-pathways/data/style-guide-rules.v1.yaml
+  prior_application:
+    repo: djat_x_pathways
+    sub_bundle: attribution/djat-pathways-antislop-20260729
+
+target:
+  repo: djat_x_novella
+  snapshot: collaboration/20260803-ecosystem-portal
+  portal_origin: http://127.0.0.1:8766
+  surfaces:
+    - /
+    - /pathways
+    - /strategy
+    - /partners/mediabunny
+    - /interop
+    - /compare/openreel
+
+read_order:
+  - reports/DELTA_ATTRIBUTION.md
+  - reports/DELTA_ATTRIBUTION.json
+  - reports/SLOP_REPORT.after.md
+  - reports/SLOP_REPORT.after.json
+  - PATHWAYS_USED.yaml
+  - evidence/FILE_DELTA_LEDGER.yaml
+  - pathway-runs/
+  - RUN_SUMMARY.json
+
+verify:
+  status: ASSEMBLED
+  note: Run attribution refresh then optional sign_bundle on this sub-bundle.

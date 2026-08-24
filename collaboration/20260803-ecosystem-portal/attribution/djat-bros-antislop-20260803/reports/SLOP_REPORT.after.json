@@ -1,0 +1,622 @@
+{
+  "schema": "SlopReport/1.0",
+  "phase": "after",
+  "pathway_id": "Bros.Language.AntiSlop.ComposeSlopReport@v1",
+  "generated_at": "2026-08-03T17:02:36Z",
+  "base_commit": "5c65a1ded0dc57197098b121490ca5a45fe548db",
+  "subject": {
+    "base_url": "http://127.0.0.1:8766",
+    "surfaces": 8,
+    "blocks": 374,
+    "viewports": [
+      1440,
+      1920
+    ]
+  },
+  "corpus_sha256": "02cd16b1cbd26d8ec1726b4f3a1b54b56ee5d1bbc46cebfd140e13cc1e15a951",
+  "rules": {
+    "prose_rules_path": "/Users/djathomson/Projects/davidXverses/legal-services-crew/applications/bros-pathways/data/style-guide-rules.v1.yaml",
+    "prose_rules_sha256": "e3f9fff25671c4447e508b696ac3863083e7fb52254ac9919ea4977e07f3bfef",
+    "prose_rule_count": 6,
+    "prose_rule_warnings": [
+      "line 44: 'lint_heuristic: reject_fragment_chains_in_body: true' is not valid YAML (scalar followed by a second mapping colon); read as a nested mapping. The published file cannot be parsed as shipped."
+    ],
+    "layout_rules_path": "/Users/djathomson/Projects/davidXverses/legal-services-crew/applications/antislop-outsidein-pathways/data/layout-affordance-rules.v1.yaml",
+    "layout_rules_sha256": "8e003813a7c062c50a1cd08e682fafb8c59b6fa61237564597f9f1ba79579708"
+  },
+  "summary": {
+    "findings": 10,
+    "by_modality": {
+      "prose": 10
+    },
+    "by_severity": {
+      "warning": 10
+    },
+    "by_rule": {
+      "naive-reader": 10
+    },
+    "by_surface": {
+      "interop": 4,
+      "pathways": 3,
+      "strategy": 3
+    },
+    "mapping": {
+      "mapped": 8,
+      "ambiguous": 0,
+      "unmapped": 2,
+      "files_indexed": 49
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "interop",
+      "block_id": "interop:002:p:two-editorial-stacks-for-exa",
+      "block_path": "html > body > div > main > article:nth-of-type(1) > p:nth-of-type(1)",
+      "line": 1,
+      "char_start": 167,
+      "char_end": 176,
+      "before_sha256": "f169bbf9043232c1b1534520416b427ce0601c8622ce35bf821bbf78841650cd",
+      "surface_id": "interop.002:p:two-editorial-stacks-for-exa",
+      "url": "http://127.0.0.1:8766/interop",
+      "route": "/interop",
+      "surface_kind": "portal_page",
+      "block_text": "Two editorial stacks (for example Novella hybrid + OpenReel MIT) evolve on separate machines. Git shows file diffs; it does not show that a pathway template assumes a substrate class the other peer has not declared, or that OpenTimelineIO (OTIO) geometry imported cleanly while media essence remains encrypted.",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/developers/open-media-peering-interop.md",
+      "source_locator": "Problem",
+      "source_line": 3,
+      "source_sha256": "c1cef1c9424445c1df72e1e75155f30420ea07a85545ae86fe4fbffc3060af97",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-001",
+      "source_file_sha256": "c1cef1c9424445c1df72e1e75155f30420ea07a85545ae86fe4fbffc3060af97"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "interop",
+      "block_id": "interop:050:p:declare-substrate-with-ecosy",
+      "block_path": "html > body > div > main > article:nth-of-type(1) > p:nth-of-type(8)",
+      "line": 1,
+      "char_start": 8,
+      "char_end": 17,
+      "before_sha256": "c8032b6081445489f65b0049200f806b7d3c5246d61ad72869872f1bc380ff4d",
+      "surface_id": "interop.050:p:declare-substrate-with-ecosy",
+      "url": "http://127.0.0.1:8766/interop",
+      "route": "/interop",
+      "surface_kind": "portal_page",
+      "block_text": "Declare substrate with Ecosystem.Media.Substrate.Declare@v1 (openreel_mit, novella_hybrid, mediabunny_client).",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 2,
+      "other_offsets": [
+        39
+      ],
+      "source_file": "collaboration/20260803-ecosystem-portal/developers/open-media-peering-interop.md",
+      "source_locator": "Interop facet overlay",
+      "source_line": 79,
+      "source_sha256": "c1cef1c9424445c1df72e1e75155f30420ea07a85545ae86fe4fbffc3060af97",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-002",
+      "source_file_sha256": "c1cef1c9424445c1df72e1e75155f30420ea07a85545ae86fe4fbffc3060af97"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "Substrate",
+      "subrule": "",
+      "page": "interop",
+      "block_id": "interop:127:td:ecosystem-media-substrate-de",
+      "block_path": "html > body > div > main > article:nth-of-type(2) > table:nth-of-type(3) > tbody > tr:nth-of-type(3) > td:nth-of-type(1)",
+      "line": 1,
+      "char_start": 16,
+      "char_end": 25,
+      "before_sha256": "4ab7846919e0d914268ef9d59c4826e8884388da1f5e2a43a4adfd053a4c22df",
+      "surface_id": "interop.127:td:ecosystem-media-substrate-de",
+      "url": "http://127.0.0.1:8766/interop",
+      "route": "/interop",
+      "surface_kind": "portal_page",
+      "block_text": "Ecosystem.Media.Substrate.Declare@v1",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md",
+      "source_locator": "Media Bundle Technique: Canonical Pathways Encoding (v1) > 4. Pathways formalization",
+      "source_line": 79,
+      "source_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f",
+      "mapping_confidence": "block",
+      "companion_files": [
+        "collaboration/20260803-ecosystem-portal/collaboration-pathways/test/HYPOTHESES.md",
+        "collaboration/20260803-ecosystem-portal/developers/open-media-peering-interop.md",
+        "collaboration/20260803-ecosystem-portal/executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md"
+      ],
+      "finding_id": "F-003",
+      "source_file_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "Substrate",
+      "subrule": "",
+      "page": "interop",
+      "block_id": "interop:128:td:substrate-class-for-openreel",
+      "block_path": "html > body > div > main > article:nth-of-type(2) > table:nth-of-type(3) > tbody > tr:nth-of-type(3) > td:nth-of-type(2)",
+      "line": 1,
+      "char_start": 0,
+      "char_end": 9,
+      "before_sha256": "02c372d5cdfbaf2ec5f4664871a1b155e5d96bb3c0e984b15a726701dc9d429c",
+      "surface_id": "interop.128:td:substrate-class-for-openreel",
+      "url": "http://127.0.0.1:8766/interop",
+      "route": "/interop",
+      "surface_kind": "portal_page",
+      "block_text": "Substrate class for OpenReel vs Novella vs Mediabunny",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md",
+      "source_locator": "Media Bundle Technique: Canonical Pathways Encoding (v1) > 4. Pathways formalization",
+      "source_line": 79,
+      "source_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-004",
+      "source_file_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "pathways",
+      "block_id": "pathways:019:p:cross-cutting-templates-for-",
+      "block_path": "section#ecosystem-pathways > p:nth-of-type(1)",
+      "line": 1,
+      "char_start": 174,
+      "char_end": 183,
+      "before_sha256": "4fd649bb7bf8a53b4d77f66b7764ca500da972530ccf1ea25b60a84f610392d9",
+      "surface_id": "pathways.019:p:cross-cutting-templates-for-",
+      "url": "http://127.0.0.1:8766/pathways",
+      "route": "/pathways",
+      "surface_kind": "portal_page",
+      "block_text": "Cross-cutting templates for declaring a Media Bundle on top of the Novella collaboration snapshot, anchoring all pathway inventory on OpenTimelineIO (OTIO), naming editorial substrate for peering overlays, and signing the cross-bundle anchor that pins Novella, this portal bundle, and Thule Pathways Trusted Peering (PTP) genesis.",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "unmapped_reason": "flagged text not found in any editable source",
+      "finding_id": "F-005"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "Substrate",
+      "subrule": "",
+      "page": "pathways",
+      "block_id": "pathways:026:p:ecosystem-media-substrate-de",
+      "block_path": "section#ecosystem-pathways > ul > li:nth-of-type(3) > p:nth-of-type(1)",
+      "line": 1,
+      "char_start": 16,
+      "char_end": 25,
+      "before_sha256": "4ab7846919e0d914268ef9d59c4826e8884388da1f5e2a43a4adfd053a4c22df",
+      "surface_id": "pathways.026:p:ecosystem-media-substrate-de",
+      "url": "http://127.0.0.1:8766/pathways",
+      "route": "/pathways",
+      "surface_kind": "portal_page",
+      "block_text": "Ecosystem.Media.Substrate.Declare@v1",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md",
+      "source_locator": "Media Bundle Technique: Canonical Pathways Encoding (v1) > 4. Pathways formalization",
+      "source_line": 79,
+      "source_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f",
+      "mapping_confidence": "block",
+      "companion_files": [
+        "collaboration/20260803-ecosystem-portal/collaboration-pathways/test/HYPOTHESES.md",
+        "collaboration/20260803-ecosystem-portal/developers/open-media-peering-interop.md",
+        "collaboration/20260803-ecosystem-portal/executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md"
+      ],
+      "finding_id": "F-006",
+      "source_file_sha256": "1f5822293a39120fc09c5c7bef1ec59e485617bce697e81fcc6245fb489e5f7f"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "pathways",
+      "block_id": "pathways:027:p:machine-readable-declaration",
+      "block_path": "section#ecosystem-pathways > ul > li:nth-of-type(3) > p:nth-of-type(2)",
+      "line": 1,
+      "char_start": 42,
+      "char_end": 51,
+      "before_sha256": "5930a87f7b03fcd9731252807e26fa7685dae3cdf9ed144b20f89edccc018662",
+      "surface_id": "pathways.027:p:machine-readable-declaration",
+      "url": "http://127.0.0.1:8766/pathways",
+      "route": "/pathways",
+      "surface_kind": "portal_page",
+      "block_text": "Machine-readable declaration of editorial substrate class for interop overlay. substrate_stack is non-merge by default in Pathways Trusted Peering (PTP) selective merge (OpenReel MIT vs Novella hybrid vs Mediabunny client engine).",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "unmapped_reason": "flagged text not found in any editable source",
+      "finding_id": "F-007"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "strategy",
+      "block_id": "strategy:047:h2:interoperability-without-sub",
+      "block_path": "html > body > div > main > article > h2:nth-of-type(4)",
+      "line": 1,
+      "char_start": 25,
+      "char_end": 34,
+      "before_sha256": "91fb708ade48d31096cc49b3f03f134f3a5802f1804ca8ece0f6aa781ec71502",
+      "surface_id": "strategy.047:h2:interoperability-without-sub",
+      "url": "http://127.0.0.1:8766/strategy",
+      "route": "/strategy",
+      "surface_kind": "portal_page",
+      "block_text": "Interoperability without substrate merge",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md",
+      "source_locator": "Interoperability without substrate merge",
+      "source_line": 47,
+      "source_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-008",
+      "source_file_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "strategy",
+      "block_id": "strategy:048:p:technique-and-timeline-inter",
+      "block_path": "html > body > div > main > article > p:nth-of-type(8)",
+      "line": 1,
+      "char_start": 60,
+      "char_end": 69,
+      "before_sha256": "5f608969dda7a0d33a0412fae8f630a7b9ef18f756a15ccafee4780e72f8c3fb",
+      "surface_id": "strategy.048:p:technique-and-timeline-inter",
+      "url": "http://127.0.0.1:8766/strategy",
+      "route": "/strategy",
+      "surface_kind": "portal_page",
+      "block_text": "Technique and timeline interchange is portable; application substrate is declared, not merged by default.",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "source_file": "collaboration/20260803-ecosystem-portal/executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md",
+      "source_locator": "Interoperability without substrate merge",
+      "source_line": 49,
+      "source_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-009",
+      "source_file_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "strategy",
+      "block_id": "strategy:059:p:openreel-role-reference-mit-",
+      "block_path": "html > body > div > main > article > p:nth-of-type(9)",
+      "line": 1,
+      "char_start": 29,
+      "char_end": 38,
+      "before_sha256": "4d202fb0f13007a45a018473ecb036cd38ff0dc0fcb3529663cd4ea212ed9101",
+      "surface_id": "strategy.059:p:openreel-role-reference-mit-",
+      "url": "http://127.0.0.1:8766/strategy",
+      "route": "/strategy",
+      "surface_kind": "portal_page",
+      "block_text": "OpenReel role: reference MIT substrate + proof import of OTIO and techniques (Ecosystem.Media.Substrate.Declare@v1 → openreel_mit). Novella role: policy, dataset capture, encrypted lockbox exports (novella_hybrid).",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 2,
+      "other_offsets": [
+        94
+      ],
+      "source_file": "collaboration/20260803-ecosystem-portal/executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md",
+      "source_locator": "Interoperability without substrate merge",
+      "source_line": 58,
+      "source_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f",
+      "mapping_confidence": "block",
+      "companion_files": [],
+      "finding_id": "F-010",
+      "source_file_sha256": "1ec80f736424a8231e3d059867cac3227b3d6d9e105b89af16f2c7b9a4f9cd0f"
+    }
+  ],
+  "unmapped": [
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "pathways",
+      "block_id": "pathways:019:p:cross-cutting-templates-for-",
+      "block_path": "section#ecosystem-pathways > p:nth-of-type(1)",
+      "line": 1,
+      "char_start": 174,
+      "char_end": 183,
+      "before_sha256": "4fd649bb7bf8a53b4d77f66b7764ca500da972530ccf1ea25b60a84f610392d9",
+      "surface_id": "pathways.019:p:cross-cutting-templates-for-",
+      "url": "http://127.0.0.1:8766/pathways",
+      "route": "/pathways",
+      "surface_kind": "portal_page",
+      "block_text": "Cross-cutting templates for declaring a Media Bundle on top of the Novella collaboration snapshot, anchoring all pathway inventory on OpenTimelineIO (OTIO), naming editorial substrate for peering overlays, and signing the cross-bundle anchor that pins Novella, this portal bundle, and Thule Pathways Trusted Peering (PTP) genesis.",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "unmapped_reason": "flagged text not found in any editable source",
+      "finding_id": "F-005"
+    },
+    {
+      "rule_id": "naive-reader",
+      "clause": "fb:collaborator-2-20260722/assume-naive-reader",
+      "message": "Undefined jargon flagged: \"substrate\"",
+      "severity": "warning",
+      "excerpt": "substrate",
+      "subrule": "",
+      "page": "pathways",
+      "block_id": "pathways:027:p:machine-readable-declaration",
+      "block_path": "section#ecosystem-pathways > ul > li:nth-of-type(3) > p:nth-of-type(2)",
+      "line": 1,
+      "char_start": 42,
+      "char_end": 51,
+      "before_sha256": "5930a87f7b03fcd9731252807e26fa7685dae3cdf9ed144b20f89edccc018662",
+      "surface_id": "pathways.027:p:machine-readable-declaration",
+      "url": "http://127.0.0.1:8766/pathways",
+      "route": "/pathways",
+      "surface_kind": "portal_page",
+      "block_text": "Machine-readable declaration of editorial substrate class for interop overlay. substrate_stack is non-merge by default in Pathways Trusted Peering (PTP) selective merge (OpenReel MIT vs Novella hybrid vs Mediabunny client engine).",
+      "modality": "prose",
+      "pathway_id": "Bros.Language.AntiSlop.LintCrawledSite@v1",
+      "boundary_class": "deterministic",
+      "occurrences": 1,
+      "unmapped_reason": "flagged text not found in any editable source",
+      "finding_id": "F-007"
+    }
+  ],
+  "layout_measurements": [
+    {
+      "surface": "home",
+      "url": "http://127.0.0.1:8766/",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "pathways",
+      "url": "http://127.0.0.1:8766/pathways",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "strategy",
+      "url": "http://127.0.0.1:8766/strategy",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "legal",
+      "url": "http://127.0.0.1:8766/legal",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "developers",
+      "url": "http://127.0.0.1:8766/developers",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "mediabunny",
+      "url": "http://127.0.0.1:8766/partners/mediabunny",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "interop",
+      "url": "http://127.0.0.1:8766/interop",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    },
+    {
+      "surface": "openreel",
+      "url": "http://127.0.0.1:8766/compare/openreel",
+      "viewports": {
+        "1440": {
+          "viewport": 1440,
+          "shell_left": 304.0,
+          "shell_right": 1136.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1112.0,
+          "threshold_x": 928.0,
+          "dead_band": null
+        },
+        "1920": {
+          "viewport": 1920,
+          "shell_left": 544.0,
+          "shell_right": 1376.0,
+          "usable_width": 832.0,
+          "prose_right_max": 1352.0,
+          "threshold_x": 1168.0,
+          "dead_band": null
+        }
+      }
+    }
+  ]
+}

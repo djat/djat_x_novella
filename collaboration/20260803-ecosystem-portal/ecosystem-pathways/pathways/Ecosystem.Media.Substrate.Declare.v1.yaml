@@ -1,0 +1,35 @@
+# Ecosystem.Media.Substrate.Declare@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Media.Substrate.Declare@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Media, action: SubstrateDeclare }
+    version: 1.0.0
+
+  description: |
+    Machine-readable declaration of editorial substrate class for interop overlay.
+    substrate_stack is non-merge by default in Pathways Trusted Peering (PTP) selective merge (OpenReel MIT vs
+    Novella hybrid vs Mediabunny client engine).
+
+  inputs:
+    - name: substrate_class
+      type: string
+      enum: [openreel_mit, novella_hybrid, mediabunny_client, unknown]
+      default: novella_hybrid
+    - name: interchange
+      type: array
+      default: [OTIO, PathwayRun, pathway_template_yaml]
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: emit_declaration
+      agent_id: pathway
+      config:
+        manifest_block: interop_facets.substrate_stack
+
+  output:
+    artifact: substrate_declaration

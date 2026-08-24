@@ -1,0 +1,8 @@
+{
+  "event_id": "evt_003_interop_anchor",
+  "kind": "cross_bundle_anchor",
+  "occurred_at": "2026-08-03T16:00:00Z",
+  "artifact_path": "interop/cross-bundle-anchor.yaml",
+  "pathway_template": "Ecosystem.Peering.CrossBundleLink@v1",
+  "pathway_run_id": "pr_ec9_media_anchor"
+}

@@ -1,0 +1,7 @@
+{
+  "event_id": "evt_001_portal_genesis",
+  "kind": "bundle_genesis",
+  "occurred_at": "2026-08-03T00:00:00Z",
+  "channel": "djat-novella-ecosystem-20260803",
+  "note": "Instance 9 ecosystem portal assembled; bundle_root_hash in BUNDLE_SIGNATURE.json"
+}

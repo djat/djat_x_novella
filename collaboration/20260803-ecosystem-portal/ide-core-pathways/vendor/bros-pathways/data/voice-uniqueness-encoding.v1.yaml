@@ -1,0 +1,79 @@
+schema: voice_uniqueness_encoding/1.0
+term: Term.VoiceUniquenessEncoding@v1
+
+description: >
+  Context-specific voice signature schema. One person, many encodings — each valid
+  in its situation. Written and oral planes share context_id but store different feature sets.
+
+principles:
+  - not_monolithic: Never collapse all contexts into one "voice of record"
+  - context_first: encoding_id = hash(person_ref + context_id + feature_snapshot)
+  - language_and_tone: Both planes required; neither alone is sufficient
+  - privacy_floor: Store derived features and commitments, not raw biometrics or PII
+
+context_dimensions:
+  surface:
+    examples: [contribution_receipt, overview_hero, email_subject, slack_reply, crisis_script, podcast_segment]
+  channel:
+    examples: [in_app, email, pdf, live_speech, recorded_audio, chat]
+  audience:
+    examples: [naive_reader, peer_expert, extended_family, regulator, collaborator]
+  intent:
+    examples: [attest, invite, instruct, reassure, sell, apologize, celebrate]
+  modality:
+    enum: [written, oral, mixed]
+
+feature_sets:
+  written:
+    - avg_sentence_length
+    - opener_class
+    - jargon_density
+    - complete_sentence_ratio
+    - anti_slop_lint_pass
+    - pics_intensity_projection
+      note: "Authority vs invitation mapped from voice PICS control × warmth"
+  oral:
+    - pics_mode_id
+    - prosody_dimensions
+    - warmth_score
+    - control_score
+    - crisis_melody_flag
+  mixed:
+    - written_features_ref
+    - oral_features_ref
+    - alignment_score
+      note: "Do written copy and oral delivery match the same context binding?"
+
+encoding_record:
+  required:
+    - encoding_id
+    - context_id
+    - context_hash
+    - modality
+    - person_ref
+      note: "Placeholder or commitment — not raw name in open artifacts"
+  optional:
+    - written_features
+    - oral_features
+    - grounded_feedback_refs
+    - pathway_run_id
+    - sister_sdg_nodes
+      example: [language:style_guide, voice:pics_control]
+
+example_contexts:
+  - context_id: receipt/formal/naive_reader
+    modality: written
+    description: Ben-style contribution receipt; who/what/when opener, no meta-description
+  - context_id: marketing/hero/extended_family
+    modality: written
+    description: Overview hero; short headline, concrete nouns, invitational tone
+  - context_id: oral/crisis/regulatory
+    modality: oral
+    description: Melody-first prosody; human attunement gate may apply
+  - context_id: mixed/demo_walkthrough/collaborator
+    modality: mixed
+    description: Spoken demo script plus on-screen copy must align on context_hash
+
+cross_domain:
+  hypergraph_intersection: xi_voice_uniqueness_signature
+  sister_sdgs: [language, voice]

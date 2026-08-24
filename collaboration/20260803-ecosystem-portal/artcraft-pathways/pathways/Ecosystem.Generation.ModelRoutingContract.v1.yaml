@@ -1,0 +1,38 @@
+# Ecosystem.Generation.ModelRoutingContract@v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Generation.ModelRoutingContract@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Generation, action: ModelRoutingContract }
+    version: 1.0.0
+
+  description: |
+    Normative contract for routing generative jobs through Novella Render / marketplace
+    ports to external or local backends (e.g. ArtCraft desktop). Records model identity,
+    execution locale, billing class, and consent tier without embedding vendor source.
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: declare_render_port
+      agent_id: pathway
+      config:
+        ports: [Render, AssetCatalog]
+    - id: declare_routing_fields
+      agent_id: pathway
+      config:
+        required_metadata:
+          - model_id
+          - backend_version
+          - execution_locale
+          - consent_scope_ref
+    - id: attach_boundary
+      agent_id: pathway
+      config:
+        document: partners/artcraft/ARTCRAFT_BOUNDARY_SPEC.md
+
+  output:
+    artifact: generation_routing_contract_record

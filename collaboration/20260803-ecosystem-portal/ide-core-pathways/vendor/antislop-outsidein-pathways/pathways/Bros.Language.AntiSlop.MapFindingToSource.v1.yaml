@@ -1,0 +1,115 @@
+# Bros.Language.AntiSlop.MapFindingToSource@v1
+#
+# The step that makes an outside-in report actionable. A finding against
+# rendered text names a URL and a DOM path, neither of which can be edited.
+# This resolves the flagged string to the file and locator that produced it,
+# and refuses to guess: a finding whose source cannot be located is reported
+# unmapped rather than assigned to a plausible file.
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.MapFindingToSource@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: MapFindingToSource }
+    version: 1.0.0
+    display_name: "Map a finding back to its source file"
+
+  description: |
+    Searches the repository's sources of truth for the verbatim flagged text
+    and returns a file path plus a structural locator. Registry YAML resolves
+    to a field path such as projects[id=elos].description; markdown resolves to
+    a heading path and line; inline portal HTML resolves to a line and element.
+
+    Generated outputs are excluded from candidates. A finding mapped to
+    dist/ or data.js would be repaired in a build artifact and silently
+    reverted by the next build, so those paths are never returned even when
+    they contain the matching string.
+
+  inputs:
+    - name: findings
+      type: path
+      required: true
+    - name: repo_root
+      type: path
+      required: true
+    - name: search_paths
+      type: array
+      default:
+        - collaboration/20260727-090000/registry/*.yaml
+        - collaboration/20260727-090000/canon/*.md
+        - collaboration/20260727-090000/assets/portal/index.html
+    - name: exclude_paths
+      type: array
+      default: ["dist/**", "**/data.js", "crawl/**"]
+
+  steps:
+    - id: index_sources
+      order: 1
+      agent_id: antislop_lint
+      skill: index_repo_sources
+      boundary_class: deterministic
+      expected_output: Searchable index of candidate source files with hashes
+      config:
+        repo_root: "{{repo_root}}"
+        search_paths: "{{search_paths}}"
+        exclude_paths: "{{exclude_paths}}"
+
+    - id: match_verbatim
+      order: 2
+      agent_id: antislop_lint
+      skill: match_finding_text
+      boundary_class: deterministic
+      expected_output: Candidate file matches per finding, ranked by specificity
+      config:
+        # Whole-block match preferred over substring: a substring can appear in
+        # several files, whereas the block that produced the rendered text is
+        # usually unique.
+        prefer_block_match: true
+
+    - id: resolve_locator
+      order: 3
+      agent_id: antislop_lint
+      skill: resolve_source_locator
+      boundary_class: deterministic
+      expected_output: Structural locator (YAML field path, heading, or line)
+
+    - id: emit_mapping
+      order: 4
+      agent_id: antislop_lint
+      skill: emit_source_mapping
+      boundary_class: deterministic
+      expected_output: Per-finding source_file, source_locator, and mapping confidence
+
+  output:
+    artifact: finding_source_mapping
+    format: json
+    fields:
+      - mapped
+      - unmapped
+      - ambiguous
+
+  governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:collaborator-2-2026-07-22
+        pct: 50
+        role: source-concept
+        public_label: Collaborator 2
+      - did: did:placeholder:dj-thomson-2026-07-22
+        pct: 50
+        role: pathways-formalization
+        public_label: DJ Thomson
+
+  tags:
+    - anti-slop
+    - source-mapping
+    - outside-in

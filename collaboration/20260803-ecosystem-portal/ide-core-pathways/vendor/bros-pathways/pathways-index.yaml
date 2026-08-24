@@ -1,0 +1,64 @@
+pathways_index_version: "1.0"
+package: bros-pathways
+conformance: Pathways v1.2.0
+
+pathways:
+  - id: Bros.Feedback.GroundCollaboratorReview@v1
+    path: pathways/Bros.Feedback.GroundCollaboratorReview.v1.yaml
+    domain: Feedback
+  - id: Bros.Language.AntiSlop.ApplySeedPrompt@v1
+    path: pathways/Bros.Language.AntiSlop.ApplySeedPrompt.v1.yaml
+    domain: Language.AntiSlop
+  - id: Bros.Language.AntiSlop.Lint@v1
+    path: pathways/Bros.Language.AntiSlop.Lint.v1.yaml
+    domain: Language.AntiSlop
+  - id: Bros.Analogy.Register@v1
+    path: pathways/Bros.Analogy.Register.v1.yaml
+    domain: Analogy
+  - id: Bros.Analogy.Classify@v1
+    path: pathways/Bros.Analogy.Classify.v1.yaml
+    domain: Analogy
+  - id: Bros.Synergy.VoltronCompose@v1
+    path: pathways/Bros.Synergy.VoltronCompose.v1.yaml
+    domain: Synergy
+  - id: Bros.Marketing.EncodeContext@v1
+    path: pathways/Bros.Marketing.EncodeContext.v1.yaml
+    domain: Marketing
+  - id: Bros.Marketing.TrackOutcome@v1
+    path: pathways/Bros.Marketing.TrackOutcome.v1.yaml
+    domain: Marketing
+  - id: Bros.Marketing.LongitudinalReport@v1
+    path: pathways/Bros.Marketing.LongitudinalReport.v1.yaml
+    domain: Marketing
+  - id: Bros.VoiceUniqueness.EncodeContext@v1
+    path: pathways/Bros.VoiceUniqueness.EncodeContext.v1.yaml
+    domain: VoiceUniqueness
+  - id: Bros.VoiceUniqueness.BindSignature@v1
+    path: pathways/Bros.VoiceUniqueness.BindSignature.v1.yaml
+    domain: VoiceUniqueness
+  - id: Bros.Feedback.EnhanceWithArtifact@v1
+    path: pathways/Bros.Feedback.EnhanceWithArtifact.v1.yaml
+    domain: Feedback
+  - id: Bros.Identity.PseudoanonymizeCollaborators@v1
+    path: pathways/Bros.Identity.PseudoanonymizeCollaborators.v1.yaml
+    domain: Identity
+  - id: Bros.Web.IAM.EntryGate@v1
+    path: pathways/Bros.Web.IAM.EntryGate.v1.yaml
+    domain: Web.IAM
+
+patterns:
+  - Pattern.Language.NoMetaDocumentDescription
+  - Pattern.Language.CompleteSentencesOnly
+  - Pattern.Language.AntiSlopLint
+  - Pattern.Analogy.ProvenancedBinding
+  - Pattern.Synergy.VoltronMerge
+  - Pattern.Voice.ContextSpecificUniqueness
+
+terms:
+  - Term.AntiSlopStyleGuide@v1
+  - Term.NaiveReaderContract@v1
+  - Term.Analogy.VoltronComposition@v1
+  - Term.VoiceUniquenessEncoding@v1
+
+practice_profiles:
+  - bros-anti-slop@v1

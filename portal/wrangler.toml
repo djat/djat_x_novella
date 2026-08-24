@@ -1,0 +1,7 @@
+# Cloudflare Pages (free tier) — deploy from portal/ after `npm run build`
+name = "novella-open-media-portal"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+[vars]
+SITE_PASSWORD = "ownyourownstory"

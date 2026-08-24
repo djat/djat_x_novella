@@ -1,0 +1,47 @@
+# Bros.Language.AntiSlop.Lint@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Language.AntiSlop.Lint@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Language.AntiSlop, action: Lint }
+    version: 1.0.0
+
+  description: |
+    Deterministic lint (no LLM) for anti-slop blocklist, meta-description openers,
+    fragment chains, and turn-off patterns. STUB — specification + data refs only.
+
+  inputs:
+    - name: text
+      type: string
+      required: true
+    - name: style_rules
+      type: path
+      default: bros-pathways/data/style-guide-rules.v1.yaml
+
+  steps:
+    - id: load_rules
+      agent_id: analysis
+      skill: load_style_guide_rules
+      boundary_class: deterministic
+    - id: run_blocklist
+      agent_id: analysis
+      skill: regex_blocklist_lint
+      boundary_class: deterministic
+    - id: check_meta_opener
+      agent_id: analysis
+      skill: meta_document_opener_check
+      boundary_class: deterministic
+    - id: emit_report
+      agent_id: reporting
+      skill: lint_report_json
+
+  output:
+    artifact: lint_report
+    fields: [pass_fail, violations, clause_refs]
+
+  gate_profile:
+    default_autonomy: A1
+
+  hypotheses:
+    - H-BROS-1

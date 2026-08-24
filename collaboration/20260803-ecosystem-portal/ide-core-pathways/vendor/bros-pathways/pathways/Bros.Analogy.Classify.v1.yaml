@@ -1,0 +1,36 @@
+# Bros.Analogy.Classify@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Analogy.Classify@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Analogy, action: Classify }
+    version: 1.0.0
+
+  description: Assign analogy instance to taxonomy category (composition, journey, trust, mechanical).
+
+  inputs:
+    - name: analogy_label
+      type: string
+      required: true
+    - name: taxonomy
+      type: path
+      default: bros-pathways/data/analogy-categories.v1.yaml
+
+  steps:
+    - id: load_taxonomy
+      agent_id: analysis
+      skill: load_analogy_taxonomy
+    - id: classify
+      agent_id: analysis
+      skill: assign_category_id
+    - id: flag_mechanical_slop
+      agent_id: analysis
+      skill: anti_slop_mechanical_flag
+
+  output:
+    artifact: classification_result
+    fields: [category_id, slop_flags]
+
+  gate_profile:
+    default_autonomy: A1

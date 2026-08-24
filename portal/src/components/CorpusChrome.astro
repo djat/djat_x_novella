@@ -1,0 +1,20 @@
+---
+interface Props {
+  relPath: string;
+  language: string;
+}
+
+const { relPath, language } = Astro.props;
+---
+
+<header class="corpus-chrome">
+  <p class="corpus-chrome__breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true"> / </span>
+    <span class="corpus-chrome__path">{relPath}</span>
+  </p>
+  <div class="corpus-chrome__meta">
+    <span class="corpus-chrome__badge">{language}</span>
+    <span class="corpus-chrome__hint">Collaboration bundle asset</span>
+  </div>
+</header>

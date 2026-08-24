@@ -11,13 +11,12 @@ const Aquafier = aqua.default || aqua.Aquafier;
 const isErr = aqua.isErr;
 
 const REPO = process.cwd();
-const SNAP = process.env.BUNDLE_SNAP || "collaboration/20260603-120000";
+const SNAP = process.env.BUNDLE_SNAP || "collaboration/20260803-ecosystem-portal";
 const KEYS = path.join(REPO, "keys", "aqua-signing.did.json");
 const DIRS = [
-  `${SNAP}/collaboration-pathways/pathways`,
   `${SNAP}/collaboration-pathways/patterns`,
-  `${SNAP}/collaboration-pathways/terms`,
-  `${SNAP}/novella-pathways/pathways`,
+  `${SNAP}/ecosystem-pathways/pathways`,
+  `${SNAP}/mediabunny-pathways/pathways`,
 ];
 
 function loadCredentials() {

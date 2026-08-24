@@ -1,0 +1,91 @@
+---
+import "../styles/global.css";
+import { NAV } from "../lib/bundle";
+import { NOVELLA_SITE } from "../lib/brand";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Open Media Developer Ecosystem, Novella × open-standard Pathways",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{title} · Novella Developer Ecosystem</title>
+    <script is:inline>
+      (function () {
+        const KEY = "novella-portal-theme";
+        const stored = localStorage.getItem(KEY);
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img
+          class="brand__logo"
+          src="/novella-logo-full.png"
+          alt="Novella"
+          width="134"
+          height="30"
+        />
+        <span class="brand__tagline">Developer ecosystem</span>
+      </a>
+      <nav class="nav-scroll" aria-label="Primary">
+        {NAV.map((item) => (
+          <a
+            href={item.href}
+            class:list={{
+              active:
+                Astro.url.pathname === item.href ||
+                (item.href !== "/" &&
+                  Astro.url.pathname.startsWith(item.href)),
+            }}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <div class="header-actions">
+        <a
+          class="external-link"
+          href={NOVELLA_SITE}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          novella.io
+        </a>
+        <ThemeToggle />
+      </div>
+    </header>
+    <div class="page-hero-bg">
+      <main class="content">
+        <slot />
+      </main>
+    </div>
+    <footer class="site-footer">
+      <p>
+        <a href={NOVELLA_SITE}>Novella</a> · Open Media Developer Ecosystem Portal
+        · <code>djat-novella-ecosystem-20260803</code>
+      </p>
+    </footer>
+  </body>
+</html>

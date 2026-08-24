@@ -1,0 +1,117 @@
+# Pathways.Application.UpgradeBundleInstall@v1
+#
+# Moves an install to a newer bundle version, showing the consequences first.
+
+pathway_template:
+  identity:
+    template_id: Pathways.Application.UpgradeBundleInstall@v1
+    artifact_type: pathway-template
+    triple: { domain: Pathways, subdomain: Application, action: UpgradeBundleInstall }
+    version: 1.0.0
+    display_name: "Upgrade an Application Bundle install"
+
+  description: |
+    Compares the artifacts recorded for an existing install against those in a
+    newer version of the same bundle, reporting what would be added, changed,
+    and removed. Applying the upgrade supersedes the old install rather than
+    editing it, so the earlier state stays readable afterwards.
+
+    The diff is always produced and the apply defaults to off, because an
+    upgrade can remove artifacts that local work depends on and finding that out
+    afterwards is worse than reading a diff first.
+
+  term: Term.ApplicationBundleInstall@v1
+
+  inputs:
+    - name: install_id
+      type: string
+      required: true
+    - name: source_path
+      type: path
+      required: false
+    - name: source_repo
+      type: string
+      required: false
+    - name: source_ref
+      type: string
+      required: false
+    - name: dry_run
+      type: boolean
+      default: true
+      description: Report the diff without applying it
+
+  steps:
+    - id: load_install
+      order: 1
+      agent_id: pathways_bundle
+      skill: load_install_record
+      boundary_class: deterministic
+
+    - id: read_candidate
+      order: 2
+      agent_id: pathways_bundle
+      skill: read_bundle_manifest
+      boundary_class: deterministic
+      expected_output: Normalized manifest for the candidate version
+
+    - id: assert_identity
+      order: 3
+      agent_id: pathways_bundle
+      skill: assert_bundle_identity_match
+      boundary_class: deterministic
+      expected_output: Refusal when the candidate is a different bundle
+      config:
+        # An upgrade that silently swapped one bundle for another would break
+        # every attribution claim recorded against the install.
+        refuse_on_mismatch: true
+
+    - id: diff_artifacts
+      order: 4
+      agent_id: pathways_bundle
+      skill: diff_install_artifacts
+      boundary_class: deterministic
+      expected_output: added, removed, changed, unchanged
+
+    - id: apply_upgrade
+      order: 5
+      agent_id: pathways_bundle
+      skill: supersede_and_reinstall
+      boundary_class: deterministic
+      human_gate: required
+      expected_output: New install superseding the old one
+      config:
+        enabled: "{{dry_run == false}}"
+        mark_superseded_by: true
+
+  output:
+    artifact: bundle_install_upgrade
+    format: json
+    fields:
+      - install_id
+      - version_from
+      - version_to
+      - diff
+      - applied
+      - new_install
+
+  governance_descriptor: "bundle:pathways-application-install revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+  gate_profile:
+    default_autonomy: A1
+    max_autonomy: A2
+    non_delegable_approval:
+      - step: 5
+        role: bundle_steward
+
+  license_terms:
+    fork: true
+    attribution_required: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+  tags:
+    - application-bundle
+    - upgrade
+    - diff

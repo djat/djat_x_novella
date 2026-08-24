@@ -1,0 +1,7 @@
+package: novella-applications
+version: "1.0.0"
+channel: djat-novella-ecosystem-20260803
+pathways:
+  - Experience.Novella.StudioApplicationPlaybook@v1
+  - Experience.Ella.ApplicationPlaybook@v1
+  - Ecosystem.Application.PackagePlaybooks@v1

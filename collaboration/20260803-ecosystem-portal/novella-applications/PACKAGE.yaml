@@ -1,0 +1,28 @@
+bundle_id: novella-applications
+version: "1.0.0"
+title: "Novella Studio and Ella Application Playbooks"
+description: >
+  Packages Novella Studio (browser NLE + MAM + time-machine) and Ella (in-product
+  agent orchestration surface) as Pathways Application Playbook artifacts for
+  longitudinal comparison, vendor install tracking, and media-commons training consent.
+
+conformance: Pathways v1.1.0
+conformance_target_default: M
+
+primary_artifact: APPLICATION_PLAYBOOK_NOVELLA_STUDIO.md
+companion_artifact: APPLICATION_PLAYBOOK_ELLA.md
+pathways_index: pathways-index.yaml
+
+files:
+  - PACKAGE.yaml
+  - pathways-index.yaml
+  - APPLICATION_PLAYBOOK_NOVELLA_STUDIO.md
+  - APPLICATION_PLAYBOOK_ELLA.md
+  - pathways/Experience.Novella.StudioApplicationPlaybook.v1.yaml
+  - pathways/Experience.Ella.ApplicationPlaybook.v1.yaml
+  - pathways/Ecosystem.Application.PackagePlaybooks.v1.yaml
+
+requires:
+  bundles:
+    - bundle_id: ide-core-pathways
+      reason: Application install, provenance bind, outside-in pipeline, ZTP synthesis boundaries

@@ -1,0 +1,160 @@
+# Collaboration bundle content manifest: SHA-256 bound
+manifest_version: "1.0"
+manifest_kind: content_manifest
+bundle_id: djat-mikeoss-20260528
+issued_at: 2026-08-03T16:14:10Z
+issuer_label: "Originator (Pathways framework author)"
+
+state:
+  hash_status: real
+  signature_status: signed
+
+bundle_root_hash:
+  algorithm: sha256
+  method: "sha256(sort-join(rel_path \t content_sha256 \n))"
+  hash: 6e6f4d3ff40f7d4f56072fe6eed46502c5bb279043054d1c4613b6483e45a3ac
+
+file_count: 47
+
+files:
+  - rel_path: BUNDLE_STATUS_GUIDE.md
+    content_sha256: 314353d07473c5ef1a7e15beef07cfb42898f9921d0fade1ac2c31f39ffb4fa7
+    file_size: 909
+  - rel_path: COLLABORATION_READINESS.md
+    content_sha256: 4aaf75f36d0b9ab52de3896d1b659037760129780f896726c782368ce10d0949
+    file_size: 792
+  - rel_path: aqua-trees-index.yaml
+    content_sha256: e1d02b1e1490db3bd0114b6299b81f042be30cef78cbc72d029914a2742ab7d6
+    file_size: 2238
+  - rel_path: collaboration-manifest.yaml
+    content_sha256: f892014908ca791d3b41ea812ddc51fbe6358f5c4683efa519f7eebc81763b22
+    file_size: 4235
+  - rel_path: collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md
+    content_sha256: c7a3b101af54b3eb044939377b4db7919bfdea94b39be22bfcd8d3f3b837e996
+    file_size: 5261
+  - rel_path: collaboration-pathways/pathways-index.yaml
+    content_sha256: a775c3273616014512b317bd69b41a0e92fd0eefb5acc52de25181021ec665e1
+    file_size: 313
+  - rel_path: collaboration-pathways/patterns/Pattern.MediaBundle.OTIOCompleteness.yaml
+    content_sha256: 155caf4fc46eaf907d8718836abd472897a065abba82602136b3159e7f211ef3
+    file_size: 1339
+  - rel_path: collaboration-pathways/patterns/Pattern.MediaBundle.OTIOCompleteness.yaml.aqua.json
+    content_sha256: 17e8bfe73f14f575acca851db97d8e7dad3e5294eebd8115e7e7efe54ca6f2ad
+    file_size: 12924
+  - rel_path: collaboration-pathways/test/HYPOTHESES.md
+    content_sha256: b55da067050b4877b71c3057c3ac8e8fedfa0f67bafb67063a8e754b942af160
+    file_size: 5801
+  - rel_path: collaboration-spine.md
+    content_sha256: 6951e3508a87b788b1ca3edd85dd662c71a490b8aec15dd41976cf0a666f168d
+    file_size: 654
+  - rel_path: companion-bundle-index.md
+    content_sha256: 173d0e84d23c34346530dc159507cdea2c7605c1b02c4dbaf5f7116b3d570cf4
+    file_size: 3312
+  - rel_path: developers/media-resolver-contract.md
+    content_sha256: 34d7d4f98aa948d4d5ded9155f06284072fa0a4c10b6cad917b3bcd556120a83
+    file_size: 2785
+  - rel_path: developers/open-media-peering-interop.md
+    content_sha256: f2b90be642931590d49e8408492ff76b68090d4968616e61e102013c898e1d44
+    file_size: 6059
+  - rel_path: developers/otio-pathway-bridge.md
+    content_sha256: f58a6d3a495823eb327b873b20dfe3b9744385fb166525576e07025d072fcad3
+    file_size: 3761
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Bundle.ExtendCollaboration.v1.yaml
+    content_sha256: 46c5fa0f62b8bdc3acb06698e07f51aa5fe0f1b46290fac331aec7868d58ad8d
+    file_size: 1561
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Bundle.ExtendCollaboration.v1.yaml.aqua.json
+    content_sha256: edbd2465fa33e9b60190728d5ace6d0894ab651384b5e7ba3ab6dd18fd682a50
+    file_size: 3028
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Substrate.Declare.v1.yaml
+    content_sha256: 01ed0a285cd33ea9c19ce3b6c15cd172b24657c3f7dc429e8ee89d172418a48e
+    file_size: 1025
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Substrate.Declare.v1.yaml.aqua.json
+    content_sha256: 439ae5bbbe61183aa76b5b2a2138851dd67c04fd90870c5f067608abe549c61c
+    file_size: 3019
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Timeline.AnchorAllPathways.v1.yaml
+    content_sha256: d9d3b06dfa66ac546404d73d3a26fa0d042ea6854447cc67f52c0afcebdf7180
+    file_size: 1350
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Media.Timeline.AnchorAllPathways.v1.yaml.aqua.json
+    content_sha256: 16f2f5f9bcb961211657ea1b9444466d5e01b09d0a7da654a313dd0826e39963
+    file_size: 3028
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Peering.CrossBundleLink.v1.yaml
+    content_sha256: 6889a55c1961df9b92f98287900b48909c98da4acc4c31cd194b02f173894d9c
+    file_size: 1782
+  - rel_path: ecosystem-pathways/pathways/Ecosystem.Peering.CrossBundleLink.v1.yaml.aqua.json
+    content_sha256: 8a260cac38b96e8df1dac2dc23ee2dee8c9eaebf96dfad12107de7616069215d
+    file_size: 3019
+  - rel_path: ecosystem-pathways/pathways-index.yaml
+    content_sha256: 8f7063bcf7c709c2317c88b823873f6072594d6658e455b6253e5421701a56cc
+    file_size: 278
+  - rel_path: executive-summaries/OPEN_MEDIA_ECOSYSTEM_STRATEGY.md
+    content_sha256: fdb9f8db2a995dac7fb1e16764122ade0c736ba75f8429cc46bce72d2f9c94bc
+    file_size: 7355
+  - rel_path: interop/cross-bundle-anchor.schema.md
+    content_sha256: 76e7791409cfe7c044c94a9099de9418b2b81621e38406f2a84bce7569bbf21b
+    file_size: 1414
+  - rel_path: interop/cross-bundle-anchor.yaml
+    content_sha256: 107bde155717e166856842e927a143d03a754edf4534c5bb7d6d9abf161c6da2
+    file_size: 2208
+  - rel_path: legal/license-layering.md
+    content_sha256: f57280fe89e3e2d886e8af06c8376537285afbecf0de57eef8605681cd390319
+    file_size: 3469
+  - rel_path: legal/polyform-decision-guide.md
+    content_sha256: d12e71c79287b6a1a5754d81480cc1d0ac698277e1c63a82b092ae64f89abe1b
+    file_size: 3408
+  - rel_path: lineage.yaml
+    content_sha256: 28202c679e7d23e574b28bf4b20bdc372e3273134a94586800bf3e3fdc21f8c5
+    file_size: 643
+  - rel_path: mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml
+    content_sha256: f387453218e64fbeba0e7112f1fbe0c8416fdccbe4fc43626af0512194008cef
+    file_size: 1525
+  - rel_path: mediabunny-pathways/pathways/Ecosystem.Media.SegmentUrlContract.v1.yaml.aqua.json
+    content_sha256: c7a428b063156fa13a7cf26bfa56b0e07b13f9ab3fbba0b8ef0e0933af85ea66
+    file_size: 12925
+  - rel_path: mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml
+    content_sha256: 8f2f5a4d74a730c0b01f5dcac3e5e86187a078678b7d4fa1ec66e0d3d2b16ae3
+    file_size: 1865
+  - rel_path: mediabunny-pathways/pathways/Experience.Partnership.MediabunnyOpenInvitation.v1.yaml.aqua.json
+    content_sha256: 52056e5bc420f422dd1f0457a25f025510050fcdf923288e2bd5cfdd49e97f9e
+    file_size: 12938
+  - rel_path: mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml
+    content_sha256: 8cc6a116163cb44c9f5996ea74a708da9d3422a2dfd9e403fc8d11248cb4537a
+    file_size: 1067
+  - rel_path: mediabunny-pathways/pathways/Partnership.Mediabunny.AttestedBoundary.v1.yaml.aqua.json
+    content_sha256: 40e723d3fb013671a67a083be2fedc83b4d14f3addc4d167bee3523a0f17d045
+    file_size: 12930
+  - rel_path: mediabunny-pathways/pathways-index.yaml
+    content_sha256: fa0e90785cbc31c796366db4e37473ff242245705e310cbff3ba84ddf9e2251c
+    file_size: 241
+  - rel_path: partners/mediabunny/INVITATION.md
+    content_sha256: 56f1dc134a42e6e94b5a7813d138fc64bff912b4370127a7152e22459a38fac7
+    file_size: 2486
+  - rel_path: partners/mediabunny/MEDIABUNNY_BOUNDARY_SPEC.md
+    content_sha256: c24932e4b6ee8ee1c7a7e22a9f00ad413b302b630c9a39bc1b1e229921816831
+    file_size: 2858
+  - rel_path: pathway-runs/index.yaml
+    content_sha256: b9381d7a8327a9c4dc35341b6c739f5f428ba3f120c4d9565117778374e11e15
+    file_size: 163
+  - rel_path: pathway-runs/pr_ec9_media_anchor.json
+    content_sha256: 9e5c9922b07bd22d8d65ae00019cbbeaa783587ea85b384e4bcb21f8c875d464
+    file_size: 359
+  - rel_path: timeline/events/evt_001_portal_genesis.json
+    content_sha256: 0e6e06009212d3bc6e59d53e83b6dc77e4abeb3dbcfc82ef51f54a31185c5f19
+    file_size: 254
+  - rel_path: timeline/events/evt_002_media_bundle_canon.json
+    content_sha256: 7bb843c04844919fc5645e624f327f04e7c8bb1389dcecb434ae4d600943115b
+    file_size: 274
+  - rel_path: timeline/events/evt_003_interop_anchor.json
+    content_sha256: a527b2929cdab1a07c95f7b83dea9ec8b08d617a59a752541fc3d2b7d522d9bf
+    file_size: 277
+  - rel_path: timeline/otio/mappings/aqua-otio-map.yaml
+    content_sha256: 76c30622c4c8668dda4aeef756a3705638a62916fa87d2f8685635c1f169a555
+    file_size: 2718
+  - rel_path: timeline/otio/project.otio
+    content_sha256: 9bd016f9d91e29e6c3f631d4a857b3d320c6bcd699ec473f3af53c54f0241fbb
+    file_size: 10845
+  - rel_path: timeline/otio/schemas/Novella.PathwayRunAnchor.v1.1.schema.json
+    content_sha256: 0537be63f6a633c8f8e291434b303d597aed6b915e894adedfedda385314a73f
+    file_size: 713
+  - rel_path: timeline/timeline-manifest.yaml
+    content_sha256: a55c15214b4ddf97fe81cd6d71829f90e65c3a8b9de43a8eb5ce0ed5c7aba837
+    file_size: 437

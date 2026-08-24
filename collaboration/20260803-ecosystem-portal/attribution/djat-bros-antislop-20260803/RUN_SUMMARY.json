@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-08-03T17:02:36Z",
+  "deltas_recorded": 120,
+  "crawl_meta": {
+    "corpus_sha256": "02cd16b1cbd26d8ec1726b4f3a1b54b56ee5d1bbc46cebfd140e13cc1e15a951",
+    "findings": 10,
+    "mapped": 8,
+    "unmapped": 2,
+    "report_json": "/Users/djathomson/Projects/djat_x_novella/collaboration/20260803-ecosystem-portal/attribution/djat-bros-antislop-20260803/reports/SLOP_REPORT.after.json"
+  },
+  "novella_commit": "5c65a1ded0dc57197098b121490ca5a45fe548db"
+}

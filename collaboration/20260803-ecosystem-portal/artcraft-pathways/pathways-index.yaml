@@ -1,0 +1,7 @@
+package: artcraft-pathways
+version: "1.0.0"
+channel: djat-novella-ecosystem-20260803
+pathways:
+  - Ecosystem.Generation.ModelRoutingContract@v1
+  - Partnership.ArtCraft.AttestedBoundary@v1
+  - Experience.Partnership.ArtCraftOpenInvitation@v1

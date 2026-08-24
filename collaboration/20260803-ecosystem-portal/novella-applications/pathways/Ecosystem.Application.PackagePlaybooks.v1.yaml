@@ -1,0 +1,38 @@
+# Ecosystem.Application.PackagePlaybooks.v1
+
+pathway_template:
+  identity:
+    template_id: Ecosystem.Application.PackagePlaybooks@v1
+    artifact_type: pathway-template
+    triple: { domain: Ecosystem, subdomain: Application, action: PackagePlaybooks }
+    version: 1.0.0
+
+  description: |
+    Packages Novella Studio and Ella Application Playbooks as a single Application
+    Bundle (novella-applications) with PACKAGE.yaml manifest, for install/verify
+    tracking via vendored Pathways.Application.* templates.
+
+  license_terms:
+    attribution_required: true
+    fork_allowed: true
+
+  steps:
+    - id: assemble_manifest
+      agent_id: pathway
+      config:
+        package: novella-applications/PACKAGE.yaml
+    - id: encode_studio
+      agent_id: pathway
+      invokes:
+        - Experience.Novella.StudioApplicationPlaybook@v1
+    - id: encode_ella
+      agent_id: pathway
+      invokes:
+        - Experience.Ella.ApplicationPlaybook@v1
+    - id: track_ide_vendor
+      agent_id: pathway
+      invokes:
+        - Ecosystem.IDE.TrackVendorSnapshot@v1
+
+  output:
+    artifact: novella_applications_bundle_record

@@ -1,0 +1,130 @@
+# ZTP.Synthesis.StagePrompt - Deterministic prompt assembly; writes prompt
+# artifact to disk; returns path.
+#
+# This is the proven split-done pattern from PubOS:
+#   pubos.copy_mining stages a prompt as a deterministic file artifact;
+#   the /mine-copy skill consumes it via Sonnet sub-agent; no API key.
+# Lifted from package layer (Python module + skill) to Pathway layer.
+#
+# Why a Pathway and not a primitive: the staged-prompt artifact must be
+# AquaTree-attestable and citeable from the consuming sub-pathway, so the
+# audit chain remains intact across the boundary.
+#
+# Attribution: catalog unit #14 (ZTP) + the split-done lineage
+# (pubos_mine_copy, /mine-copy skill).
+# See ../../../transmission-bundle/sidecars/primitive-inventory-and-ztp-status.md §3
+
+local_filesystem:
+  bundle_relative: pathways/ZTP.Synthesis.StagePrompt.v1.yaml
+  repo_relative: legal-services-crew/applications/ztp-pathways/pathways/ZTP.Synthesis.StagePrompt.v1.yaml
+  pathways_index: pathways-index.yaml
+
+domain: ZTP
+subdomain: Synthesis
+action: StagePrompt
+version: 1
+display_name: "Stage a synthesis prompt as a deterministic artifact"
+description: >
+  Assembles a synthesis prompt by deterministic template substitution
+  (no LLM call), writes it to disk under _staged_prompts/{run_id}/{step_order}/
+  with content-addressable hash, and returns the path + hash. The companion
+  ZTP.Synthesis.Consume reads this artifact when the synthesis sub-pathway
+  fires. The chain audit-log is preserved because the artifact lives on disk
+  with a hash before any model is invoked.
+
+input_contract:
+  prompt_template:
+    type: string
+    description: |
+      Prompt template with {{var}} substitution slots. NO model call here -
+      this step does substitution only.
+  template_vars:
+    type: object
+    description: Map of variable name -> value for substitution.
+  staging_root:
+    type: string
+    default: "_staged_prompts"
+  run_id: { type: string }
+  step_order: { type: integer }
+
+output_contract:
+  type: staged_prompt_artifact
+  format: json
+  shape:
+    path: string
+    content_sha256: string
+    bytes: integer
+
+steps:
+  - agent_id: application
+    order: 1
+    skill: render_template_deterministic
+    config:
+      template: "{{prompt_template}}"
+      vars: "{{template_vars}}"
+      forbidden_features:
+        - inline_llm_call
+        - dynamic_import
+        - subprocess_invocation
+    expected_output: |
+      The fully-substituted prompt as a string. Pure Python format/Jinja
+      rendering only.
+
+  - agent_id: application
+    order: 2
+    skill: hash_content
+    config:
+      content: "{{steps.1.output}}"
+      algorithm: sha256
+
+  - agent_id: application
+    order: 3
+    skill: filesystem_write_atomic
+    config:
+      path: "{{staging_root}}/{{run_id}}/{{step_order}}/prompt.txt"
+      content: "{{steps.1.output}}"
+      mode: "0640"
+      atomic: true
+    expected_output: |
+      The bytes-written count and the resolved absolute path.
+
+  - agent_id: application
+    order: 4
+    skill: emit_provenance_record
+    config:
+      step_order: "{{step_order}}"
+      run_id: "{{run_id}}"
+      kind: staged_prompt
+      content_sha256: "{{steps.2.output}}"
+      path: "{{steps.3.output.path}}"
+      ztp_class: deterministic
+
+# Boundary class is declared on every step explicitly:
+step_boundary_classes:
+  1: deterministic
+  2: deterministic
+  3: deterministic
+  4: deterministic
+# This entire pathway is deterministic. No LLM in any step.
+# Synthesis happens in ZTP.Synthesis.Consume, never here.
+
+affiliations:
+  - composite_domain:ztp-substrate
+  - abstract_capability:enforce-determinism-judgment-split
+  - context_lens:audit-and-provenance-view
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  related_artifacts:
+    - "../../../transmission-bundle/sidecars/primitive-inventory-and-ztp-status.md#3"
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+
+tags:
+  - ztp
+  - synthesis
+  - staged-prompt
+  - jake-attribution
+  - split-done-pattern

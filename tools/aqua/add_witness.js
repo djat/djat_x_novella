@@ -15,6 +15,7 @@ const DIRS = [
   `${SNAP}/collaboration-pathways/patterns`,
   `${SNAP}/collaboration-pathways/terms`,
   `${SNAP}/novella-pathways/pathways`,
+  `${SNAP}/mediabunny-pathways/pathways`,
 ];
 
 function targets() {

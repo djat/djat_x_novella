@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MarkdownBody from "../components/MarkdownBody.astro";
+import { loadMarkdown, VERIFY_CMD } from "../lib/bundle";
+
+const resolver = loadMarkdown("media-resolver");
+const otio = loadMarkdown("otio-bridge");
+---
+
+<Layout title="Developers">
+  <aside class="dev-panel" aria-label="Bundle verification">
+    <h2 class="dev-panel__title">Verify collaboration bundle</h2>
+    <p class="dev-panel__lead">
+      Run from the repository root. Corpus lives in{" "}
+      <code>collaboration/20260803-ecosystem-portal/</code>.
+    </p>
+    <pre class="dev-panel__cmd"><code>{VERIFY_CMD}</code></pre>
+  </aside>
+
+  <MarkdownBody html={resolver.html} />
+  <hr class="section-rule" />
+  <MarkdownBody html={otio.html} />
+</Layout>
+
+<style>
+  .dev-panel {
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .dev-panel__title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .dev-panel__lead {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .dev-panel__cmd {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    background: var(--verify-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+  .section-rule {
+    margin: 3rem 0;
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

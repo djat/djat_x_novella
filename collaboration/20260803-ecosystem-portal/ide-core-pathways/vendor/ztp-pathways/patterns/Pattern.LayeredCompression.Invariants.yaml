@@ -1,0 +1,136 @@
+# Pattern.LayeredCompression.Invariants
+#
+# Encodes the eight invariants from Jake's seed-fibonacci-compression letter
+# as a Pathways pattern. Any Pathways application that builds a multi-layer
+# knowledge architecture (compression, summarization, RAG layering, fib-node
+# style synthesis) MUST honor these invariants if it claims compatibility.
+#
+# Source: ../../../transmission-bundle/sidecars/seed-fibonacci-compression-for-dad.md
+# Attribution: catalog unit #44 (layered-compression discipline).
+
+pattern_id: Pattern.LayeredCompression.Invariants
+version: 1
+display_name: "Layered Compression Invariants"
+source_canon: ../../../transmission-bundle/sidecars/seed-fibonacci-compression-for-dad.md
+
+description: >
+  Eight field-tested invariants for any layered-compression architecture
+  built on top of Pathways. Lifted from Jake Hoffberg's letter to a sibling
+  build. Each invariant has a name, a rule, a failure mode it prevents, and
+  a Pathways enforcement mechanism.
+
+invariants:
+  - id: I1
+    name: "Persisted layers"
+    rule: |
+      Every compression layer MUST be written to disk (or the conformant
+      content-addressable store) before the session that produced it can
+      checkpoint or save. A layer that lives only in conversation memory
+      did not happen.
+    failure_mode_prevented: "Cross-layer drift detection becomes impossible if a layer evaporates between sessions."
+    pathways_enforcement: |
+      Layers are emitted as PathwayRun outputs with content_sha256 and an
+      AquaTree revision. The save_gate Pattern (this bundle) refuses session
+      checkpoint if any open layer is unwritten.
+
+  - id: I2
+    name: "Reference, not contain"
+    rule: |
+      Higher-tier layers MUST reference lower tiers by content ID, not by
+      embedding their bytes inline. The apex of any compression pyramid
+      stays small because provenance is a pointer.
+    failure_mode_prevented: "Apex bloat; the top of the pyramid becomes larger than the base; the drop-down-a-layer move is lost."
+    pathways_enforcement: |
+      PathwayStepConfig.inputs supports the dotted-pointer mini-DSL
+      (step_<N>.json.<dotted.path>). Layers must use this rather than
+      copy-paste of upstream content. Lint pattern at conformance time.
+
+  - id: I3
+    name: "Match the model to the layer's job"
+    rule: |
+      Layer N+1 SHOULD use a model whose cost matches the cognitive work
+      of that layer. Cheap parallel extraction at the base; mid-cost
+      classification in the middle; apex synthesis only at the top.
+    failure_mode_prevented: "Burning expensive tokens on commodity work; or running shallow models on apex work."
+    pathways_enforcement: |
+      Each Pathway step's suggested_model field; Primitive.Model.Route from
+      world-tree-pathways/ enforces the routing discipline at run time.
+
+  - id: I4
+    name: "Compression reduces; it does not generate"
+    rule: |
+      Every claim at layer N+1 MUST have a provenance path to a claim at
+      layer N. A claim that does not point down is a hallucination; the
+      audit MUST flag it.
+    failure_mode_prevented: "A hallucination at layer 2 becomes 'evidence' at layer 4 and load-bearing structure by layer 6."
+    pathways_enforcement: |
+      ProvenanceRecord chain inspection at conformance time. Every layer
+      output carries a manifest of upstream claim IDs; orphan claims fail
+      the audit. This is the 'ghost legibility' property.
+
+  - id: I5
+    name: "Epoch tagging"
+    rule: |
+      Every layer MUST carry a timestamp and a world-state tag (the snapshot
+      of underlying reality the layer was extracted against). Cross-citation
+      across epochs without re-validation is forbidden.
+    failure_mode_prevented: "A layer-3 from six months ago contaminates a fresh layer-1 with stale framing."
+    pathways_enforcement: |
+      PathwayRun.created_at + a required world_state_tag field on
+      compression-layer outputs. The cross-corpus link verifier refuses to
+      compose layers from incompatible epochs without explicit operator
+      acknowledgment.
+
+  - id: I6
+    name: "Visible pyramid"
+    rule: |
+      The compression pyramid MUST be a first-class object the operator can
+      explore - not invisible infrastructure. The operator can drop down a
+      layer, see the provenance, and audit.
+    failure_mode_prevented: "Hidden compression feels like magic until it fails, then like betrayal."
+    pathways_enforcement: |
+      The Pathway Run Viewer (DI playbook chapter 9) MUST expose layer
+      navigation; conformance test DT-extension verifies an operator can
+      reach any cited claim's source layer in <=3 clicks.
+
+  - id: I7
+    name: "Session arc persistence"
+    rule: |
+      The traversal path the operator took through the pyramid (which
+      layers expanded, which trusted, which rejected) is itself an artifact
+      and MUST be persisted. It is the input to the next session's drift
+      detection.
+    failure_mode_prevented: "Throwing away the operator's reasoning path eliminates a key drift-detection signal."
+    pathways_enforcement: |
+      AnalysisSession entity in the DI app records the path; AquaTree
+      attestation entity_type=session_arc captures the immutable path
+      record. Session arcs are exportable per spec §11.
+
+  - id: I8
+    name: "Recompression vs retirement (open)"
+    rule: |
+      OPEN PROBLEM: when to recompress an aging layer vs retire it. The
+      transmission honestly names this as unsolved. Pattern enforcement is
+      a stub that requests an explicit operator decision when a layer
+      passes its freshness budget.
+    failure_mode_prevented: "Stale layers silently kept around contaminate fresh syntheses."
+    pathways_enforcement: |
+      Per-layer freshness_budget metadata; on expiry, the audit emits a
+      decision_pending event. Resolution is human; this invariant does not
+      attempt to mechanize it.
+
+# When invoked, this pattern returns the invariant set + an enforcement
+# manifest the calling Pathway can use to wire the eight checks.
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 44
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+  honest_open_problems: |
+    Per the source artifact, three problems remain unsolved upstream:
+    when to recompress vs retire (I8 above); how to resolve contradicting
+    cross-project layers (probably forces a layer above both); whether the
+    operator should edit a layer directly vs only re-trigger compression.
+    These are surfaced; not mechanized.

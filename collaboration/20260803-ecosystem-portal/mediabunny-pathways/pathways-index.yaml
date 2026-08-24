@@ -1,0 +1,7 @@
+package: mediabunny-pathways
+version: "1.0.0"
+channel: djat-novella-ecosystem-20260803
+pathways:
+  - Ecosystem.Media.SegmentUrlContract@v1
+  - Partnership.Mediabunny.AttestedBoundary@v1
+  - Experience.Partnership.MediabunnyOpenInvitation@v1

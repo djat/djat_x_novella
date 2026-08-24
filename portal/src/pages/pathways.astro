@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+  ECOSYSTEM_BUNDLE_DIR,
+  ECOSYSTEM_BUNDLE_LABEL,
+  ECOSYSTEM_CHANNEL,
+  NOVELLA_BUNDLE_DIR,
+  NOVELLA_BUNDLE_LABEL,
+  NOVELLA_CHANNEL,
+  corpusPath,
+  parentCorpusPath,
+} from "../lib/bundle-labels";
+import { loadPathwaysCatalog } from "../lib/pathways-catalog";
+
+const { packages, patternYaml, patternDescription, pathwayRunsYaml } =
+  loadPathwaysCatalog();
+---
+
+<Layout
+  title="Pathways"
+  description="Pathway templates, OTIO anchoring, and Media Bundle packages for the Open Media Developer Ecosystem portal bundle."
+>
+  <article class="markdown pathways-page">
+    <p class="hero-badge">Pathways · attested workflow templates</p>
+    <h1>What Pathways are doing here</h1>
+    <p>
+      <strong>Pathways</strong> are versioned YAML templates: they describe repeatable,
+      attestable workflows (who acts, which documents bind, what gets sealed). This portal
+      ships one <strong>signed collaboration snapshot</strong>: the{" "}
+      <strong>{ECOSYSTEM_BUNDLE_LABEL}</strong>: not a loose folder of docs. Templates are
+      grouped into packages; a recorded <strong>PathwayRun</strong> on the bundle’s
+      OpenTimelineIO (OTIO) timeline shows which templates were exercised when the bundle
+      was assembled.
+    </p>
+
+    <aside class="pathways-callout">
+      <h2>Two collaboration snapshots in this repo</h2>
+      <ul>
+        <li>
+          <strong>{NOVELLA_BUNDLE_LABEL}</strong>:{" "}
+          <code>collaboration/{NOVELLA_BUNDLE_DIR}/</code>, channel{" "}
+          <code>{NOVELLA_CHANNEL}</code>. Third-way report, H-NOV-SEAL design, full{" "}
+          <code>novella-pathways/</code> and original <code>collaboration-pathways/</code>.
+        </li>
+        <li>
+          <strong>{ECOSYSTEM_BUNDLE_LABEL}</strong>:{" "}
+          <code>collaboration/{ECOSYSTEM_BUNDLE_DIR}/</code>, channel{" "}
+          <code>{ECOSYSTEM_CHANNEL}</code>. Media Bundle canon, Mediabunny partnership,
+          ecosystem and peering templates, and this portal.
+        </li>
+      </ul>
+      <p>
+        The ecosystem bundle <strong>extends</strong> the Novella bundle; it does not
+        re-seal the parent snapshot. Cross-repo peering is pinned in{" "}
+        <a href={corpusPath("interop/cross-bundle-anchor.yaml")} data-corpus="1"
+          >cross-bundle-anchor.yaml</a
+        >.
+      </p>
+    </aside>
+
+    <h2>How the pieces connect</h2>
+    <ol class="pathways-flow">
+      <li>
+        <strong>Technique canon</strong>: 
+        <a
+          href={corpusPath("collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md")}
+          data-corpus="1">MEDIA_BUNDLE_TECHNIQUE.md</a
+        >{" "}
+        defines what a Media Bundle is and how OTIO inventory must close before seal.
+      </li>
+      <li>
+        <strong>Patterns</strong>: machine-checkable rules (for example OTIO completeness)
+        that pathway templates and seal scripts can invoke.
+      </li>
+      <li>
+        <strong>Pathway templates</strong>: the YAML files under{" "}
+        <code>*-pathways/pathways/</code>; listed in each package’s{" "}
+        <code>pathways-index.yaml</code>.
+      </li>
+      <li>
+        <strong>Timeline</strong>: Aqua events and OTIO markers on{" "}
+        <code>Pathways.MediaAnchor</code> / <code>Pathways.Attestations</code> tracks (
+        <a href={corpusPath("timeline/timeline-manifest.yaml")} data-corpus="1"
+          >timeline-manifest.yaml</a
+        >).
+      </li>
+      <li>
+        <strong>PathwayRuns</strong>: JSON records of a template execution (example below).
+      </li>
+    </ol>
+
+    <p>
+      The Mediabunny open-invitation journey (
+      <code>Experience.Partnership.MediabunnyOpenInvitation@v1</code>) mirrors the parent
+      bundle’s <code>Experience.Collaboration.OpenInvitation@v1</code> (
+      <a
+        href={parentCorpusPath(
+          "collaboration-pathways/pathways/Experience.Collaboration.OpenInvitation.v1.yaml",
+        )}
+        data-corpus="1">parent template</a
+      >): assemble documents, encode boundaries, pre-register hypotheses, seal, without merging
+      repositories.
+    </p>
+
+    {packages.map((pkg) => (
+      <section class="pathway-package" id={pkg.id}>
+        <h2>{pkg.title}</h2>
+        <p>{pkg.narrative}</p>
+        <h3><code>{pkg.indexRel}</code></h3>
+        <div class="code-reader">
+          <pre class="code-reader__pre"><code>{pkg.indexYaml}</code></pre>
+        </div>
+        {pkg.templates.length > 0 && (
+          <>
+            <h3>Templates in this package</h3>
+            <ul class="pathway-template-list">
+              {pkg.templates.map((t) => (
+                <li class="pathway-card">
+                  <p class="pathway-card__id">
+                    <a href={t.corpusHref} data-corpus="1"><code>{t.id}</code></a>
+                  </p>
+                  <p class="pathway-card__desc">{t.description}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {pkg.relatedLinks && pkg.relatedLinks.length > 0 && (
+          <p class="pathway-related">
+            Related:{" "}
+            {pkg.relatedLinks.map((link, i) => (
+              <span>
+                {i > 0 && " · "}
+                <a href={link.href}>{link.label}</a>
+              </span>
+            ))}
+          </p>
+        )}
+      </section>
+    ))}
+
+    <section class="pathway-package" id="pattern-otio">
+      <h2>Pattern · OTIO completeness</h2>
+      <p>{patternDescription}</p>
+      <h3>
+        <code>collaboration-pathways/patterns/Pattern.MediaBundle.OTIOCompleteness.yaml</code>
+      </h3>
+      <div class="code-reader">
+        <pre class="code-reader__pre"><code>{patternYaml}</code></pre>
+      </div>
+    </section>
+
+    <section class="pathway-package" id="pathway-runs">
+      <h2>PathwayRuns on this bundle</h2>
+      <p>
+        Runs are indexed for seal verification and OTIO closure. Open the JSON in the corpus
+        reader for step-level detail.
+      </p>
+      <h3><code>pathway-runs/index.yaml</code></h3>
+      <div class="code-reader">
+        <pre class="code-reader__pre"><code>{pathwayRunsYaml}</code></pre>
+      </div>
+      <p>
+        <a href={corpusPath("pathway-runs/pr_ec9_media_anchor.json")} data-corpus="1"
+          >pr_ec9_media_anchor.json</a
+        >{" "}
+        documents anchoring ecosystem and Mediabunny pathway inventory on the project OTIO
+        timeline.
+      </p>
+    </section>
+  </article>
+</Layout>

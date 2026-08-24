@@ -1,0 +1,78 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_layout",
+  "pathway_id": "Bros.Language.AntiSlop.LintLayoutAffordance@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:36Z",
+  "ide": {
+    "host": "Davids-MacBook-Pro-2.local",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.11.12",
+    "ide_root": "/Users/djathomson/Projects/davidXverses/legal-services-crew",
+    "ide_commit": "a8516fac76dca7a12cf962f2eee5d91cc17b6fab"
+  },
+  "inputs": {
+    "corpus_sha256": "02cd16b1cbd26d8ec1726b4f3a1b54b56ee5d1bbc46cebfd140e13cc1e15a951",
+    "layout_rules_sha256": "8e003813a7c062c50a1cd08e682fafb8c59b6fa61237564597f9f1ba79579708",
+    "thresholds": {
+      "measure": "unreached_width_band",
+      "empty_fraction_min": 0.25,
+      "run_height_min_px": 400,
+      "require_no_affordance_in_band": true,
+      "affordance_selectors": [
+        "a[href]",
+        "button",
+        "[role=link]"
+      ],
+      "sticky_covers_container_run": true,
+      "viewports": [
+        1440,
+        1920
+      ],
+      "ignore_container_bounds": true
+    }
+  },
+  "steps": [
+    {
+      "id": "load_layout_rules",
+      "boundary_class": "deterministic",
+      "result": {
+        "rules": 2
+      }
+    },
+    {
+      "id": "measure_prose_extent",
+      "boundary_class": "deterministic",
+      "result": {
+        "surfaces": 8
+      }
+    },
+    {
+      "id": "inventory_rail_links",
+      "boundary_class": "deterministic",
+      "result": {
+        "affordances": 163
+      }
+    },
+    {
+      "id": "apply_dead_rail_rule",
+      "boundary_class": "deterministic",
+      "result": {
+        "findings": 0
+      }
+    },
+    {
+      "id": "emit_layout_findings",
+      "boundary_class": "deterministic",
+      "result": {
+        "findings": 0
+      }
+    }
+  ],
+  "outputs": {
+    "dead_right_rail_findings": 0,
+    "unlabelled_affordance_findings": 0,
+    "surfaces_measured": 8
+  }
+}

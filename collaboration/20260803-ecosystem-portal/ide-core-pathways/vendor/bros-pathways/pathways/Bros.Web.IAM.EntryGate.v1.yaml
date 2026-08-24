@@ -1,0 +1,59 @@
+# Bros.Web.IAM.EntryGate@v1
+# Identity and access gate for the Bros Anti-Slop web application playbook.
+# Pathways v1.2.0 §4.8 — human register R1 required before A1+ pathways run.
+
+pathway_template:
+  identity:
+    template_id: Bros.Web.IAM.EntryGate@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Web.IAM, action: EntryGate }
+    version: 1.0.0
+
+  description: |
+    Session-scoped entry gate for the djat_x_bros web application playbook.
+    Deterministic credential check (boundary_class: deterministic). Unlocks
+    autonomy band A1 for Lint; A2 for ApplySeedPrompt after gate passage.
+
+  inputs:
+    - name: channel_passphrase
+      type: string
+      required: true
+      description: Collaborator passphrase for channel djat-bros-20260722
+    - name: session_store
+      type: ref
+      default: browser_session_storage
+    - name: practice_profile
+      type: ref
+      default: bros-anti-slop@v1
+
+  steps:
+    - id: verify_passphrase
+      agent_id: analysis
+      skill: channel_passphrase_check
+      boundary_class: deterministic
+      config:
+        channel: djat-bros-20260722
+        expected_env: VITE_BROS_CHANNEL_PASSPHRASE
+        fallback_passphrase: IAM
+    - id: mint_session_token
+      agent_id: attestation
+      skill: mint_iam_session_token
+      boundary_class: deterministic
+      config:
+        token_key: bros-iam-session-v1
+        autonomy_unlock: A1
+    - id: record_run
+      agent_id: attestation
+      skill: Collaboration.Attestation.RecordPathwayRun@v1
+
+  output:
+    artifact: iam_session
+    fields: [authenticated, autonomy_band, pathway_run_id]
+
+  gate_profile:
+    default_autonomy: A0
+    registers_required: [R1_human_present]
+    non_delegable_acts: [mint_iam_session_token]
+
+  grounded_feedback:
+    - fb:collaborator-2-20260722/assume-naive-reader

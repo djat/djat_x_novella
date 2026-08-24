@@ -1,0 +1,56 @@
+{
+  "schema": "pathway-run/1.0",
+  "pathway_run_id": "pr_novella_antislop_20260803_map",
+  "pathway_id": "Bros.Language.AntiSlop.MapFindingToSource@v1",
+  "boundary_class": "deterministic",
+  "status": "completed",
+  "completed_at": "2026-08-03T17:02:36Z",
+  "ide": {
+    "host": "Davids-MacBook-Pro-2.local",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.11.12",
+    "ide_root": "/Users/djathomson/Projects/davidXverses/legal-services-crew",
+    "ide_commit": "a8516fac76dca7a12cf962f2eee5d91cc17b6fab"
+  },
+  "inputs": {
+    "repo_root": "/Users/djathomson/Projects/djat_x_novella",
+    "base_commit": "5c65a1ded0dc57197098b121490ca5a45fe548db"
+  },
+  "steps": [
+    {
+      "id": "index_sources",
+      "boundary_class": "deterministic",
+      "result": {
+        "files": 49,
+        "excluded": 0
+      }
+    },
+    {
+      "id": "match_verbatim",
+      "boundary_class": "deterministic",
+      "result": {
+        "mapped": 8
+      }
+    },
+    {
+      "id": "resolve_locator",
+      "boundary_class": "deterministic",
+      "result": {
+        "ambiguous": 0
+      }
+    },
+    {
+      "id": "emit_mapping",
+      "boundary_class": "deterministic",
+      "result": {
+        "unmapped": 2
+      }
+    }
+  ],
+  "outputs": {
+    "mapped": 8,
+    "ambiguous": 0,
+    "unmapped": 2,
+    "files_indexed": 49
+  }
+}

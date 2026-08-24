@@ -1,0 +1,13 @@
+pattern_id: Pattern.Language.NoMetaDocumentDescription
+artifact_type: pattern
+grounded_feedback: fb:collaborator-2-20260722/no-meta-document-description
+description: Documents perform work; they never narrate themselves.
+routing_rules:
+  - reject_opener: "^(This (document|report|certificate|receipt))"
+  - require_opener_fields: [who, what, when_or_attestation]
+invokes_pathways:
+  - Bros.Language.AntiSlop.Lint@v1
+  - Bros.Language.AntiSlop.ApplySeedPrompt@v1
+license_terms:
+  fork: true
+  attribution_required: true

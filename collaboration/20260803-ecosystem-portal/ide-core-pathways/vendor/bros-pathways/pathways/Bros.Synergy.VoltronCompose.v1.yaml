@@ -1,0 +1,48 @@
+# Bros.Synergy.VoltronCompose@v1
+
+pathway_template:
+  identity:
+    template_id: Bros.Synergy.VoltronCompose@v1
+    artifact_type: pathway-template
+    triple: { domain: Bros, subdomain: Synergy, action: VoltronCompose }
+    version: 1.0.0
+  term: Term.Analogy.VoltronComposition@v1
+
+  description: |
+    Merge N individual-family FOG instance exports into federated synergy analysis.
+    Ingests anonymized aggregate exports only (compatibility scores, asset-class bands).
+    STUB — experiment specification; no executable merge shipped in v1 bundle.
+
+  inputs:
+    - name: instance_exports
+      type: list
+      required: true
+      min_items: 2
+    - name: min_k_anonymity
+      type: integer
+      default: 2
+
+  steps:
+    - id: validate_exports
+      agent_id: analysis
+      skill: validate_anonymized_aggregate
+    - id: merge_instances
+      agent_id: composer
+      skill: voltron_merge_synergy
+    - id: emit_report
+      agent_id: reporting
+      skill: synergy_analysis_report
+
+  output:
+    artifact: synergy_report
+    includes: [voltron_circle_descriptor, latent_matches]
+
+  gate_profile:
+    default_autonomy: A1
+    non_delegable_acts: [publish_cross_family_analysis]
+
+  hypotheses:
+    - H-BROS-VOLTRON-1
+    - H-BROS-VOLTRON-2
+
+  experiment_ref: experiments/voltron-synergy/EXPERIMENT.md

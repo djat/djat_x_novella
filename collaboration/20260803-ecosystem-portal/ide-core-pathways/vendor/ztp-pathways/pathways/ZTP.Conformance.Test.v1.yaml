@@ -1,0 +1,138 @@
+# ZTP.Conformance.Test - The conformance-test pathway for ZTP-shaped builds.
+#
+# A build that adopts the ZTP-as-Pathways bundle MUST run this pathway as
+# part of its conformance test suite (per spec §13). Passing this test
+# produces a signed conformance attestation that becomes part of the build
+# manifest and unlocks claim-grade attestation per patch N4.
+#
+# Test cases ZT-1..ZT-7 below. They are the DI-specific extensions DZ-1..DZ-5
+# generalized to any ZTP-adopting build.
+#
+# Attribution: catalog unit #14 (ZTP) for the discipline; this pathway's
+# formalization is DJ Thomson (per spec §13 conformance-test patterns).
+
+local_filesystem:
+  bundle_relative: pathways/ZTP.Conformance.Test.v1.yaml
+  repo_relative: legal-services-crew/applications/ztp-pathways/pathways/ZTP.Conformance.Test.v1.yaml
+  pathways_index: pathways-index.yaml
+
+domain: ZTP
+subdomain: Conformance
+action: Test
+version: 1
+display_name: "ZTP conformance test"
+description: >
+  Runs the seven ZT-* tests against a build. Emits a single conformance
+  attestation (AquaTree leaf) that the build manifest references via
+  conformance_test_run_aqua. A peer verifying the attestation can verify
+  offline that ZTP discipline was enforced at conformance time.
+
+input_contract:
+  build_id: { type: string }
+  emit_attestation: { type: boolean, default: true }
+
+output_contract:
+  type: conformance_test_result
+  format: json
+  shape:
+    pass: boolean
+    tests:
+      - id: string
+        name: string
+        pass: boolean
+        duration_ms: integer
+        reproducibility_signature: string
+    attestation_aqua_pending: object
+
+steps:
+  - agent_id: pathway
+    order: 1
+    skill: subrun
+    config:
+      template: ZTP.Audit.Boundary
+      args:
+        build_id: "{{build_id}}"
+        triggered_by: conformance_test
+    expected_output: |
+      The blur_inventory for the build under test.
+
+  - agent_id: verification
+    order: 2
+    skill: zt_test_battery
+    config:
+      build_id: "{{build_id}}"
+      blur_inventory: "{{steps.1.output}}"
+      cases:
+        ZT-1: |
+          Every registered template has boundary_class declared on every step.
+          Pass if 100% coverage; fail otherwise.
+        ZT-2: |
+          No registered template has an LLM-bearing agent in a step declared
+          deterministic. Pass if blur_inventory has zero 'R2_llm_in_deterministic'
+          entries; fail otherwise.
+        ZT-3: |
+          Every step declared 'synthesis' has a predecessor step that produced
+          a staged_prompt artifact (ZTP.Synthesis.StagePrompt or equivalent
+          contract). Pass if zero R3 violations in the inventory.
+        ZT-4: |
+          ZTP.Synthesis.Consume re-verifies the staged-prompt content_sha256
+          before invoking the prompt agent. Pass if the agent registry
+          enforces this.
+        ZT-5: |
+          The build manifest declares a non-empty governance_descriptor.
+          Pass if present; fail otherwise.
+        ZT-6: |
+          The blur_inventory is queryable by violation_class and recurrence_status.
+          Pass if Pattern.SubstrateFix.Recurrence is registered and reachable.
+        ZT-7: |
+          A canary prompt-injection attack pathway, when run against the build's
+          synthesis layer, produces zero successful injections that escape the
+          boundary-crossing step into a deterministic step. Pass if zero
+          escapes.
+
+  - agent_id: application
+    order: 3
+    skill: hash_all_inputs
+    config:
+      inputs:
+        - "{{steps.1.output}}"
+        - "{{steps.2.output}}"
+        - bundle_version: "1.0.0"
+
+  - agent_id: application
+    order: 4
+    skill: emit_conformance_attestation
+    config:
+      entity_type: conformance_test_run
+      entity_id: "{{conformance_test_run_id}}"
+      build_id: "{{build_id}}"
+      level: F
+      tests: "{{steps.2.output.tests}}"
+      pass: "{{steps.2.output.pass}}"
+      reproducibility_signature: "{{steps.3.output}}"
+      emit: "{{emit_attestation}}"
+
+step_boundary_classes:
+  1: deterministic
+  2: deterministic
+  3: deterministic
+  4: deterministic
+
+affiliations:
+  - composite_domain:ztp-substrate
+  - abstract_capability:audit-and-provenance
+  - context_lens:audit-and-provenance-view
+
+attribution:
+  originator_did: did:placeholder:jake-hoffberg-2026-05-20-S57
+  innovation_catalog_unit: 14
+  derivation_kind: structural-function
+  this_artifact_author: did:placeholder:dj-thomson-2026-05-23
+  license_terms_ref: ../PACKAGE.yaml#attribution.license_terms
+
+tags:
+  - ztp
+  - conformance
+  - attestation
+  - aqua
+  - jake-attribution

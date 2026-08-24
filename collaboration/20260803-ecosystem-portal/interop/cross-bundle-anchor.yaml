@@ -1,0 +1,62 @@
+schema: cross-bundle-anchor/1.0
+channel_id: djat-novella-openvideo-20260803
+declared_at: 2026-08-03T16:30:00Z
+
+local_genesis:
+  repo: djat_x_novella
+  snapshot: collaboration/20260603-120000
+  bundle_root_hash: f451d8bcf9b60b24679249025e26175b5cb0089a80c6088b77021936523941fc
+
+peer_genesis:
+  repo: djat_x_ptp
+  snapshot: collaboration/20260803-ptp-genesis
+  bundle_root_hash: 16394e1205a16a5fe05a6958fa253fea4c883d7be69ad02b8a4e474462d55236
+
+instance_9_anchor:
+  repo: djat_x_novella
+  snapshot: collaboration/20260803-ecosystem-portal
+  bundle_root_hash: 6e6f4d3ff40f7d4f56072fe6eed46502c5bb279043054d1c4613b6483e45a3ac
+  role: document_facet
+
+ptp_normative:
+  repo: djat_x_ptp
+  git_commit: fbbef8c8c87481cd42efe55d5b3b73e0d43f8fba
+  files:
+    - path: peering/PEERING_PROTOCOL.md
+    - path: applications/pathways-trusted-peering/schema/peering-exchange.schema.json
+    - path: applications/pathways-trusted-peering/schema/peer-state-vector.schema.json
+    - path: applications/pathways-trusted-peering/schema/divergence-matrix.schema.json
+    - path: applications/pathways-trusted-peering/schema/merge-plan.schema.json
+    - path: tools/peering/ptp.py
+      content_sha256: ba985073a59a096a2d98a6c43ed8c5f65a37f47b5fa9c41227a6c381db5f84cd
+
+interop_facets:
+  technique_recipes:
+    maps_to_ptp: pathway
+    default_posture: shareable_selective_import
+  timeline_geometry:
+    maps_to_ptp: document
+    default_posture: shareable
+  attestation_ledger:
+    maps_to_ptp: document
+    default_posture: shareable
+  substrate_stack:
+    maps_to_ptp: null
+    default_posture: diverged_opaque
+  media_essence:
+    maps_to_ptp: runtime
+    default_posture: ref_digest
+
+media_bundle_canon:
+  path: collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md
+  repo: djat_x_novella
+  snapshot: collaboration/20260803-ecosystem-portal
+
+anchor_digest: d7ced6ebf0b9e646f386f1125e971e8dd7b7098d4fbed7af254bcc65cea0d4fa
+signatures:
+  - peer_id: originator
+    alg: Ed25519
+    over: d7ced6ebf0b9e646f386f1125e971e8dd7b7098d4fbed7af254bcc65cea0d4fa
+    signature_base64: c/EFtT10ySPB+li0Tz/vr1WnDnURAy/ZxLZOEUzKmjdIH7FxgjrMEYKhs5rTW0Twoh75KkTfiDHw725iSSxdDQ==
+    signed_at: 2026-08-03T17:29:46Z
+    public_key_pem_path: keys/bundle-signing.public.pem

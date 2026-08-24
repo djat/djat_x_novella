@@ -1,0 +1,180 @@
+# Pathways.TrustKey.IssueForRepairLadder@v1
+#
+# A port of Pathways.TrustKey.Issue@v1 with two dimensions added: finding_id
+# and git_commit. Written in the source pathway's flat dialect rather than
+# rewritten into the nested one, so the port stays diffable against the
+# original and so this bundle exercises both dialects on install.
+#
+# What the added dimensions buy: the original key deep-links into a run graph,
+# which answers "where did this come from". A repair ladder needs the narrower
+# question answered too — "which commit fixed this one finding, and on whose
+# authority" — and that requires the commit and the finding to be addressable
+# dimensions rather than payload buried inside a run document.
+#
+# The key is minted over the commit map and the report hashes only. No merged
+# super-hash: each dimension resolves independently, so revealing the commit
+# for one finding reveals nothing about the others.
+
+domain: Pathways
+subdomain: TrustKey
+action: IssueForRepairLadder
+version: 1
+instance: djat-x-pathways-antislop-20260729
+display_name: "Issue Trust Key over an anti-slop repair ladder"
+description: >
+  Mint a Trust Key whose deep links open into a micronized repair ladder: per
+  finding, the rule and feedback clause that raised it, the crawled surface it
+  was observed on, the before and after text hashes, the commit that changed
+  it, and the PathwayRun bound to that commit as a git note. Offline verifiable
+  from a clone with no access to the issuing platform.
+
+technique:
+  concept: Trust Key
+  ported_from: Pathways.TrustKey.Issue@v1
+  extension: dimensional link over finding_id and git_commit
+  authors:
+    - order: 1
+      did: did:placeholder:dj-thomson-pathways
+      name: DJ Thomson
+      role: technique-originator
+    - order: 2
+      did: did:placeholder:cameron-sajedi
+      name: Cameron Sajedi
+      role: design-space-co-author
+      note: "Participating in creating/authoring the design space."
+  unique_aspects:
+    - provenance_root_key
+    - deep_link_to_originating_context
+    - no_merged_super_hash
+    - offline_verifiable_without_issuer_platform
+    - hash_linked_cross_reference_only
+    - dimensional_context_parameters
+    - right_to_follow
+    - per_finding_commit_dimension
+    - git_note_bound_run_resolution
+
+input_contract:
+  origin_channel: { type: string, default: djat-x-pathways-antislop-20260729 }
+  commit_map: { type: path }
+  before_report: { type: path }
+  after_report: { type: path }
+  delta_report: { type: path, default: null }
+  repo_head: { type: string }
+  base_commit: { type: string }
+  context_dimensions: { type: object, default: {} }
+  privacy_mode: { type: string, default: private }
+  multisig_policy: { type: string, default: optional }
+
+output_contract:
+  type: pathways_trust_key
+  format: json
+
+steps:
+  - agent_id: provenance
+    order: 1
+    skill: collect_provenance_context
+    boundary_class: deterministic
+    config:
+      commit_map: "{{commit_map}}"
+      before_report: "{{before_report}}"
+      after_report: "{{after_report}}"
+      delta_report: "{{delta_report}}"
+      origin_channel: "{{origin_channel}}"
+      # Runs are resolved from git notes rather than from a database, because a
+      # relying party will have the clone and not the database.
+      resolve_runs_from: refs/notes/pathways
+
+  - agent_id: provenance
+    order: 2
+    skill: assemble_attestation_bundle
+    boundary_class: deterministic
+    config:
+      channel: "{{origin_channel}}"
+      attestation_plane_optional: true
+      # Each hashed leaf stands alone. Combining them would force a verifier to
+      # be shown every finding to check any one of them.
+      leaves:
+        - commit_map_sha256
+        - before_report_sha256
+        - after_report_sha256
+        - corpus_before_sha256
+        - corpus_after_sha256
+        - rules_sha256
+
+  - agent_id: provenance
+    order: 3
+    skill: mint_trust_key
+    boundary_class: deterministic
+    config:
+      attestation_bundle: "{{steps.2.artifact}}"
+      provenance_context: "{{steps.1.artifact}}"
+      privacy_mode: "{{privacy_mode}}"
+      context_dimensions: "{{context_dimensions}}"
+      deep_link_scheme: "pathways://context/"
+
+  - agent_id: provenance
+    order: 4
+    skill: build_dimensional_links
+    boundary_class: deterministic
+    config:
+      trust_key: "{{steps.3.artifact}}"
+      provenance_context: "{{steps.1.artifact}}"
+      # finding_id and git_commit are the additions; the rest are carried from
+      # the source pathway so a verifier written for it still works here.
+      dimension_keys:
+        - finding_id
+        - git_commit
+        - rule_id
+        - feedback_clause
+        - crawl_surface
+        - source_file
+        - pathway
+        - run_id
+        - context_lens
+
+  - agent_id: provenance
+    order: 5
+    skill: build_deeplink_manifest
+    boundary_class: deterministic
+    config:
+      trust_key: "{{steps.4.artifact.trust_key}}"
+      provenance_context: "{{steps.1.artifact}}"
+      # One row per finding: the Right-to-Follow is only real if a reader can
+      # follow a single change without being handed the whole ladder.
+      per_finding_rows: true
+      include_git_commands: true
+
+  - agent_id: provenance
+    order: 6
+    skill: apply_multisig_envelope
+    boundary_class: deterministic
+    config:
+      trust_key: "{{steps.4.artifact.trust_key}}"
+      multisig_policy: "{{multisig_policy}}"
+
+governance_descriptor: "bundle:antislop-outsidein-pathways revocation:self_only forks:irrevocable attribution:required fork:permitted"
+
+gate_profile:
+  default_autonomy: A2
+  non_delegable_approval:
+    - step: 3
+      role: context_steward
+
+license_terms:
+  type: revenue-share
+  fork: true
+  attribution_required: true
+  revocation_scope_max: self_only
+  irrevocable_for_existing_forks: true
+  royalty_split:
+    - { did: did:placeholder:dj-thomson-pathways, pct: 95, role: technique-originator }
+    - { did: did:placeholder:cameron-sajedi, pct: 5, role: design-space-co-author }
+
+tags:
+  - trust-key
+  - provenance-root
+  - deep-link
+  - offline-verify
+  - right-to-follow
+  - pathways-technique
+  - anti-slop

@@ -1,0 +1,56 @@
+schema: bros_marketing_context_outcome/1.0
+
+context_record:
+  required_fields:
+    - context_id          # uuid or content hash
+    - surface             # overview_hero | cta | receipt | use_case_card | email_subject
+    - encoded_at          # ISO8601
+    - language_technique_id
+    - variant_id
+    - audience
+    - copy_text
+    - clause_refs         # fb: or style rule ids
+  optional_fields:
+    - channel
+    - campaign_id
+    - pathway_run_id
+
+outcome_event:
+  required_fields:
+    - context_id
+    - outcome_type
+    - occurred_at
+  outcome_types:
+    - click_through
+    - demo_session_start
+    - demo_pair_loaded
+    - quorum_complete
+    - receipt_shared
+    - collaboration_invite_sent
+    - email_open
+    - email_link_click
+
+longitudinal_report:
+  pathway: Bros.Marketing.LongitudinalReport@v1
+  aggregates:
+    - context_to_outcome_latency
+    - conversion_by_surface
+    - conversion_by_language_technique_id
+
+experiments:
+  - id: hero_headline_variants
+    encode: Bros.Marketing.EncodeContext@v1
+    track: Bros.Marketing.TrackOutcome@v1
+    surfaces: [overview_hero]
+  - id: cta_wording
+    surfaces: [cta]
+    outcomes: [demo_session_start, quorum_complete]
+  - id: receipt_tone
+    surfaces: [receipt]
+    outcomes: [receipt_shared, collaboration_invite_sent]
+  - id: use_case_card
+    surfaces: [use_case_card]
+    outcomes: [demo_pair_loaded]
+  - id: email_subject
+    surfaces: [email_subject]
+    outcomes: [email_open, email_link_click, demo_session_start]

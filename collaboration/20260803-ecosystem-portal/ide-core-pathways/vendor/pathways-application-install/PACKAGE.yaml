@@ -1,0 +1,63 @@
+# pathways-application-install - packaging manifest
+#
+# The install pattern packaged as an Application Bundle, which means the
+# installer can install itself. That is the cheapest available test that the
+# pattern generalizes: a bundle whose subject is bundles has no special
+# treatment in the code path.
+#
+# Uses the flat dialect (bundle_id at the top level, explicit files list) rather
+# than the nested package: dialect, because the flat form carries conformance
+# targets and a ship list that the nested form omits.
+
+bundle_id: pathways-application-install
+version: "1.0.0"
+title: "Application Bundle install pattern"
+description: >
+  Makes vendoring an Application Bundle accountable. Provides a recorded,
+  verifiable, reversible install: every artifact is bound to its upstream
+  identifier and content hash, declared license terms are written onto the
+  registered artifact, and the record is mirrored to a git-tracked ledger so it
+  outlives the database.
+
+conformance: Pathways v1.2.0
+conformance_target_default: S
+
+primary_artifact: APPLICATION_PLAYBOOK.md
+pathways_index: pathways-index.yaml
+
+attribution:
+  this_bundle_author:
+    did: did:placeholder:dj-thomson-pathways
+    label: "DJ Thomson (Pathways author)"
+  license_terms:
+    fork: true
+    attribution_required: true
+    revocation_scope_max: self_only
+    irrevocable_for_existing_forks: true
+    royalty_split:
+      - did: did:placeholder:dj-thomson-pathways
+        pct: 100
+        role: technique-originator
+
+files:
+  - PACKAGE.yaml
+  - pathways-index.yaml
+  - APPLICATION_PLAYBOOK.md
+  - pathways/Pathways.Application.InstallBundle.v1.yaml
+  - pathways/Pathways.Application.VerifyBundleInstall.v1.yaml
+  - pathways/Pathways.Application.UpgradeBundleInstall.v1.yaml
+  - pathways/Pathways.Application.UninstallBundle.v1.yaml
+  - pathways/Pathways.Application.ListInstalls.v1.yaml
+  - patterns/Pattern.Application.BundleInstallTracking.yaml
+  - terms/Term.ApplicationBundleInstall.v1.yaml
+  - bindings/host-agent-bindings.yaml
+
+# Where the runnable implementation of the skills named by these pathways lives.
+implementation:
+  manifest_normalizer: backend/app/services/bundle_manifest.py
+  document_adapter: backend/app/services/bundle_adapter.py
+  installer: backend/app/services/bundle_installer.py
+  schema: backend/app/models/application_bundle.py
+  migration: backend/app/services/migrations_bundles.py
+  api: backend/app/routers/application_bundles.py
+  ledger: applications/INSTALL_LEDGER.yaml

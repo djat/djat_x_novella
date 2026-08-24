@@ -1,0 +1,7 @@
+{
+  "event_id": "evt_002_media_bundle_canon",
+  "kind": "technique_canon_authored",
+  "occurred_at": "2026-08-03T12:00:00Z",
+  "artifact_path": "collaboration-pathways/canon/MEDIA_BUNDLE_TECHNIQUE.md",
+  "pathway_template": "Ecosystem.Media.Bundle.ExtendCollaboration@v1"
+}
